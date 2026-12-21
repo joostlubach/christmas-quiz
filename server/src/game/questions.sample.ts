@@ -7,7 +7,7 @@ import { DistributiveOmit, Question } from './types'
 //   {
 //     type: 'multiple_choice',
 //     ...texts('reindeer'),
-//     category: 'trivia',
+//     category: 'wonder',
 //     options: ['Rudolph', 'Blitzen', 'Comet', 'Dancer'],
 //     correctIndex: 0,
 //     timeLimitSec: 20,
