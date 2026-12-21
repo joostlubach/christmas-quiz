@@ -375,6 +375,20 @@ export type HostQuestionView = (
     }
   | {
       id: string;
+      type: 'rank_order';
+      title: string;
+      text: string;
+      // Alphabetical; answers are indexes into this.
+      options: string[];
+      topLabel: string;
+      bottomLabel: string;
+      timeLimitSec: number;
+      points: number;
+      // The right order, once revealed.
+      items?: { label: string; detail?: string }[];
+    }
+  | {
+      id: string;
       type: 'trace_marks';
       title: string;
       text: string;
@@ -593,6 +607,17 @@ export type PlayerQuestionView =
     }
   | {
       id: string;
+      type: 'rank_order';
+      title: string;
+      text: string;
+      options: string[];
+      topLabel: string;
+      bottomLabel: string;
+      timeLimitSec: number;
+      points: number;
+    }
+  | {
+      id: string;
       type: 'trace_marks';
       title: string;
       text: string;
@@ -660,7 +685,7 @@ export interface HostAnswer {
   value: number;
   correct: boolean;
   pointsAwarded: number;
-  // Dish indexes -- menu_order; options ticked -- multi_select; floor per photo -- photo_floors.
+  // Dish indexes -- menu_order; options ticked -- multi_select; option indexes in order -- rank_order; floor per photo -- photo_floors.
   selection?: number[];
   // What was typed -- open_answer and multi_text.
   text?: string;

@@ -87,6 +87,17 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
         <p className="subtitle">{t('host.question.open_answer')}</p>
       ) : question.type === 'multi_select' ? (
         <p className="subtitle">{t('host.question.multi_select')}</p>
+      ) : question.type === 'rank_order' ? (
+        <>
+          <p className="subtitle">
+            {t('host.question.rank_order', { top: question.topLabel, bottom: question.bottomLabel })}
+          </p>
+          <div className="rank-order-options">
+            {question.options.map((option) => (
+              <span key={option}>{option}</span>
+            ))}
+          </div>
+        </>
       ) : question.type === 'multi_text' ? (
         <p className="subtitle">{t('host.question.multi_text')}</p>
       ) : question.type === 'photo_floors' ? (

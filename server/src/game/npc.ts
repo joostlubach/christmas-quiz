@@ -1,5 +1,5 @@
 import { AVATAR_KEYS } from './avatars';
-import { countCorrectFloors, isCorrectOption, newToken, scoreCount, scoreDistance, scoreEstimate, scoreForAnswer } from './room.util';
+import { countCorrectFloors, isCorrectOption, newToken, rankOptions, scoreCount, scoreDistance, scoreEstimate, scoreForAnswer, scoreRank } from './room.util';
 import { AnswerEntry } from '../storage/room-parts';
 import { Player, PlayerAnswer, Question, Room } from './types';
 
@@ -106,6 +106,16 @@ function randomAnswer(question: Question, answeredAtMs: number): PlayerAnswer {
       pointsAwarded: Math.round((question.points * count) / question.photos.length),
       selection: picks,
     };
+  }
+  if (question.type === 'rank_order') {
+    // The right order, with a few neighbours swapped.
+    const options = rankOptions(question.items);
+    const order = question.items.map((item) => options.indexOf(item.label));
+    for (let i = 0; i < order.length - 1; i++) {
+      if (Math.random() > NPC_RIGHT_CHANCE) [order[i], order[i + 1]] = [order[i + 1], order[i]];
+    }
+    const { share, exact } = scoreRank(order, question.items);
+    return { ...withShare(share, exact, exact === order.length), selection: order };
   }
   const share = Math.random() < NPC_RIGHT_CHANCE ? 0.4 + Math.random() * 0.6 : Math.random() * 0.3;
   // The percentage for the types scored that way; ignored for the rest.

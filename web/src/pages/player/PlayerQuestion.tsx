@@ -6,6 +6,7 @@ import { DragCanvas, dragSoundPropsFor } from '../../components/DragCanvas';
 import { PodiumOrder } from '../../components/PodiumOrder';
 import { HamCutBoard } from '../../components/HamCutBoard';
 import { MultiSelectBoard } from '../../components/MultiSelectBoard';
+import { RankOrderBoard } from '../../components/RankOrderBoard';
 import { TraceMarksBoard } from '../../components/TraceMarksBoard';
 import { TravelMapBoard } from '../../components/TravelMapBoard';
 import { SketchBoard } from '../../components/SketchBoard';
@@ -154,6 +155,17 @@ export function PlayerQuestion({
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
           onSubmit={onAnswer}
+        />
+      )}
+
+      {question.type === 'rank_order' && (
+        <RankOrderBoard
+          options={question.options}
+          topLabel={question.topLabel}
+          bottomLabel={question.bottomLabel}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={(selected) => onAnswer({ selected })}
         />
       )}
 

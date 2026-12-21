@@ -71,6 +71,26 @@ function AnswerBody({ question, answer, avatar }: { question: HostQuestionView; 
           })}
         </ol>
       );
+    case 'rank_order':
+      return (
+        <ol className="tally-list">
+          {(answer.selection ?? []).map((i, place) => {
+            const label = question.options[i];
+            const right = question.items?.findIndex((item) => item.label === label);
+            const off = right === undefined || right === -1 ? Infinity : Math.abs(right - place);
+            return (
+              <li key={i} className={off === 0 ? 'correct' : off === 1 ? '' : 'dimmed'}>
+                <div className="tally-row">
+                  <span>
+                    {place + 1}. {label}
+                  </span>
+                  <span>{off === 0 ? '✅' : off === 1 ? '👌' : '❌'}</span>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      );
     case 'photo_floors':
       return (
         <PhotoStrip

@@ -20,6 +20,8 @@ import {
   scoreSketch,
   scoreTraceMarks,
   totalPlacements,
+  rankOptions,
+  scoreRank,
 } from './room.util';
 import { sampleQuestions } from './questions.sample';
 import { CATEGORIES } from './categories';
@@ -431,6 +433,17 @@ export class GameService {
       value = countCorrectFloors(selection, question.photos);
       correct = value === total;
       pointsAwarded = Math.round((question.points * value) / total);
+    } else if (question.type === 'rank_order') {
+      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
+        throw new ForbiddenException('Wrong answer shape for this question');
+      }
+      // Partial credit per item in (or next to) its right place.
+      selection = (answer as number[]).slice(0, question.items.length);
+      const { share, exact } = scoreRank(selection, question.items);
+      value = exact;
+      correct = exact === question.items.length;
+      pointsAwarded =
+        share > 0 ? scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, elapsedMs) : 0;
     } else if (question.type === 'multi_select') {
       if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
         throw new ForbiddenException('Wrong answer shape for this question');
@@ -545,6 +558,13 @@ export class GameService {
             (_, i) =>
               Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.includes(i)).length,
           )
+        : question.type === 'rank_order'
+        ? question.items.map((item, place) => {
+            const options = rankOptions(question.items);
+            return Object.values(room.players).filter(
+              (p) => options[p.answers[question.id]?.selection?.[place] ?? -1] === item.label,
+            ).length;
+          })
         : question.type === 'multi_select'
         ? question.options.map(
             (_, i) =>
@@ -729,6 +749,19 @@ export class GameService {
           timeLimitSec: question.timeLimitSec,
           points: question.points,
           ...(revealed ? { correctFloors: question.photos.map((photo) => photo.floor) } : {}),
+        };
+      } else if (question.type === 'rank_order') {
+        hostQuestion = {
+          id: question.id,
+          type: 'rank_order',
+          title: question.title,
+          text: question.text,
+          options: rankOptions(question.items),
+          topLabel: question.topLabel,
+          bottomLabel: question.bottomLabel,
+          timeLimitSec: question.timeLimitSec,
+          points: question.points,
+          ...(revealed ? { items: question.items } : {}),
         };
       } else if (question.type === 'multi_select') {
         hostQuestion = {
@@ -922,6 +955,18 @@ export class GameService {
           timeLimitSec: question.timeLimitSec,
           points: question.points,
         };
+      } else if (question.type === 'rank_order') {
+        playerQuestion = {
+          id: question.id,
+          type: 'rank_order',
+          title: question.title,
+          text: question.playerText ?? question.text,
+          options: rankOptions(question.items),
+          topLabel: question.topLabel,
+          bottomLabel: question.bottomLabel,
+          timeLimitSec: question.timeLimitSec,
+          points: question.points,
+        };
       } else if (question.type === 'multi_select') {
         playerQuestion = {
           id: question.id,
@@ -959,6 +1004,7 @@ export class GameService {
         correctValue = 100;
       }
       else if (question.type === 'multi_select') correctValue = question.options.length;
+      else if (question.type === 'rank_order') correctValue = question.items.length;
       else if (question.type === 'photo_floors') correctValue = question.photos.length;
       else if (question.type === 'menu_order') correctValue = question.menu.length;
       else if (question.type === 'multi_text') correctValue = question.boxes;

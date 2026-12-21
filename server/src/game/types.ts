@@ -164,6 +164,24 @@ export interface MultiSelectQuestion extends QuestionBase {
   revealOrder?: number[];
 }
 
+// Player puts the items in order, e.g. hotels from most to least expensive.
+// Phones show them alphabetically. Scored per item: full credit in the right
+// place, half when one place off.
+export interface RankOrderQuestion extends QuestionBase {
+  type: 'rank_order';
+  // In the right order, first place first.
+  items: RankItem[];
+  // What first and last place mean, e.g. "Most expensive" / "Cheapest".
+  topLabel: string;
+  bottomLabel: string;
+}
+
+export interface RankItem {
+  label: string;
+  // Shown next to it at the reveal, e.g. the price.
+  detail?: string;
+}
+
 // Lightning round: the photos show one after another, `photoTimeSec` each,
 // and the player picks a floor for each while it shows. Only revealed at the
 // end, all at once. Scored per photo.
@@ -262,6 +280,7 @@ export type Question =
   | SituationSketchQuestion
   | HamCutQuestion
   | MultiSelectQuestion
+  | RankOrderQuestion
   | MenuOrderQuestion
   | OpenAnswerQuestion
   | MultiTextQuestion
@@ -368,6 +387,7 @@ export type HostQuestionView = DistributiveOmit<
   | (Omit<SituationSketchQuestion, 'correctPlacements'> & { correctPlacements?: SketchPlacement[] })
   | Omit<HamCutQuestion, 'rows'>
   | (Omit<MultiSelectQuestion, 'correctIndexes'> & { correctIndexes?: number[] })
+  | (Omit<RankOrderQuestion, 'items'> & { options: string[]; items?: RankItem[] })
   | (Omit<MenuOrderQuestion, 'correctIndexes'> & { correctIndexes?: number[] })
   | OpenAnswerQuestion
   | (Omit<MultiTextQuestion, 'correctAnswers'> & { correctAnswers?: string[] })
@@ -428,6 +448,8 @@ export type PlayerQuestionView = DistributiveOmit<
   | Omit<SituationSketchQuestion, 'correctPlacements'>
   | Omit<HamCutQuestion, 'rows'>
   | Omit<MultiSelectQuestion, 'correctIndexes'>
+  // Options are sorted alphabetically so they don't leak the answer.
+  | (Omit<RankOrderQuestion, 'items'> & { options: string[] })
   | Omit<MenuOrderQuestion, 'correctIndexes'>
   | Omit<OpenAnswerQuestion, 'correctAnswer'>
   | Omit<MultiTextQuestion, 'correctAnswers'>

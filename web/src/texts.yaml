@@ -47,6 +47,7 @@ host:
     ham_cut: "Find the line that cuts the ham exactly in half!"
     trace_marks: "Draw the scratch marks!"
     multi_select: "Select all that apply -- more than one answer may be correct!"
+    rank_order: "Put them in order on your phone: {top} first, {bottom} last!"
     drag_count: "Drag as many \"{label}\" as you count, then lock it in!"
     open_answer: "Type your answer on your phone!"
     multi_text: "Type your answers on your phone!"
@@ -85,6 +86,8 @@ host:
     # {keeper} is the player whose answer is the right one (Kyle), {name} the one shown (Ruben).
     playerAnswer: "By the way, Kyle DID tell {name}, and {name} answered"
     correctCount: "{count} of {total} got it right"
+    # Ranking question: the number behind each item is how many put it in exactly that place.
+    rankHint: "From {top} down · how many had each one in the right place"
     # Lightning round, under each photo.
     gotItRight: "{count} got it right"
     # Questions with partial credit; "close" is what the phones call "Almost!".
@@ -196,6 +199,13 @@ boards:
     done: "🏺 Bet it"
   multiSelect:
     done: "✅ Lock in answers"
+  rankOrder:
+    top: "Tap them in order. 1 = {label}"
+    next: "Next: number {place}"
+    bottom: "{place} = {label}"
+    left: "{count} left to place"
+    left_one: "{count} left to place"
+    done: "✅ Lock in the order"
   photoFloors:
     progress: "⚡ Photo {number} / {total}"
   podium:

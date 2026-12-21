@@ -233,3 +233,24 @@ function averageCloseness(from: Point[], to: Point[]): number {
   }
   return sum / from.length;
 }
+
+// Labels of a rank_order question as phones show them: alphabetically.
+export function rankOptions(items: { label: string }[]): string[] {
+  return items.map((item) => item.label).sort((a, b) => a.localeCompare(b));
+}
+
+// Share of credit (0-1) for putting the items in this order: per item, 1 in
+// the right place, 0.5 one place off. `order` holds indexes into rankOptions.
+export function scoreRank(order: number[], items: { label: string }[]): { share: number; exact: number } {
+  const options = rankOptions(items);
+  let sum = 0;
+  let exact = 0;
+  items.forEach((item, correctPlace) => {
+    const place = order.findIndex((i) => options[i] === item.label);
+    if (place === -1) return;
+    const off = Math.abs(place - correctPlace);
+    if (off === 0) exact++;
+    sum += off === 0 ? 1 : off === 1 ? 0.5 : 0;
+  });
+  return { share: items.length ? sum / items.length : 0, exact };
+}

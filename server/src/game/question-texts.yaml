@@ -12,4 +12,11 @@
 #   title: Reindeer
 #   host: Which reindeer has a very shiny nose?
 #   player: Which reindeer has a very shiny nose?
-{}
+hotels:
+  title: No room at the inn
+  host: |-
+    And it came to pass in those days that Joseph and Mary, from Manchester, went up to Amsterdam to celebrate their bachelor and bachelorette party.
+    Alas, every hotel was too expensive.
+
+    Put these hotels in order of their average price for a standard double room with a private bathroom, the most expensive first.
+  player: Put the hotels in order of price, most expensive first.

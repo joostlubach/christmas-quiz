@@ -207,6 +207,17 @@ export function HostReveal({
           />
           {correctTally}
         </>
+      ) : question.type === 'rank_order' ? (
+        <>
+          <p className="hint">{t('host.reveal.rankHint', { top: question.topLabel })}</p>
+          <TallyList
+            items={(question.items ?? []).map(
+              (item, i) => `${i + 1}. ${item.label}${item.detail ? ` · ${item.detail}` : ''}`,
+            )}
+            counts={view.optionCounts}
+          />
+          {correctTally}
+        </>
       ) : question.type === 'multi_select' ? (
         <>
           <MultiSelectTally
