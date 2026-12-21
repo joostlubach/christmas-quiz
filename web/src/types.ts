@@ -142,6 +142,18 @@ export interface MultiSelectInput {
   points: number;
 }
 
+export interface PriceMapInput {
+  type: 'price_map';
+  title: string;
+  text: string;
+  playerText?: string;
+  mapUrl: string;
+  aspectRatio: number;
+  hotels: { name: string; price: number; x: number; y: number }[];
+  timeLimitSec: number;
+  points: number;
+}
+
 export interface RankOrderInput {
   type: 'rank_order';
   title: string;
@@ -245,6 +257,7 @@ export type QuestionInput =
   | HamCutInput
   | MultiSelectInput
   | RankOrderInput
+  | PriceMapInput
   | MenuOrderInput
   | OpenAnswerInput
   | MultiTextInput
@@ -386,6 +399,21 @@ export type HostQuestionView = (
       points: number;
       correctIndexes?: number[];
       revealOrder?: number[];
+    }
+  | {
+      id: string;
+      type: 'price_map';
+      title: string;
+      text: string;
+      mapUrl: string;
+      aspectRatio: number;
+      hotels: { name: string; x: number; y: number }[];
+      // Cheapest first; answers are indexes into this.
+      prices: number[];
+      timeLimitSec: number;
+      points: number;
+      // Per hotel, once revealed.
+      correctPrices?: number[];
     }
   | {
       id: string;
@@ -616,6 +644,18 @@ export type PlayerQuestionView =
       title: string;
       text: string;
       options: string[];
+      timeLimitSec: number;
+      points: number;
+    }
+  | {
+      id: string;
+      type: 'price_map';
+      title: string;
+      text: string;
+      mapUrl: string;
+      aspectRatio: number;
+      hotels: { name: string; x: number; y: number }[];
+      prices: number[];
       timeLimitSec: number;
       points: number;
     }

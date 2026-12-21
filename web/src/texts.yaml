@@ -47,6 +47,7 @@ host:
     ham_cut: "Find the line that cuts the ham exactly in half!"
     trace_marks: "Draw the scratch marks!"
     multi_select: "Select all that apply -- more than one answer may be correct!"
+    price_map: "Drag each price to the right hotel on your phone!"
     rank_order: "Put them in order on your phone: {top} first, {bottom} last!"
     drag_count: "Drag as many \"{label}\" as you count, then lock it in!"
     open_answer: "Type your answer on your phone!"
@@ -199,6 +200,9 @@ boards:
     done: "🏺 Bet it"
   multiSelect:
     done: "✅ Lock in answers"
+  priceMap:
+    allPlaced: "Every price is on the map"
+    done: "🏨 Book it"
   rankOrder:
     top: "Drag them into order. 1 = {label}"
     bottom: "{place} = {label}"

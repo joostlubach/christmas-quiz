@@ -7,6 +7,7 @@ import { PodiumOrder } from '../../components/PodiumOrder';
 import { HamCutBoard } from '../../components/HamCutBoard';
 import { MultiSelectBoard } from '../../components/MultiSelectBoard';
 import { RankOrderBoard } from '../../components/RankOrderBoard';
+import { PriceMapBoard } from '../../components/PriceMapBoard';
 import { TraceMarksBoard } from '../../components/TraceMarksBoard';
 import { TravelMapBoard } from '../../components/TravelMapBoard';
 import { SketchBoard } from '../../components/SketchBoard';
@@ -155,6 +156,18 @@ export function PlayerQuestion({
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
           onSubmit={onAnswer}
+        />
+      )}
+
+      {question.type === 'price_map' && (
+        <PriceMapBoard
+          mapUrl={question.mapUrl}
+          aspectRatio={question.aspectRatio}
+          hotels={question.hotels}
+          prices={question.prices}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={(selected) => onAnswer({ selected })}
         />
       )}
 

@@ -17,6 +17,7 @@ import { RivalAnswerReveal } from './RivalAnswerReveal';
 import { CorrectTally } from './CorrectTally';
 import { PlayerAnswerView } from './PlayerAnswerView';
 import { PlayerPicker } from './PlayerPicker';
+import { PriceMap } from '../../components/PriceMap';
 import { t } from '../../texts';
 
 export function HostReveal({
@@ -204,6 +205,18 @@ export function HostReveal({
                 <span className="hint">{t('host.reveal.gotItRight', { count: view.optionCounts[i] ?? 0 })}</span>
               </>
             ))}
+          />
+          {correctTally}
+        </>
+      ) : question.type === 'price_map' ? (
+        <>
+          <PriceMap
+            mapUrl={question.mapUrl}
+            aspectRatio={question.aspectRatio}
+            hotels={question.hotels}
+            prices={question.correctPrices ?? question.hotels.map(() => null)}
+            notes={question.hotels.map((_, h) => t('host.reveal.gotItRight', { count: view.optionCounts[h] ?? 0 }))}
+            large
           />
           {correctTally}
         </>

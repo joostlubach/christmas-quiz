@@ -26,6 +26,7 @@ import {
 import { sampleQuestions } from './questions.sample';
 import { CATEGORIES } from './categories';
 import { POINT_FACTORS } from './point-factors';
+import { countCorrectPrices, priceOptions } from './price-map';
 import { addNpcs, answerForNpcs, planNpcAnswers } from './npc';
 import { isRealAnswer, matchAnswers, matchesOpenAnswer, scoreHitList } from './open-answer';
 import {
@@ -433,6 +434,16 @@ export class GameService {
       value = countCorrectFloors(selection, question.photos);
       correct = value === total;
       pointsAwarded = Math.round((question.points * value) / total);
+    } else if (question.type === 'price_map') {
+      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
+        throw new ForbiddenException('Wrong answer shape for this question');
+      }
+      selection = (answer as number[]).slice(0, question.hotels.length);
+      const total = question.hotels.length;
+      value = countCorrectPrices(selection, question.hotels);
+      correct = value === total;
+      pointsAwarded =
+        value > 0 ? scoreForAnswer(Math.round((question.points * value) / total), question.timeLimitSec, elapsedMs) : 0;
     } else if (question.type === 'rank_order') {
       if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
         throw new ForbiddenException('Wrong answer shape for this question');
@@ -558,6 +569,13 @@ export class GameService {
             (_, i) =>
               Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.includes(i)).length,
           )
+        : question.type === 'price_map'
+        ? question.hotels.map((hotel, h) => {
+            const options = priceOptions(question.hotels);
+            return Object.values(room.players).filter(
+              (p) => options[p.answers[question.id]?.selection?.[h] ?? -1] === hotel.price,
+            ).length;
+          })
         : question.type === 'rank_order'
         ? question.items.map((item, place) => {
             const options = rankOptions(question.items);
@@ -749,6 +767,20 @@ export class GameService {
           timeLimitSec: question.timeLimitSec,
           points: question.points,
           ...(revealed ? { correctFloors: question.photos.map((photo) => photo.floor) } : {}),
+        };
+      } else if (question.type === 'price_map') {
+        hostQuestion = {
+          id: question.id,
+          type: 'price_map',
+          title: question.title,
+          text: question.text,
+          mapUrl: question.mapUrl,
+          aspectRatio: question.aspectRatio,
+          hotels: question.hotels.map(({ price: _, ...hotel }) => hotel),
+          prices: priceOptions(question.hotels),
+          timeLimitSec: question.timeLimitSec,
+          points: question.points,
+          ...(revealed ? { correctPrices: question.hotels.map((hotel) => hotel.price) } : {}),
         };
       } else if (question.type === 'rank_order') {
         hostQuestion = {
@@ -955,6 +987,19 @@ export class GameService {
           timeLimitSec: question.timeLimitSec,
           points: question.points,
         };
+      } else if (question.type === 'price_map') {
+        playerQuestion = {
+          id: question.id,
+          type: 'price_map',
+          title: question.title,
+          text: question.playerText ?? question.text,
+          mapUrl: question.mapUrl,
+          aspectRatio: question.aspectRatio,
+          hotels: question.hotels.map(({ price: _, ...hotel }) => hotel),
+          prices: priceOptions(question.hotels),
+          timeLimitSec: question.timeLimitSec,
+          points: question.points,
+        };
       } else if (question.type === 'rank_order') {
         playerQuestion = {
           id: question.id,
@@ -1005,6 +1050,7 @@ export class GameService {
       }
       else if (question.type === 'multi_select') correctValue = question.options.length;
       else if (question.type === 'rank_order') correctValue = question.items.length;
+      else if (question.type === 'price_map') correctValue = question.hotels.length;
       else if (question.type === 'photo_floors') correctValue = question.photos.length;
       else if (question.type === 'menu_order') correctValue = question.menu.length;
       else if (question.type === 'multi_text') correctValue = question.boxes;

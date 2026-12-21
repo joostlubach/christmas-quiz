@@ -2561,3 +2561,135 @@ textarea.json-editor {
   color: rgba(0, 0, 0, 0.3);
   font-size: 1.2rem;
 }
+
+.price-map {
+  position: relative;
+  background-size: 100% 100%;
+  border-radius: 16px;
+  border: 3px solid white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  user-select: none;
+}
+
+.price-pin {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.price-bubble {
+  --booking-blue: #003b95;
+  position: relative;
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--booking-blue);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.price-pin .price-bubble {
+  position: absolute;
+  bottom: 6px;
+  transform: translateX(-50%);
+}
+
+.price-pin .price-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--booking-blue);
+}
+
+.price-bubble.empty {
+  background: white;
+  color: var(--booking-blue);
+  outline: 2px dashed var(--booking-blue);
+  outline-offset: -2px;
+}
+
+.price-bubble.empty::after {
+  border-top-color: white;
+}
+
+.price-bubble.right {
+  --booking-blue: #008234;
+}
+
+.price-bubble.wrong {
+  --booking-blue: #d4111e;
+}
+
+.price-bubble.draggable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.price-bubble.dragging {
+  opacity: 0.3;
+}
+
+.price-pin-name {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 0.65rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.price-pin-note {
+  font-weight: 600;
+  color: #555;
+}
+
+.price-map.large .price-bubble {
+  font-size: 1.1rem;
+  padding: 6px 12px;
+}
+
+.price-map.large .price-pin-name {
+  font-size: 0.9rem;
+}
+
+.price-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  min-height: 56px;
+  padding: 10px;
+  border: 3px dashed rgba(0, 59, 149, 0.35);
+  border-radius: 16px;
+}
+
+.price-tray .price-bubble {
+  font-size: 1rem;
+  padding: 8px 12px;
+}
+
+.price-drag-ghost {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1000;
+  font-size: 1rem;
+  padding: 8px 12px;
+}

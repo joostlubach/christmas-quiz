@@ -16,23 +16,21 @@ import { DistributiveOmit, Question } from './types'
 //   },
 export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
   {
-    // Typical price per night, roughly, from price comparison sites (Kayak,
-    // Momondo, HotelsCombined) in December 2026. They swing a lot by date.
-    type: 'rank_order',
+    // Typical price per night from price comparison sites, December 2026.
+    type: 'price_map',
     ...texts('hotels'),
     category: 'wonder',
-    items: [
-      { label: 'Waldorf Astoria', detail: '~€1,000 a night' },
-      // Sounds like a pub, is a five-star hotel on the Keizersgracht.
-      { label: 'The Dylan', detail: '~€650' },
-      { label: 'Pulitzer', detail: '~€500' },
-      { label: 'Hotel Okura', detail: '~€400' },
-      { label: 'citizenM Amsterdam South', detail: '~€150' },
-      { label: 'Hans Brinker', detail: '~€90' },
+    mapUrl: '/images/amsterdam-map.svg',
+    aspectRatio: 0.9,
+    hotels: [
+      { name: 'Pulitzer', price: 500, x: 0.116, y: 0.31 },
+      { name: 'The Dylan', price: 650, x: 0.29, y: 0.38 },
+      { name: 'Waldorf Astoria', price: 1000, x: 0.666, y: 0.323 },
+      { name: 'Hans Brinker', price: 90, x: 0.5, y: 0.475 },
+      { name: 'Hotel Okura', price: 400, x: 0.678, y: 0.775 },
+      { name: 'citizenM South', price: 150, x: 0.4, y: 0.88 },
     ],
-    topLabel: 'most expensive',
-    bottomLabel: 'cheapest',
-    timeLimitSec: 40,
+    timeLimitSec: 45,
     points: 1000,
   },
 ]

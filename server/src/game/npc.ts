@@ -1,6 +1,7 @@
 import { AVATAR_KEYS } from './avatars';
 import { countCorrectFloors, isCorrectOption, newToken, rankOptions, scoreCount, scoreDistance, scoreEstimate, scoreForAnswer, scoreRank } from './room.util';
 import { AnswerEntry } from '../storage/room-parts';
+import { countCorrectPrices, priceOptions } from './price-map';
 import { Player, PlayerAnswer, Question, Room } from './types';
 
 // Fills every avatar nobody picked with an NPC, for a runthrough. Returns
@@ -106,6 +107,15 @@ function randomAnswer(question: Question, answeredAtMs: number): PlayerAnswer {
       pointsAwarded: Math.round((question.points * count) / question.photos.length),
       selection: picks,
     };
+  }
+  if (question.type === 'price_map') {
+    const options = priceOptions(question.hotels);
+    const picks = question.hotels.map((hotel) => options.indexOf(hotel.price));
+    for (let i = 0; i < picks.length - 1; i++) {
+      if (Math.random() > NPC_RIGHT_CHANCE) [picks[i], picks[i + 1]] = [picks[i + 1], picks[i]];
+    }
+    const count = countCorrectPrices(picks, question.hotels);
+    return { ...withShare(count / picks.length, count, count === picks.length), selection: picks };
   }
   if (question.type === 'rank_order') {
     // The right order, with a few neighbours swapped.

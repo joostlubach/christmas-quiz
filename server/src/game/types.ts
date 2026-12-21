@@ -234,6 +234,23 @@ export interface MapPin {
   side?: 'left' | 'right';
 }
 
+// Player drags each price onto the hotel pin it belongs to. Scored per hotel.
+export interface PriceMapQuestion extends QuestionBase {
+  type: 'price_map';
+  mapUrl: string;
+  aspectRatio: number;
+  hotels: PriceMapHotel[];
+}
+
+export interface PriceMapHotel {
+  name: string;
+  // Euros per night.
+  price: number;
+  x: number;
+  y: number;
+  side?: 'left' | 'right';
+}
+
 // Player drags each person's avatar onto the map stop where they were.
 // Scored per person placed at the right stop.
 export interface TravelMapQuestion extends QuestionBase {
@@ -281,6 +298,7 @@ export type Question =
   | HamCutQuestion
   | MultiSelectQuestion
   | RankOrderQuestion
+  | PriceMapQuestion
   | MenuOrderQuestion
   | OpenAnswerQuestion
   | MultiTextQuestion
@@ -388,6 +406,7 @@ export type HostQuestionView = DistributiveOmit<
   | Omit<HamCutQuestion, 'rows'>
   | (Omit<MultiSelectQuestion, 'correctIndexes'> & { correctIndexes?: number[] })
   | (Omit<RankOrderQuestion, 'items'> & { options: string[]; items?: RankItem[] })
+  | (Omit<PriceMapQuestion, 'hotels'> & { hotels: Omit<PriceMapHotel, 'price'>[]; prices: number[]; correctPrices?: number[] })
   | (Omit<MenuOrderQuestion, 'correctIndexes'> & { correctIndexes?: number[] })
   | OpenAnswerQuestion
   | (Omit<MultiTextQuestion, 'correctAnswers'> & { correctAnswers?: string[] })
@@ -450,6 +469,7 @@ export type PlayerQuestionView = DistributiveOmit<
   | Omit<MultiSelectQuestion, 'correctIndexes'>
   // Options are sorted alphabetically so they don't leak the answer.
   | (Omit<RankOrderQuestion, 'items'> & { options: string[] })
+  | (Omit<PriceMapQuestion, 'hotels'> & { hotels: Omit<PriceMapHotel, 'price'>[]; prices: number[] })
   | Omit<MenuOrderQuestion, 'correctIndexes'>
   | Omit<OpenAnswerQuestion, 'correctAnswer'>
   | Omit<MultiTextQuestion, 'correctAnswers'>

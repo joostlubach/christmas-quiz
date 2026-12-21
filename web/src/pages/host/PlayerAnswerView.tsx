@@ -11,6 +11,8 @@ import { SketchMap } from '../../components/SketchMap';
 import { TraceMarksView } from '../../components/TraceMarksView';
 import { TravelMap } from '../../components/TravelMap';
 import { isCorrectOption } from '../../scoring';
+import { PriceMap } from '../../components/PriceMap';
+import { formatPrice } from '../../priceMap';
 import { t } from '../../texts';
 
 // One player's answer at the reveal, drawn the way they gave it.
@@ -71,6 +73,23 @@ function AnswerBody({ question, answer, avatar }: { question: HostQuestionView; 
           })}
         </ol>
       );
+    case 'price_map': {
+      const picked = question.hotels.map((_, h) => question.prices[answer.selection?.[h] ?? -1] ?? null);
+      const right = (h: number) => picked[h] !== null && picked[h] === question.correctPrices?.[h];
+      return (
+        <PriceMap
+          mapUrl={question.mapUrl}
+          aspectRatio={question.aspectRatio}
+          hotels={question.hotels}
+          prices={picked}
+          marks={picked.map((p, h) => (p === null ? null : right(h) ? 'right' : 'wrong'))}
+          notes={question.hotels.map((_, h) =>
+            right(h) || question.correctPrices === undefined ? null : formatPrice(question.correctPrices[h]),
+          )}
+          large
+        />
+      );
+    }
     case 'rank_order':
       return (
         <ol className="tally-list">

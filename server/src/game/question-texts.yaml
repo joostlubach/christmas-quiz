@@ -16,7 +16,7 @@ hotels:
   title: No room at the inn
   host: |-
     And it came to pass in those days that Joseph and Mary, from Manchester, went up to Amsterdam to celebrate their bachelor and bachelorette party.
-    Alas, every hotel was too expensive.
+    So they looked on Booking.com, but alas, only six hotels were left.
 
-    Put these hotels in order of their average price for a standard double room with a private bathroom, the most expensive first.
-  player: Put the hotels in order of price, most expensive first.
+    Drag each price per night to the right hotel!
+  player: Drag each price per night to the right hotel.

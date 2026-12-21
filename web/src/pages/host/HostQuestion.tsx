@@ -9,6 +9,8 @@ import { PinMap } from '../../components/PinMap';
 import { QuestionText } from '../../components/QuestionText';
 import { PhotoStrip } from '../../components/PhotoStrip';
 import { usePhotoIndex } from '../../hooks/usePhotoIndex';
+import { PriceMap } from '../../components/PriceMap';
+import { formatPrice } from '../../priceMap';
 import { t } from '../../texts';
 
 // Answering is open; the server moves on to the reveal once time is up or everyone has answered.
@@ -87,6 +89,24 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
         <p className="subtitle">{t('host.question.open_answer')}</p>
       ) : question.type === 'multi_select' ? (
         <p className="subtitle">{t('host.question.multi_select')}</p>
+      ) : question.type === 'price_map' ? (
+        <>
+          <p className="subtitle">{t('host.question.price_map')}</p>
+          <PriceMap
+            mapUrl={question.mapUrl}
+            aspectRatio={question.aspectRatio}
+            hotels={question.hotels}
+            prices={question.hotels.map(() => null)}
+            large
+          />
+          <div className="price-tray">
+            {question.prices.map((price) => (
+              <span key={price} className="price-bubble">
+                {formatPrice(price)}
+              </span>
+            ))}
+          </div>
+        </>
       ) : question.type === 'rank_order' ? (
         <>
           <p className="subtitle">

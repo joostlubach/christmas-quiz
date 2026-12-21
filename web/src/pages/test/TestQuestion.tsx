@@ -28,6 +28,9 @@ import { PodiumOrder } from '../../components/PodiumOrder';
 import { HamCutBoard } from '../../components/HamCutBoard';
 import { MultiSelectBoard } from '../../components/MultiSelectBoard';
 import { RankOrderBoard } from '../../components/RankOrderBoard';
+import { PriceMapBoard } from '../../components/PriceMapBoard';
+import { PriceMap } from '../../components/PriceMap';
+import { countCorrectPrices, formatPrice, priceOptions } from '../../priceMap';
 import { TraceMarksBoard } from '../../components/TraceMarksBoard';
 import { TravelMapBoard } from '../../components/TravelMapBoard';
 import { SketchBoard } from '../../components/SketchBoard';
@@ -68,6 +71,7 @@ export function TestQuestion({
     question.type === 'situation_sketch' ||
     question.type === 'ham_cut' ||
     question.type === 'multi_select' ||
+    question.type === 'price_map' ||
     question.type === 'menu_order' ||
     question.type === 'multi_text' ||
     question.type === 'trace_marks' ||
@@ -85,6 +89,8 @@ export function TestQuestion({
       ? question.options.length
       : question.type === 'rank_order'
       ? question.items.length
+      : question.type === 'price_map'
+      ? question.hotels.length
       : question.type === 'menu_order'
       ? question.menu.length
       : question.type === 'open_answer'
@@ -106,6 +112,7 @@ export function TestQuestion({
   );
   const [pin, setPin] = useState<Point | null>(null);
   const [rankOrder, setRankOrder] = useState<number[]>([]);
+  const [pricePicks, setPricePicks] = useState<number[]>([]);
   const [photoUrls] = useState(() => (question.type === 'photo_floors' ? question.photos.map((p) => p.imageUrl) : []));
   const [podiumGroups] = useState(() =>
     question.type === 'podium_order' ? question.correctOrder.map((group) => [...group].sort()) : [],
@@ -127,6 +134,9 @@ export function TestQuestion({
       value = scoreTraceMarks(answer.strokes, question.marks, question.aspectRatio);
     } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'selected' in answer && question.type === 'multi_select') {
       value = countCorrectSelections(answer.selected, question.correctIndexes, question.options.length);
+    } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'selected' in answer && question.type === 'price_map') {
+      setPricePicks(answer.selected);
+      value = countCorrectPrices(answer.selected, question.hotels);
     } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'selected' in answer && question.type === 'rank_order') {
       setRankOrder(answer.selected);
       const scored = scoreRank(answer.selected, question.items);
@@ -237,6 +247,26 @@ export function TestQuestion({
               aspectRatio={question.aspectRatio}
               pins={pin ? [{ key: 'me', avatar: TEST_AVATAR, ...pin }] : []}
               answer={question.answer}
+            />
+          </div>
+        ) : question.type === 'price_map' && result.value !== null ? (
+          <div className="travel-board">
+            <h2 className="title">{resultTitle(result)}</h2>
+            <p className="subtitle">
+              {result.value} / {question.hotels.length} right · +{result.pointsAwarded} points
+            </p>
+            <PriceMap
+              mapUrl={question.mapUrl}
+              aspectRatio={question.aspectRatio}
+              hotels={question.hotels}
+              prices={question.hotels.map((_, h) => priceOptions(question.hotels)[pricePicks[h]] ?? null)}
+              marks={question.hotels.map((hotel, h) => {
+                const picked = priceOptions(question.hotels)[pricePicks[h]];
+                return picked === undefined ? null : picked === hotel.price ? 'right' : 'wrong';
+              })}
+              notes={question.hotels.map((hotel, h) =>
+                priceOptions(question.hotels)[pricePicks[h]] === hotel.price ? null : formatPrice(hotel.price),
+              )}
             />
           </div>
         ) : question.type === 'rank_order' && result.value !== null ? (
@@ -401,6 +431,18 @@ export function TestQuestion({
       {!result && question.type === 'multi_select' && (
         <MultiSelectBoard
           options={question.options}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={(selected) => finish({ selected })}
+        />
+      )}
+
+      {!result && question.type === 'price_map' && (
+        <PriceMapBoard
+          mapUrl={question.mapUrl}
+          aspectRatio={question.aspectRatio}
+          hotels={question.hotels}
+          prices={priceOptions(question.hotels)}
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
           onSubmit={(selected) => finish({ selected })}
