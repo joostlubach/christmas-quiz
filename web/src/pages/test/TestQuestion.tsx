@@ -9,6 +9,8 @@ import {
   countCorrectSelections,
   isCorrectOption,
   mapDistanceKm,
+  rankOptions,
+  scoreRank,
   scoreCount,
   scoreDistance,
   scoreForAnswer,
@@ -25,6 +27,7 @@ import { DragCanvas, dragSoundPropsFor } from '../../components/DragCanvas';
 import { PodiumOrder } from '../../components/PodiumOrder';
 import { HamCutBoard } from '../../components/HamCutBoard';
 import { MultiSelectBoard } from '../../components/MultiSelectBoard';
+import { RankOrderBoard } from '../../components/RankOrderBoard';
 import { TraceMarksBoard } from '../../components/TraceMarksBoard';
 import { TravelMapBoard } from '../../components/TravelMapBoard';
 import { SketchBoard } from '../../components/SketchBoard';
@@ -80,6 +83,8 @@ export function TestQuestion({
       ? 100
       : question.type === 'multi_select'
       ? question.options.length
+      : question.type === 'rank_order'
+      ? question.items.length
       : question.type === 'menu_order'
       ? question.menu.length
       : question.type === 'open_answer'
@@ -100,6 +105,7 @@ export function TestQuestion({
     question.type === 'travel_map' ? question.correctGroups.flat().sort() : [],
   );
   const [pin, setPin] = useState<Point | null>(null);
+  const [rankOrder, setRankOrder] = useState<number[]>([]);
   const [photoUrls] = useState(() => (question.type === 'photo_floors' ? question.photos.map((p) => p.imageUrl) : []));
   const [podiumGroups] = useState(() =>
     question.type === 'podium_order' ? question.correctOrder.map((group) => [...group].sort()) : [],
@@ -121,6 +127,11 @@ export function TestQuestion({
       value = scoreTraceMarks(answer.strokes, question.marks, question.aspectRatio);
     } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'selected' in answer && question.type === 'multi_select') {
       value = countCorrectSelections(answer.selected, question.correctIndexes, question.options.length);
+    } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'selected' in answer && question.type === 'rank_order') {
+      setRankOrder(answer.selected);
+      const scored = scoreRank(answer.selected, question.items);
+      value = scored.exact;
+      hitShare = scored.share;
     } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'selected' in answer && question.type === 'menu_order') {
       value = countCorrectMenuPicks(answer.selected, question.menu, question.correctIndexes);
     } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'texts' in answer && question.type === 'multi_text') {
@@ -217,7 +228,7 @@ export function TestQuestion({
           </div>
         ) : question.type === 'map_pin' && result.value !== null ? (
           <div className="travel-board">
-            <h2 className="title">{result.correct ? 'Perfetto! 🎉' : result.pointsAwarded > 0 ? 'Quasi! 👌' : 'Peccato! 😅'}</h2>
+            <h2 className="title">{resultTitle(result)}</h2>
             <p className="subtitle">
               {result.value} km off · +{result.pointsAwarded} points
             </p>
@@ -228,9 +239,35 @@ export function TestQuestion({
               answer={question.answer}
             />
           </div>
+        ) : question.type === 'rank_order' && result.value !== null ? (
+          <div className="multi-select-board">
+            <h2 className="title">{resultTitle(result)}</h2>
+            <p className="subtitle">
+              {result.value} / {question.items.length} spot on · +{result.pointsAwarded} points
+            </p>
+            <ol className="tally-list">
+              {question.items.map((item, place) => {
+                const mine = rankOrder.findIndex((i) => rankOptions(question.items)[i] === item.label);
+                const off = mine === -1 ? Infinity : Math.abs(mine - place);
+                return (
+                  <li key={item.label} className={off === 0 ? 'correct' : off === 1 ? '' : 'dimmed'}>
+                    <div className="tally-row">
+                      <span>
+                        {place + 1}. {item.label}
+                        {item.detail ? ` · ${item.detail}` : ''}
+                      </span>
+                      <span>
+                        {mine === -1 ? '–' : `you: ${mine + 1}`} {off === 0 ? '✅' : off === 1 ? '👌' : '❌'}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         ) : question.type === 'money_vase' && result.value !== null ? (
           <div>
-            <h2 className="title">{result.correct ? 'Perfetto! 🎉' : result.pointsAwarded > 0 ? 'Quasi! 👌' : 'Peccato! 😅'}</h2>
+            <h2 className="title">{resultTitle(result)}</h2>
             <p className="subtitle">
               You bet {formatEuro(result.value)} · correct was {formatEuro(question.correctCents)} · +{result.pointsAwarded}{' '}
               points
@@ -370,6 +407,17 @@ export function TestQuestion({
         />
       )}
 
+      {!result && question.type === 'rank_order' && (
+        <RankOrderBoard
+          options={rankOptions(question.items)}
+          topLabel={question.topLabel}
+          bottomLabel={question.bottomLabel}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={(selected) => finish({ selected })}
+        />
+      )}
+
       {!result && question.type === 'photo_floors' && (
         <PhotoFloorsBoard
           floors={question.floors}
@@ -422,12 +470,12 @@ function ResultBanner({
 }) {
   const seconds = (result.elapsedMs / 1000).toFixed(1);
   if (result.value === null) {
-    return <h2 className="title">Tempo scaduto! ⏰</h2>;
+    return <h2 className="title">Out of time! ⏰</h2>;
   }
   return (
     <div>
       <h2 className="title">
-        {result.correct ? 'Perfetto! 🎉' : result.pointsAwarded > 0 ? 'Quasi! 👌' : 'Peccato! 😅'}
+        {resultTitle(result)}
       </h2>
       <p className="subtitle">
         {isPercent
@@ -449,4 +497,8 @@ function optionClass(i: number, correctIndex: number | number[], result: TestRes
   const classes = ['shape-btn', `shape-${i}`];
   if (result) classes.push(isCorrectOption(correctIndex, i) ? 'correct' : 'dimmed');
   return classes.join(' ');
+}
+
+function resultTitle(result: TestResult) {
+  return result.correct ? 'Ho ho ho, correct! 🎉' : result.pointsAwarded > 0 ? 'Almost! 👌' : 'Lump of coal! 🪨';
 }

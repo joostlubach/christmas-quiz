@@ -2523,3 +2523,7 @@ textarea.json-editor {
   padding: 8px 16px;
   font-weight: 600;
 }
+
+.tally-row > span:last-child {
+  white-space: nowrap;
+}

@@ -142,6 +142,19 @@ export interface MultiSelectInput {
   points: number;
 }
 
+export interface RankOrderInput {
+  type: 'rank_order';
+  title: string;
+  text: string;
+  playerText?: string;
+  // In the right order, first place first.
+  items: { label: string; detail?: string }[];
+  topLabel: string;
+  bottomLabel: string;
+  timeLimitSec: number;
+  points: number;
+}
+
 export interface TraceMarksInput {
   type: 'trace_marks';
   title: string;
@@ -231,6 +244,7 @@ export type QuestionInput =
   | SituationSketchInput
   | HamCutInput
   | MultiSelectInput
+  | RankOrderInput
   | MenuOrderInput
   | OpenAnswerInput
   | MultiTextInput
