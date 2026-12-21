@@ -14,7 +14,7 @@ Ik wil jullie graag voorstellen aan Joey (18) en Mary (16) uit Manchester.
 >
 > Drag each price per night to the right hotel!
 
-Kaart van Amsterdam in Booking.com-stijl met 6 pins; spelers slepen de prijzen naar de juiste hotels. 45 seconden.
+Echte kaart van Amsterdam (OpenStreetMap, Booking.com-stijl) met 6 pins zonder namen: welke pin welk hotel is, hoort bij de vraag. Spelers slepen de prijzen naar de pins. 45 seconden. Bij de onthulling staan de namen in een lijst naast de kaart.
 
 | Hotel | Prijs per nacht (ca.) |
 |---|---|
