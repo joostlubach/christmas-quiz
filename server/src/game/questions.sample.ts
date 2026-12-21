@@ -17,18 +17,19 @@ import { DistributiveOmit, Question } from './types'
 export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
   {
     // Typical price per night from price comparison sites, December 2026.
+    // Positions from tools/make-map.py.
     type: 'price_map',
     ...texts('hotels'),
     category: 'wonder',
-    mapUrl: '/images/amsterdam-map.svg',
-    aspectRatio: 0.9,
+    mapUrl: '/images/amsterdam-map.jpg',
+    aspectRatio: 0.6413,
     hotels: [
-      { name: 'Pulitzer', price: 500, x: 0.116, y: 0.31 },
-      { name: 'The Dylan', price: 650, x: 0.29, y: 0.38 },
-      { name: 'Waldorf Astoria', price: 1000, x: 0.666, y: 0.323 },
-      { name: 'Hans Brinker', price: 90, x: 0.5, y: 0.475 },
-      { name: 'Hotel Okura', price: 400, x: 0.678, y: 0.775 },
-      { name: 'citizenM South', price: 150, x: 0.4, y: 0.88 },
+      { name: 'Pulitzer', price: 500, x: 0.344, y: 0.117 },
+      { name: 'The Dylan', price: 650, x: 0.357, y: 0.206 },
+      { name: 'Waldorf Astoria', price: 1000, x: 0.665, y: 0.32 },
+      { name: 'Hans Brinker', price: 90, x: 0.456, y: 0.347 },
+      { name: 'Hotel Okura', price: 400, x: 0.576, y: 0.722 },
+      { name: 'citizenM South', price: 150, x: 0.166, y: 0.89 },
     ],
     timeLimitSec: 45,
     points: 1000,

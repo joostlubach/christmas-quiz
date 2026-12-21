@@ -12,6 +12,7 @@ import { TraceMarksView } from '../../components/TraceMarksView';
 import { TravelMap } from '../../components/TravelMap';
 import { isCorrectOption } from '../../scoring';
 import { PriceMap } from '../../components/PriceMap';
+import { PriceList } from '../../components/PriceList';
 import { formatPrice } from '../../priceMap';
 import { t } from '../../texts';
 
@@ -75,19 +76,24 @@ function AnswerBody({ question, answer, avatar }: { question: HostQuestionView; 
       );
     case 'price_map': {
       const picked = question.hotels.map((_, h) => question.prices[answer.selection?.[h] ?? -1] ?? null);
-      const right = (h: number) => picked[h] !== null && picked[h] === question.correctPrices?.[h];
+      const marks = picked.map((p, h) => (p === null ? null : p === question.correctPrices?.[h] ? 'right' : 'wrong'));
       return (
-        <PriceMap
-          mapUrl={question.mapUrl}
-          aspectRatio={question.aspectRatio}
-          hotels={question.hotels}
-          prices={picked}
-          marks={picked.map((p, h) => (p === null ? null : right(h) ? 'right' : 'wrong'))}
-          notes={question.hotels.map((_, h) =>
-            right(h) || question.correctPrices === undefined ? null : formatPrice(question.correctPrices[h]),
-          )}
-          large
-        />
+        <div className="price-reveal">
+          <PriceMap
+            mapUrl={question.mapUrl}
+            aspectRatio={question.aspectRatio}
+            hotels={question.hotels}
+            prices={picked}
+            marks={marks}
+            large
+          />
+          <PriceList
+            hotels={question.hotels}
+            prices={question.correctPrices ?? []}
+            extras={picked.map((p, h) => (p === null ? '–' : `${formatPrice(p)} ${marks[h] === 'right' ? '✅' : '❌'}`))}
+            marks={marks}
+          />
+        </div>
       );
     }
     case 'rank_order':

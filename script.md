@@ -1,12 +1,11 @@
-# Vragen
+# Script
 
-## Scoring
+## Akte 1
 
-- **Snelheid:** elke vraag begint op de volle punten en zakt lineair naar de helft als de tijd om is. Dat komt bovenop het deel dat je goed had (zie *Scoring* per vraag).
-- Antwoorden sluit als de tijd om is, of 2 seconden nadat iedereen heeft geantwoord.
-- Na elke 5e vraag komt de tussenstand; na de laatste vraag meteen de uitslag.
+Ik wil jullie graag voorstellen aan Joey (18) en Mary (16) uit Manchester.
 
-## The wonder of Christmas
+- Afbeelding 1
+
 
 ### 1. No room at the inn
 

@@ -18,6 +18,7 @@ import { CorrectTally } from './CorrectTally';
 import { PlayerAnswerView } from './PlayerAnswerView';
 import { PlayerPicker } from './PlayerPicker';
 import { PriceMap } from '../../components/PriceMap';
+import { PriceList } from '../../components/PriceList';
 import { t } from '../../texts';
 
 export function HostReveal({
@@ -210,14 +211,20 @@ export function HostReveal({
         </>
       ) : question.type === 'price_map' ? (
         <>
-          <PriceMap
-            mapUrl={question.mapUrl}
-            aspectRatio={question.aspectRatio}
-            hotels={question.hotels}
-            prices={question.correctPrices ?? question.hotels.map(() => null)}
-            notes={question.hotels.map((_, h) => t('host.reveal.gotItRight', { count: view.optionCounts[h] ?? 0 }))}
-            large
-          />
+          <div className="price-reveal">
+            <PriceMap
+              mapUrl={question.mapUrl}
+              aspectRatio={question.aspectRatio}
+              hotels={question.hotels}
+              prices={question.correctPrices ?? question.hotels.map(() => null)}
+              large
+            />
+            <PriceList
+              hotels={question.hotels}
+              prices={question.correctPrices ?? []}
+              extras={question.hotels.map((_, h) => `${view.optionCounts[h] ?? 0} ✅`)}
+            />
+          </div>
           {correctTally}
         </>
       ) : question.type === 'rank_order' ? (

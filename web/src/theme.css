@@ -2693,3 +2693,31 @@ textarea.json-editor {
   font-size: 1rem;
   padding: 8px 12px;
 }
+
+.price-map-credit {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  font-size: 0.55rem;
+  color: #777;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.price-reveal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.price-list {
+  max-width: 420px;
+}
+
+.price-list .price-bubble {
+  margin-right: 6px;
+}

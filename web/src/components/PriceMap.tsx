@@ -1,7 +1,8 @@
 import { PointerEvent } from 'react';
 import { formatPrice } from '../priceMap';
 
-// A Booking.com-style map with a price pin per hotel. Each pin is a drop target
+// A Booking.com-style map with a price pin per hotel. No names: knowing which
+// pin is which hotel is part of the question. Each pin is a drop target
 // (`data-hotel-index`) for PriceMapBoard.
 export function PriceMap({
   mapUrl,
@@ -30,7 +31,7 @@ export function PriceMap({
       className={`price-map ${large ? 'large' : ''}`}
       style={{
         aspectRatio: String(aspectRatio),
-        width: `min(100%, calc(${large ? 66 : 58}vh * ${aspectRatio}))`,
+        width: `min(100%, calc(${large ? 70 : 58}vh * ${aspectRatio}))`,
         backgroundImage: `url(${mapUrl})`,
       }}
       data-price-map
@@ -52,13 +53,11 @@ export function PriceMap({
             >
               {price === null ? '€ ?' : formatPrice(price)}
             </div>
-            <div className="price-pin-name" data-hotel-index={h}>
-              {hotel.name}
-              {notes?.[h] && <span className="price-pin-note">{notes[h]}</span>}
-            </div>
+            {notes?.[h] && <div className="price-pin-name">{notes[h]}</div>}
           </div>
         );
       })}
+      <span className="price-map-credit">© OpenStreetMap contributors</span>
     </div>
   );
 }

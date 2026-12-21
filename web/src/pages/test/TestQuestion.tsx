@@ -30,6 +30,7 @@ import { MultiSelectBoard } from '../../components/MultiSelectBoard';
 import { RankOrderBoard } from '../../components/RankOrderBoard';
 import { PriceMapBoard } from '../../components/PriceMapBoard';
 import { PriceMap } from '../../components/PriceMap';
+import { PriceList } from '../../components/PriceList';
 import { countCorrectPrices, formatPrice, priceOptions } from '../../priceMap';
 import { TraceMarksBoard } from '../../components/TraceMarksBoard';
 import { TravelMapBoard } from '../../components/TravelMapBoard';
@@ -264,9 +265,14 @@ export function TestQuestion({
                 const picked = priceOptions(question.hotels)[pricePicks[h]];
                 return picked === undefined ? null : picked === hotel.price ? 'right' : 'wrong';
               })}
-              notes={question.hotels.map((hotel, h) =>
-                priceOptions(question.hotels)[pricePicks[h]] === hotel.price ? null : formatPrice(hotel.price),
-              )}
+            />
+            <PriceList
+              hotels={question.hotels}
+              prices={question.hotels.map((hotel) => hotel.price)}
+              extras={question.hotels.map((hotel, h) => {
+                const picked = priceOptions(question.hotels)[pricePicks[h]];
+                return picked === undefined ? '–' : `${formatPrice(picked)} ${picked === hotel.price ? '✅' : '❌'}`;
+              })}
             />
           </div>
         ) : question.type === 'rank_order' && result.value !== null ? (
