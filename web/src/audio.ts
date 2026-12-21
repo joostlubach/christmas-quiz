@@ -1,11 +1,11 @@
 const SOUND_FILES = {
-  background: '/audio/tarantella-alt.mp3',
-  quizMusic: '/audio/luncheon-kingdom.mp3',
-  standings: '/audio/standings.mp3',
+  background: '/audio/jingle-bells.mp3',
+  quizMusic: '/audio/deck-the-halls.mp3',
+  standings: '/audio/we-wish-you.mp3',
   fidatidime: '/audio/fidatidime.mp3',
-  finalLap: '/audio/mario-kart-wii-music-final-lap.mp3',
-  died: '/audio/mario-died.mp3',
-  coin: '/audio/mario_coin_sound_1.mp3',
+  finalLap: '/audio/jingle-bells-fast.mp3',
+  died: '/audio/sad-trombone.mp3',
+  coin: '/audio/ding.mp3',
 } as const;
 
 export type SoundKey = keyof typeof SOUND_FILES;

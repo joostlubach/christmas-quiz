@@ -221,7 +221,7 @@ export function formatEuro(cents: number): string {
   return new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' }).format(cents / 100);
 }
 
-// Coins get the Mario coin sound; bills a synthesized crinkly paper rustle.
+// Coins get a sleigh-bell ding; bills a synthesized crinkly paper rustle.
 function playDropSound(cents: number) {
   if (audio.isMuted()) return;
   if (!isBill(cents)) {
