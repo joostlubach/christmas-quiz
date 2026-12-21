@@ -23,19 +23,16 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     category: 'wonder',
     items: [
       { label: 'Waldorf Astoria', detail: '~€1,000 a night' },
-      { label: 'Conservatorium Hotel', detail: '~€700' },
+      // Sounds like a pub, is a five-star hotel on the Keizersgracht.
+      { label: 'The Dylan', detail: '~€650' },
       { label: 'Pulitzer', detail: '~€500' },
-      { label: 'InterContinental Amstel', detail: '~€450' },
       { label: 'Hotel Okura', detail: '~€400' },
-      { label: 'Hotel V Nesplein', detail: '~€325' },
       { label: 'citizenM Amsterdam South', detail: '~€150' },
-      { label: 'easyHotel City Centre South', detail: '~€130' },
-      { label: 'MEININGER City West', detail: '~€110' },
       { label: 'Hans Brinker', detail: '~€90' },
     ],
     topLabel: 'most expensive',
     bottomLabel: 'cheapest',
-    timeLimitSec: 60,
+    timeLimitSec: 40,
     points: 1000,
   },
 ]

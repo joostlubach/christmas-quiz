@@ -24,12 +24,8 @@ to the final results.
 Scoring: per hotel, full credit in the right place, half when one place off.
 Typical price per night, roughly (Kayak, Momondo, HotelsCombined, Dec 2026):
   1. Waldorf Astoria              ~EUR 1,000
-  2. Conservatorium Hotel         ~EUR 700
+  2. The Dylan                    ~EUR 650  (sounds like a pub, five stars)
   3. Pulitzer                     ~EUR 500
-  4. InterContinental Amstel      ~EUR 450
-  5. Hotel Okura                  ~EUR 400
-  6. Hotel V Nesplein             ~EUR 325
-  7. citizenM Amsterdam South     ~EUR 150
-  8. easyHotel City Centre South  ~EUR 130
-  9. MEININGER City West          ~EUR 110
- 10. Hans Brinker                 ~EUR 90
+  4. Hotel Okura                  ~EUR 400
+  5. citizenM Amsterdam South     ~EUR 150
+  6. Hans Brinker                 ~EUR 90
