@@ -200,11 +200,8 @@ boards:
   multiSelect:
     done: "✅ Lock in answers"
   rankOrder:
-    top: "Tap them in order. 1 = {label}"
-    next: "Next: number {place}"
+    top: "Drag them into order. 1 = {label}"
     bottom: "{place} = {label}"
-    left: "{count} left to place"
-    left_one: "{count} left to place"
     done: "✅ Lock in the order"
   photoFloors:
     progress: "⚡ Photo {number} / {total}"
