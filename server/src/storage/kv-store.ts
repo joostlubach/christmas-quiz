@@ -5,12 +5,12 @@ import { MAX_REACTIONS, RoomStore } from './store.interface';
 import { AnswerEntry, StoredPlayer, StoredRoom, answerField, assembleRoom, baseOf, storedPlayer } from './room-parts';
 
 const TTL_SECONDS = 60 * 60 * 12; // the room auto-expires after 12h
-const KEY = 'perugia-quiz:room';
+const KEY = 'christmas-quiz:room';
 // Hash of players by avatar, so HSETNX claims an avatar atomically.
-const PLAYERS_KEY = 'perugia-quiz:players';
+const PLAYERS_KEY = 'christmas-quiz:players';
 // Hash of answers by "playerId:questionId", so HSETNX takes only the first answer.
-const ANSWERS_KEY = 'perugia-quiz:answers';
-const REACTIONS_KEY = 'perugia-quiz:reactions';
+const ANSWERS_KEY = 'christmas-quiz:answers';
+const REACTIONS_KEY = 'christmas-quiz:reactions';
 
 // Works with any Vercel Marketplace Redis integration (Upstash) -- these
 // set either the legacy KV_REST_API_* vars or the newer UPSTASH_REDIS_REST_*

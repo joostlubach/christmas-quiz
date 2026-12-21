@@ -1,8 +1,8 @@
 :root {
-  --italy-green: #008c45;
-  --italy-white: #f4f5f0;
-  --italy-red: #cd212a;
-  --choc-brown: #4a2c1d;
+  --xmas-green: #146b3a;
+  --xmas-snow: #f8f8f4;
+  --xmas-red: #c3202f;
+  --xmas-dark: #0f3d24;
   --gold: #e8b923;
   --ink: #201408;
 
@@ -26,8 +26,17 @@ body,
 body {
   font-family: 'Poppins', system-ui, sans-serif;
   color: var(--ink);
-  background: linear-gradient(90deg, var(--italy-green) 0%, var(--italy-white) 50%, var(--italy-red) 100%);
+  background-color: var(--xmas-green);
+  /* Falling snow on a green Christmas backdrop. */
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.8) 0 3px, transparent 4px),
+    radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.7) 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    linear-gradient(160deg, #1d8a4c 0%, var(--xmas-green) 50%, var(--xmas-dark) 100%);
+  background-size: 140px 140px, 190px 190px, 110px 110px, 230px 230px, 100% 100%;
   background-attachment: fixed;
+  animation: snowfall 12s linear infinite;
   min-height: 100%;
 }
 
@@ -100,15 +109,19 @@ h3,
 
 .title {
   font-size: clamp(2rem, 6vw, 3.4rem);
-  color: var(--italy-red);
-  text-shadow: 2px 2px 0 var(--italy-white), 4px 4px 0 var(--italy-green);
+  color: var(--xmas-red);
+  text-shadow: 2px 2px 0 var(--xmas-snow), 5px 5px 0 var(--xmas-dark);
   margin: 0;
 }
 
 .subtitle {
   font-size: clamp(1rem, 2.4vw, 1.3rem);
-  color: var(--choc-brown);
+  color: var(--xmas-snow);
   margin: 0;
+}
+
+.card .subtitle {
+  color: var(--xmas-dark);
 }
 
 .subtitle.narrow {
@@ -124,7 +137,7 @@ h3,
   border: none;
   cursor: pointer;
   color: white;
-  background: var(--choc-brown);
+  background: var(--xmas-dark);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
 }
@@ -140,11 +153,11 @@ h3,
 }
 
 .btn-primary {
-  background: var(--italy-green);
+  background: var(--xmas-red);
 }
 
 .btn-accent {
-  background: var(--italy-red);
+  background: var(--xmas-red);
 }
 
 .btn-gold {
@@ -169,7 +182,7 @@ input[type='text'] {
   font-size: 1.2rem;
   padding: 12px 16px;
   border-radius: 12px;
-  border: 2px solid var(--choc-brown);
+  border: 2px solid var(--xmas-dark);
   width: 100%;
   text-align: center;
 }
@@ -284,7 +297,7 @@ input[type='text'] {
 }
 
 .avatar-option.selected {
-  border-color: var(--italy-green);
+  border-color: var(--xmas-green);
   background: rgba(0, 140, 69, 0.1);
 }
 
@@ -471,7 +484,7 @@ input[type='text'] {
 .countdown {
   font-family: 'Fredoka', sans-serif;
   font-size: clamp(2rem, 5vw, 3.2rem);
-  color: var(--italy-red);
+  color: var(--xmas-red);
   background: white;
   border-radius: 50%;
   width: 1.8em;
@@ -493,7 +506,7 @@ input[type='text'] {
 }
 
 .countdown.urgent {
-  background: var(--italy-red);
+  background: var(--xmas-red);
   color: white;
 }
 
@@ -509,7 +522,7 @@ input[type='text'] {
   align-items: center;
   font-family: 'Fredoka', sans-serif;
   font-size: 1.2rem;
-  color: var(--choc-brown);
+  color: var(--xmas-dark);
 }
 
 .answer-tally-count {
@@ -539,7 +552,7 @@ input[type='text'] {
   font-family: 'Fredoka', sans-serif;
   font-size: clamp(1.1rem, 2.6vw, 1.6rem);
   font-weight: 700;
-  color: var(--choc-brown);
+  color: var(--xmas-dark);
 }
 
 .leaderboard-list {
@@ -636,7 +649,7 @@ input[type='text'] {
 }
 
 .hint {
-  color: var(--choc-brown);
+  color: var(--xmas-dark);
   font-size: 0.95rem;
 }
 
@@ -646,12 +659,12 @@ textarea.json-editor {
   font-family: ui-monospace, monospace;
   font-size: 0.85rem;
   border-radius: 12px;
-  border: 2px solid var(--choc-brown);
+  border: 2px solid var(--xmas-dark);
   padding: 12px;
 }
 
 .error-text {
-  color: var(--italy-red);
+  color: var(--xmas-red);
   font-weight: 600;
 }
 
@@ -678,7 +691,7 @@ textarea.json-editor {
   font-size: 1rem;
   padding: 8px 10px;
   border-radius: 10px;
-  border: 2px solid var(--choc-brown);
+  border: 2px solid var(--xmas-dark);
 }
 
 .test-score {
@@ -695,7 +708,7 @@ textarea.json-editor {
   width: 100%;
   height: 280px;
   background: rgba(255, 255, 255, 0.85);
-  border: 3px dashed var(--choc-brown);
+  border: 3px dashed var(--xmas-dark);
   border-radius: 20px;
   display: flex;
   flex-wrap: wrap;
@@ -732,7 +745,7 @@ textarea.json-editor {
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 1.2rem;
-  background: var(--italy-red);
+  background: var(--xmas-red);
   color: white;
   padding: 16px 32px;
   border-radius: 999px;
@@ -825,7 +838,7 @@ textarea.json-editor {
   border-radius: 50%;
   border: 3px solid white;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  background: var(--choc-brown);
+  background: var(--xmas-dark);
   color: white;
   display: flex;
   align-items: center;
@@ -852,7 +865,7 @@ textarea.json-editor {
   padding-top: 8px;
   font-family: 'Fredoka', sans-serif;
   font-size: 1.6rem;
-  color: var(--choc-brown);
+  color: var(--xmas-dark);
 }
 
 .podium-stand-block.first {
@@ -932,7 +945,7 @@ textarea.json-editor {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--italy-red);
+  background: var(--xmas-red);
   border: 3px solid white;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
   transform: translate(-50%, -50%);
@@ -1011,7 +1024,7 @@ textarea.json-editor {
 }
 
 .multi-select-option.selected {
-  border-color: var(--italy-green);
+  border-color: var(--xmas-green);
   background: rgba(0, 140, 69, 0.1);
 }
 
@@ -1040,8 +1053,8 @@ textarea.json-editor {
 }
 
 .menu-card > * {
-  border-left: 2px solid var(--italy-green);
-  border-right: 2px solid var(--italy-red);
+  border-left: 2px solid var(--xmas-green);
+  border-right: 2px solid var(--xmas-red);
 }
 
 .menu-header {
@@ -1088,7 +1101,7 @@ textarea.json-editor {
   font-weight: 700;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--italy-red);
+  color: var(--xmas-red);
 }
 
 .menu-course-title::before,
@@ -1168,7 +1181,7 @@ textarea.json-editor {
 
 .menu-dish-circle path {
   fill: none;
-  stroke: var(--italy-red);
+  stroke: var(--xmas-red);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 1;
@@ -1199,7 +1212,7 @@ textarea.json-editor {
 .menu-dish.correct .menu-dish-tag {
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--italy-green);
+  background: var(--xmas-green);
   color: white;
   font-weight: 600;
 }
@@ -1247,13 +1260,13 @@ textarea.json-editor {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--italy-red);
+  background: var(--xmas-red);
   border: 2px solid white;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .travel-pin.landmark .travel-pin-dot {
-  background: var(--choc-brown);
+  background: var(--xmas-dark);
 }
 
 .travel-pin-label {
@@ -1331,7 +1344,7 @@ textarea.json-editor {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--choc-brown);
+  background: var(--xmas-dark);
   color: white;
   font-family: 'Fredoka', sans-serif;
 }
@@ -1480,7 +1493,7 @@ textarea.json-editor {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: var(--italy-red);
+  background: var(--xmas-red);
   border: 3px solid white;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
   color: white;
@@ -1509,7 +1522,7 @@ textarea.json-editor {
   border-radius: 50%;
   border: 2px solid white;
   overflow: hidden;
-  background: var(--choc-brown);
+  background: var(--xmas-dark);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
@@ -1838,7 +1851,7 @@ textarea.json-editor {
   padding: 6px 4px;
   border: none;
   border-radius: 14px;
-  background: var(--italy-green);
+  background: var(--xmas-green);
   color: white;
   font-family: 'Fredoka', sans-serif;
   font-size: 0.8rem;
@@ -1847,11 +1860,11 @@ textarea.json-editor {
 }
 
 .reaction-btn:nth-child(2) {
-  background: var(--italy-red);
+  background: var(--xmas-red);
 }
 
 .reaction-btn:nth-child(3) {
-  background: var(--choc-brown);
+  background: var(--xmas-dark);
 }
 
 .reaction-btn:nth-child(4) {
@@ -1927,14 +1940,14 @@ textarea.json-editor {
   font-family: 'Fredoka', sans-serif;
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--italy-red);
+  color: var(--xmas-red);
   white-space: nowrap;
 }
 
 .reaction-bubble-name {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--choc-brown);
+  color: var(--xmas-dark);
 }
 
 @keyframes reaction-in {
@@ -1977,7 +1990,7 @@ textarea.json-editor {
   width: 140px;
   padding: 8px 12px;
   border-radius: 12px;
-  border: 2px solid var(--choc-brown);
+  border: 2px solid var(--xmas-dark);
   text-align: center;
 }
 
@@ -2116,7 +2129,7 @@ textarea.json-editor {
   width: 3px;
   height: 14px;
   border-radius: 2px;
-  background: var(--choc-brown);
+  background: var(--xmas-dark);
 }
 
 .avatar-pin-label {
@@ -2146,7 +2159,7 @@ textarea.json-editor {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--italy-red);
+  background: var(--xmas-red);
   border: 3px solid white;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
@@ -2188,7 +2201,7 @@ textarea.json-editor {
   align-items: center;
   justify-content: center;
   font-size: min(24vw, 160px);
-  background: linear-gradient(135deg, var(--italy-green), var(--italy-white) 50%, var(--italy-red));
+  background: linear-gradient(135deg, var(--xmas-green), var(--xmas-snow) 50%, var(--xmas-red));
 }
 
 .category-splash-title {
@@ -2224,7 +2237,7 @@ textarea.json-editor {
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--choc-brown);
+  color: var(--xmas-dark);
 }
 
 .music-notes {
@@ -2324,7 +2337,7 @@ textarea.json-editor {
 
 .player-picker-option:hover,
 .player-picker-option.selected {
-  border-color: var(--italy-green);
+  border-color: var(--xmas-green);
 }
 
 .player-picker-option .avatar-img {
@@ -2386,11 +2399,11 @@ textarea.json-editor {
 }
 
 .photo-strip-item.correct .photo-strip-frame {
-  outline: 5px solid var(--italy-green);
+  outline: 5px solid var(--xmas-green);
 }
 
 .photo-strip-item.wrong .photo-strip-frame {
-  outline: 5px solid var(--italy-red);
+  outline: 5px solid var(--xmas-red);
 }
 
 .photo-strip-frame img {
@@ -2465,4 +2478,19 @@ textarea.json-editor {
   gap: 8px;
   padding-top: 12px;
   border-top: 2px dashed rgba(74, 44, 29, 0.25);
+}
+
+@keyframes snowfall {
+  from {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 30px 140px, -40px 190px, 20px 110px, -30px 230px, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
 }

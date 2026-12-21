@@ -13,7 +13,7 @@ export type SoundKey = keyof typeof SOUND_FILES;
 const elements = new Map<SoundKey, HTMLAudioElement>();
 const buffers = new Map<SoundKey, Promise<AudioBuffer>>();
 let context: AudioContext | null = null;
-let muted = localStorage.getItem('perugia_muted') === 'true';
+let muted = localStorage.getItem('xmas_muted') === 'true';
 // Music that should be playing right now, so unmuting can pick it back up.
 const loops = new Set<SoundKey>();
 
@@ -100,7 +100,7 @@ export const audio = {
 
   setMuted(value: boolean) {
     muted = value;
-    localStorage.setItem('perugia_muted', String(value));
+    localStorage.setItem('xmas_muted', String(value));
     if (value) {
       elements.forEach((el) => el.pause());
     } else {

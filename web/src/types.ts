@@ -451,7 +451,7 @@ export interface HostGuess {
   pointsAwarded: number;
 }
 
-export type ReactionKind = 'mammamia' | 'mario' | 'losing' | 'gibberish' | 'congratulations' | 'letsgo' | 'luigi';
+export type ReactionKind = 'hohoho' | 'sleigh' | 'jingle' | 'snow' | 'humbug' | 'elf' | 'merry';
 
 export interface Reaction {
   id: string;

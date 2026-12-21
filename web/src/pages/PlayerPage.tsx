@@ -24,7 +24,7 @@ interface Session {
   playerToken: string;
 }
 
-const STORAGE_KEY = 'perugia_player';
+const STORAGE_KEY = 'xmas_player';
 const JOIN_CODE_POLL_MS = 2000;
 
 export function PlayerPage() {

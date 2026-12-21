@@ -101,6 +101,7 @@ export class GameService {
   async startGame(hostToken: string): Promise<void> {
     const room = await this.requireHost(hostToken);
     if (room.status !== 'lobby') return;
+    if (room.questions.length === 0) throw new BadRequestException('There are no questions yet');
     if (room.runthrough) await Promise.all(addNpcs(room).map((npc) => this.store.addPlayer(npc)));
     this.goToQuestion(room, 0);
     await this.store.set(room);

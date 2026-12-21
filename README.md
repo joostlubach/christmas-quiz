@@ -1,6 +1,6 @@
-# Perugia Quiz Party 🇮🇹
+# Christmas Quiz Party 🎄
 
-A Kahoot-style live quiz for the reunion: one big screen (TV) driving the game, everyone else answers on their phone.
+A Kahoot-style live quiz for Christmas (forked from the Perugia reunion quiz): one big screen (TV) driving the game, everyone else answers on their phone.
 
 ## Stack
 
@@ -35,13 +35,17 @@ Each question looks like:
 ```json
 {
   "type": "multiple_choice",
-  "text": "Perugia is the capital of which region?",
-  "options": ["Tuscany", "Umbria", "Lazio", "Marche"],
-  "correctIndex": 1,
+  "text": "Which reindeer has a very shiny nose?",
+  "options": ["Rudolph", "Blitzen", "Comet", "Dancer"],
+  "correctIndex": 0,
   "timeLimitSec": 20,
   "points": 1000
 }
 ```
+
+## Reactions (soundboard)
+
+Players can send Christmas reactions from their phone (🎅 Ho ho ho, 🔔 Jingle, ❄️ Let it snow, 😤 Humbug, 🧝 Elf, 🎄 Merry Christmas, 🛷 Let's go). The big screen speaks them out loud with the browser's voice. To use real sound clips instead, drop mp3s in `web/public/audio/` and list them in `SOUND_URLS` in `web/src/reactions.ts`. Wording lives in `web/src/texts.yaml` under `reactions`.
 
 ## Audio
 

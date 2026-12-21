@@ -1,5 +1,5 @@
 {
-  "name": "perugia-quiz",
+  "name": "christmas-quiz",
   "private": true,
   "workspaces": [
     "server",

@@ -23,8 +23,8 @@ interface Session {
   hostToken: string;
 }
 
-const STORAGE_KEY = 'perugia_host';
-const RESTART_KEY = 'perugia_host_restart';
+const STORAGE_KEY = 'xmas_host';
+const RESTART_KEY = 'xmas_host_restart';
 const RUNTHROUGH = 'runthrough';
 // The final-lap music announces the start of this many closing questions.
 const FINAL_LAP_QUESTIONS = 1;

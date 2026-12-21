@@ -9,8 +9,8 @@ common:
   loading: "Loading..."
 
 landing:
-  title: "🇮🇹 Perugia Quiz Party 🍫"
-  subtitle: "Mamma mia, get ready for some bellissimo trivia!"
+  title: "🎄 Christmas Quiz Party 🎅"
+  subtitle: "Ho ho ho, get ready for some festive trivia!"
   hostButton: "📺 I'm the Host"
 
 host:
@@ -24,19 +24,19 @@ host:
   runthrough: "🧪 Runthrough"
 
   lobby:
-    title: "🇮🇹 Ciao tutti 🇮🇹"
+    title: "🎄 Merry Christmas! 🎄"
     scanToJoin: "Scan to join on your phone"
     orGoToUrl: "or go to this URL on your phone"
     playersJoined: "{count} players joined"
     playersJoined_one: "{count} player joined"
-    start: "🚀 Andiamo!"
+    start: "🛷 Let's go!"
 
   category:
-    next: "Andiamo! ▶"
+    next: "Let's go! ▶"
 
   intro:
     header: "Question {number} / {total}"
-    start: "Vai!"
+    start: "Go!"
 
   question:
     answered: "answered"
@@ -87,25 +87,25 @@ host:
     correctCount: "{count} of {total} got it right"
     # Lightning round, under each photo.
     gotItRight: "{count} got it right"
-    # Questions with partial credit; "close" is what the phones call "Cosi cosa".
+    # Questions with partial credit; "close" is what the phones call "Almost!".
     spotOnCount: "{count} of {total} spot on, {close} close"
     toLeaderboard: "📊 Show Leaderboard"
     toFinale: "🏁 Finish"
     toNextQuestion: "➡️ Next Question"
 
   leaderboard:
-    title: "Classifica 🏆"
+    title: "Leaderboard 🏆"
     toFinalResults: "🏁 Final Results"
     toNextQuestion: "➡️ Next Question"
 
   finale:
-    title: "Finito! 🏁"
+    title: "That's a wrap! 🎁"
     subtitle: "That was the last question. Ready for the results? And, remember, playing is more important than winning!"
     showResults: "🏆 Show the results"
 
   final:
-    title: "🎉 Tanti Auguri! 🎉"
-    subtitle: "Grazie mille for playing, all y'all people!"
+    title: "🎄 Merry Christmas! 🎄"
+    subtitle: "Thanks for playing, and happy holidays!"
 
   jump:
     label: "Go to question (1–{total})"
@@ -125,13 +125,13 @@ player:
 
   join:
     title: "Who are you? 🎊"
-    join: "🚀 Andiamo!"
+    join: "🛷 Let's go!"
     pickAvatarFirst: "Pick an avatar first"
 
   lobby:
-    title: "You're in! 🍕"
+    title: "You're in! 🎅"
     subtitle: "Sit tight, the host will start soon..."
-    soundOn: "🔊 Turn the sound on your phone on for an optima esperanza!"
+    soundOn: "🔊 Turn the sound on your phone on for the full jingle!"
     playersInRoom: "{count} players in the room"
     playersInRoom_one: "{count} player in the room"
 
@@ -145,16 +145,16 @@ player:
     answeredSubtitle: "Waiting for everyone else..."
 
   reveal:
-    correct: "Perfetto! 🎉"
-    partlyCorrect: "Cosi cosa! 👌"
-    wrong: "Helacchio! 😅"
+    correct: "Ho ho ho, correct! 🎉"
+    partlyCorrect: "Almost! 👌"
+    wrong: "Lump of coal! 🪨"
     timeUp: "Out of time! ⏰"
     # Open question, while the host hasn't typed in the right answer yet.
     awaitingGradingTitle: "Hmm... 🤔"
     awaitingGradingSubtitle: "The host is checking the answers. Look at the screen!"
     points: "+{points} points"
     penalty: "{points} points for not giving a real answer 😈"
-    noPoints: "Mehp"
+    noPoints: "No presents this time"
     totalScore: "Total score: {score}"
 
   leaderboard:
@@ -163,14 +163,14 @@ player:
     totalScore: "Total score: {score}"
 
   finale:
-    title: "Finito! 🏁"
+    title: "That's a wrap! 🎁"
     subtitle: "That was the last question. The results are coming up on the big screen..."
 
   final:
-    title: "Finito! {medal}"
+    title: "That's a wrap! {medal}"
     subtitle: "You finished #{rank} of {count}"
     finalScore: "Final score: {score}"
-    goodbye: "Grazie for playing — see you next reunion!"
+    goodbye: "Thanks for playing — Merry Christmas!"
 
 # The answer controls on phones (also used on the /test page).
 boards:
@@ -186,10 +186,10 @@ boards:
   hamCut:
     done: "🔪 Lock in the cut"
   menu:
-    kicker: "~ Perugia ~"
-    name: "Osteria L'Attaccabrighe"
-    subtitle: "Menù del giorno"
-    glutenFree: "senza glutine ✓"
+    kicker: "~ Christmas ~"
+    name: "Santa's Kitchen"
+    subtitle: "Christmas menu"
+    glutenFree: "gluten free ✓"
     order: "🍽️ Place order"
   moneyVase:
     noRefunds: "No refunds: bet money is bet! 🙅"
@@ -218,24 +218,24 @@ boards:
 
 # Soundboard: `label` is the button on phones, `callout` the speech bubble on the big screen.
 reactions:
-  letsgo:
+  sleigh:
     label: "Let's go!"
-    callout: "Let's-a go!"
-  mammamia:
-    label: "Mamma mia!"
-    callout: "Mamma mia!"
-  mario:
-    label: "Mario!"
-    callout: "It's-a me, Mario!"
-  luigi:
-    label: "Oohooh"
-    callout: "Oohooh!"
-  losing:
-    label: "Nooo"
-    callout: "Nooooo!"
-  gibberish:
-    label: "🇮🇹"
-    callout: "Beepedeboopedie!"
-  congratulations:
-    label: "Bravo!"
-    callout: "Congratulations!"
+    callout: "On Dasher, on Dancer!"
+  hohoho:
+    label: "Ho ho ho!"
+    callout: "Ho ho ho!"
+  jingle:
+    label: "Jingle!"
+    callout: "Jingle bells, jingle bells!"
+  snow:
+    label: "Let it snow"
+    callout: "Let it snow!"
+  humbug:
+    label: "Humbug!"
+    callout: "Bah, humbug!"
+  elf:
+    label: "Hee hee"
+    callout: "Hee hee hee!"
+  merry:
+    label: "Merry Xmas!"
+    callout: "Merry Christmas!"

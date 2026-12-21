@@ -1,5 +1,3 @@
-// Players whose points are scaled on every question. Ruben helped with a lot
-// of the quiz, so he gets a discount.
-export const POINT_FACTORS: Record<string, number> = {
-  ruben: 0.9,
-};
+// Players whose points are scaled on every question, e.g. `name: 0.9` for
+// someone who helped make the quiz.
+export const POINT_FACTORS: Record<string, number> = {};
