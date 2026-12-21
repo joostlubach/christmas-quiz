@@ -1,12 +1,14 @@
-const SOUND_FILES = {
-  background: '/audio/jingle-bells.mp3',
-  quizMusic: '/audio/deck-the-halls.mp3',
-  standings: '/audio/we-wish-you.mp3',
+// Music is off for now: put an mp3 in web/public/audio/ and fill in its path
+// to turn a piece back on. `null` plays nothing.
+const SOUND_FILES: Record<'background' | 'quizMusic' | 'standings' | 'fidatidime' | 'finalLap' | 'died' | 'coin', string | null> = {
+  background: null, // lobby, loops
+  quizMusic: null, // quietly during the quiz, loops
+  standings: null, // final results, once
   fidatidime: '/audio/fidatidime.mp3',
-  finalLap: '/audio/jingle-bells-fast.mp3',
+  finalLap: null, // when the last three questions start
   died: '/audio/sad-trombone.mp3',
   coin: '/audio/ding.mp3',
-} as const;
+};
 
 export type SoundKey = keyof typeof SOUND_FILES;
 
@@ -20,7 +22,7 @@ const loops = new Set<SoundKey>();
 function getElement(key: SoundKey): HTMLAudioElement {
   let el = elements.get(key);
   if (!el) {
-    el = new Audio(SOUND_FILES[key]);
+    el = new Audio(SOUND_FILES[key] ?? undefined);
     elements.set(key, el);
   }
   return el;
@@ -133,7 +135,9 @@ function loadBuffer(key: SoundKey): Promise<AudioBuffer> {
   let buffer = buffers.get(key);
   if (!buffer) {
     const ctx = audioContext();
-    buffer = fetch(SOUND_FILES[key])
+    const url = SOUND_FILES[key];
+    if (!url) return Promise.reject(new Error('No sound'));
+    buffer = fetch(url)
       .then((response) => response.arrayBuffer())
       .then((data) => ctx.decodeAudioData(data));
     buffer.catch(() => buffers.delete(key));
