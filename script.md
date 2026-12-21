@@ -9,7 +9,7 @@ Ik wil jullie graag voorstellen aan Joey (18) en Mary (16) uit Manchester.
 
 ### 1. No room at the inn
 
-> And it came to pass in those days that Joseph and Mary, from Manchester, went up to Amsterdam to celebrate their bachelor and bachelorette party.
+> And it came to pass in those days that Joey and Mary, from Manchester, went up to Amsterdam to celebrate their bachelor and bachelorette party.
 > So they looked on Booking.com, but alas, only six hotels were left.
 >
 > Drag each price per night to the right hotel!
