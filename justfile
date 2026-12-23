@@ -19,5 +19,5 @@ build:
     npm run build
 
 # Make script.pdf from script.md, to read from on the night
-script-pdf:
+pdf:
     tools/make-script-pdf.py

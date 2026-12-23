@@ -2783,19 +2783,21 @@ textarea.json-editor {
 
 .route-steps {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(6, 1fr);
   gap: 8px;
   width: 100%;
 }
 
 .route-step-button {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  padding: 12px 8px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
   border-radius: 12px;
   border: 2px solid var(--xmas-dark);
   background: white;
-  color: var(--ink);
+  color: var(--xmas-dark);
   cursor: pointer;
 }
 
@@ -2803,31 +2805,50 @@ textarea.json-editor {
   background: rgba(0, 140, 69, 0.15);
 }
 
+.route-step-icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.route-step-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
 .route-list {
   list-style: none;
   margin: 0;
   padding: 0;
   width: 100%;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
   gap: 6px;
 }
 
 .route-list li {
+  position: relative;
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
+  justify-content: center;
+  padding: 10px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.92);
-  text-align: left;
-  font-weight: 600;
+  color: var(--xmas-dark);
+}
+
+.route-board .route-list li {
+  cursor: pointer;
 }
 
 .route-list li.empty {
-  justify-content: center;
-  font-weight: 400;
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  color: var(--ink);
   opacity: 0.7;
+  cursor: default;
 }
 
 .route-list li.correct {
@@ -2839,41 +2860,161 @@ textarea.json-editor {
 }
 
 .route-number {
-  flex: none;
-  width: 1.8em;
-  height: 1.8em;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 1.4em;
+  height: 1.4em;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--xmas-dark);
   color: white;
-  font-size: 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
 .route-remove {
-  margin-left: auto;
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  font-size: 0.7rem;
   opacity: 0.5;
 }
 
-.route-reveal {
+.route-legend {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
-  width: 100%;
-  max-width: 1300px;
+  gap: 16px;
 }
 
-.route-reveal .route-list {
-  width: min(360px, 100%);
-}
-
-.route-reveal-column {
+.route-legend figure {
+  margin: 0;
+  width: 130px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  padding: 14px 8px 10px;
+  border-radius: 14px;
+  background: white;
+  color: var(--xmas-dark);
+}
+
+.route-legend .route-step-icon {
+  width: 72px;
+  height: 72px;
+}
+
+.route-legend figcaption {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+.route-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1300px;
+}
+
+.route-reveal-tabs {
+  display: flex;
+  gap: 12px;
+}
+
+.route-map {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.route-map-canvas {
+  position: relative;
+  width: min(100%, 62vh * 1200 / 1053);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.route-map-canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.route-map-line {
+  fill: none;
+  stroke: var(--xmas-red);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-map-head {
+  fill: white;
+  stroke: var(--xmas-red);
+  stroke-width: 5;
+}
+
+.route-map-stop circle {
+  fill: var(--xmas-dark);
+  stroke: white;
+  stroke-width: 3;
+}
+
+.route-map-stop text {
+  fill: white;
+  font: bold 18px var(--font-display);
+  text-anchor: middle;
+}
+
+.route-map-place circle {
+  fill: var(--xmas-red);
+  stroke: white;
+  stroke-width: 3;
+}
+
+.route-map-place text {
+  fill: var(--xmas-red);
+  font: bold 36px var(--font-display);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 8px;
+}
+
+.route-map-callout {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 1;
+  padding: 1%;
+  color: var(--xmas-dark);
+  background: white;
+  border: 4px solid var(--xmas-red);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, calc(-100% - 22px));
+  animation: route-callout-pop 0.3s ease-out;
+}
+
+@keyframes route-callout-pop {
+  from {
+    transform: translate(-50%, calc(-100% - 22px)) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.route-map .route-list {
+  width: 150px;
+  grid-template-columns: repeat(2, 1fr);
 }
 
 /* Coffin */

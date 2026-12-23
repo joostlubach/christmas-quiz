@@ -111,6 +111,7 @@ host:
     closest: "Closest guesses"
     # Route question: how many built each right route exactly.
     routeCount: "{count} got this one exactly"
+    routeTab: "Route {n}"
     routeOf: "{name}'s route"
     toStory: "📖 Continue the story"
     toLeaderboard: "📊 Show Leaderboard"

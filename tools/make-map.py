@@ -4,7 +4,7 @@
 import json, math, sys
 from PIL import Image, ImageDraw, ImageFont
 
-WEST, EAST, SOUTH, NORTH = 4.869, 4.911, 52.3375, 52.3775
+WEST, EAST, SOUTH, NORTH = 4.8606, 4.9194, 52.3385, 52.3775
 WIDTH = 1400
 SCALE = 2
 
@@ -23,7 +23,7 @@ LABELS = [
     ('De Pijp', 52.3545, 4.8945, 30),
     ('Oud-Zuid', 52.3530, 4.8790, 30),
     ('Vondelpark', 52.3575, 4.8735, 22),
-    ('Zuidas', 52.3395, 4.8890, 30),
+    ('Zuidas', 52.3410, 4.8890, 30),
     ('Amstel', 52.3555, 4.9050, 24),
 ]
 

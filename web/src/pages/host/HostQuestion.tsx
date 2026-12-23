@@ -10,6 +10,7 @@ import { QuestionText } from '../../components/QuestionText';
 import { PhotoStrip } from '../../components/PhotoStrip';
 import { usePhotoIndex } from '../../hooks/usePhotoIndex';
 import { PriceMap } from '../../components/PriceMap';
+import { RouteStepIcon } from '../../components/RouteStepIcon';
 import { formatPrice } from '../../priceMap';
 import { t } from '../../texts';
 
@@ -97,9 +98,12 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
       ) : question.type === 'route_build' ? (
         <>
           <p className="subtitle">{t('host.question.route_build')}</p>
-          <div className="rank-order-options">
+          <div className="route-legend">
             {question.steps.map((step) => (
-              <span key={step}>{step}</span>
+              <figure key={step}>
+                <RouteStepIcon step={step} />
+                <figcaption>{step}</figcaption>
+              </figure>
             ))}
           </div>
         </>

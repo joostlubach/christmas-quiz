@@ -41,5 +41,5 @@ description: Update the quiz app to match script.md (questions, wording, scoring
 4. Check that every image a slide uses exists in `web/public/images`. Report missing ones; don't invent them.
 5. Make sure a new question type or field you need is supported, or tell the user it isn't, rather than building a new question type unasked.
 6. Run `npx tsc --noEmit -p server` and fix errors.
-7. Run `just script-pdf` to regenerate `script.pdf`.
+7. Run `just pdf` to regenerate `script.pdf`.
 8. Report the changes per question as a numbered list, and anything in the script that looked like a mistake (e.g. a question in another language, mismatched numbers).

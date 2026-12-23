@@ -81,10 +81,6 @@ As Joey (17) and Mary (14) had never learned to spell, and Claude is not the typ
 
 As the Flixbus with Joey (18, he had his birthday in November) and Mary (still 14) pulled into Sloterdijk Station, Mary's tummy was hurting. Maybe it was the fish & chips she'd brought onto the bus. It could definitely not be the baby, because she had not been pregnant for 12 months yet; it was only 8,5 months ago, there was still time.
 
-> **🖼️ Slide: Bike parking**
->
-> **Image:** ![Bike parking](web/public/images/bike-parking.jpg)
-
 Arrived at Central Station, they quickly realized their mistake; this was no place to stay for the weekend. Disillusioned, Joey and Mary decided to rent a bicycle and head into town.
 
 > **❓ Question: On yer bike**
@@ -103,7 +99,7 @@ Arrived at Central Station, they quickly realized their mistake; this was no pla
 
 > **🖼️ Slide: PRIK**
 >
-> **Image:** ![PRIK](web/public/images/prik.jpg)
+> **Image:** ![PRIK](web/public/images/prik.jpeg)
 
 As they cycled through Spuistraat, Mary noticed a pinkly lit terrace: hey, look "PRIK", she remarked. Joey was offended: "why are you calling me a prick?" The first cracks in their relationship started to appear. 
 
@@ -240,16 +236,6 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 > 7. First right
 > 8. It's on your left
 >
-> Variant 3:
->
-> 1. First left
-> 2. First right
-> 3. Cross the bridge
-> 4. Cross the bridge
-> 5. First right
-> 6. Cross the street
-> 7. It's on your left
->
 > **Scoring:** 1000 for a correct route, partial points for partially correct  
 > **Time limit:** 60 seconds
 
@@ -266,10 +252,6 @@ Behind her, she heard a voice coming out of a window (Femke Halsema, audio met o
 > **Image:** ![Christmas fairy](web/public/images/fairy.jpeg)
 
 "... de positie van vrouwen in Amsterd... wacht even hoor, ik hoor gehuil. Hee hallo jij daar, ik hoorde toevallig wat je tegen jezelf zei. Je bent in de steek gelaten door je man, terwijl je zwanger bent? Hoe durft ie. Het is ook eigenlijk maar ouderwets he, hoe vrouwen altijd de _burden_ van zwangerschap moeten dragen. Weet je wat? We doen het deze kerst eens anders." 
-
-> **🖼️ Slide: Herengracht**
->
-> **Image:** ![Herengracht](web/public/images/herengracht.jpg)
 
 The lady snaps her fingers. "Simsalabim!" Mary, who had not understood a single word of what this crazy lady had been saying to her, felt a strange sensation in her belly. The strain she felt went away, and she realized this lady had granted her her wish. She was free! Free of Joey, free of the imprisonment of bearing a child. With the clarity of having this weight lifted off her shoulder, she turned to the lady and said: "Thank you, thank you", and decided to go back to Manchester forthwith. There would always be another McDonald's assistant manager called Joey or whatever, she decided.
 
@@ -317,7 +299,7 @@ As he emerged from the small cabin, he found his friend Penny had arrived. He fe
 
 "Penny indeed seems Wise", Joey thought. 
 
-He hopped on the back of Penny's bike, as she pedalled through Vondelpark. Soon they'd arrive at 2e Schinkelstraat. Penny said: "Heya guys, this is Joey. He's preggie and I feel this kid's gonna be an important one. Can we keep him, please please please?"
+He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon they'd arrive at 2e Schinkelstraat. Penny said: "Heya guys, this is Joey. He's preggie and I feel this kid's gonna be an important one. Can we keep him, please please please?"
 
 > **❓ Question: Who's who**
 >
@@ -326,13 +308,13 @@ He hopped on the back of Penny's bike, as she pedalled through Vondelpark. Soon 
 > **Status:** Not specced out yet
 
 
-Wie   | Kind | Moeder 1 | Moeder 2 |
-------|------|----------|----------|
-Bas   | Boaz |          |          |
-Axel  |      |          |          |
-Guus  | Ofke Pola Rosa Matse     | Sven     | Sijben    |
-Joost | Nora | Barbara  | Hotra    |
-Nico  | Elin |          |          |
+Wie   | Kind 1 | Kind 2  | Moeder 1 | Moeder 2 |
+------|--------|---------|----------|----------|
+Bas   | ???    |         |          |          |
+Axel  | Lenny  | Moos    | Eva      |          |
+Guus  | Okkie  |         | Sven     | Sijben   |
+Joost | Nora   |         | Barbara  | Hotra    |
+Nico  | Elin   |         |          |          |
 
 
 ### Minigame - Ranking the stars

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Turns script.md into script.pdf to read from on the night: the story, with
-each slide reduced to a cue and each question to a cue plus its long prompt.
+each slide reduced to a cue plus its image and each question to a cue plus its long prompt.
 
 Needs pandoc and Google Chrome."""
 
@@ -18,7 +18,7 @@ def main():
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'script.md'
     target = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / 'script.pdf'
 
-    markdown = reading_version(source.read_text())
+    markdown = reading_version(source.read_text(), source.resolve().parent)
     with tempfile.TemporaryDirectory() as tmp:
         html = Path(tmp) / 'script.html'
         subprocess.run(
@@ -35,16 +35,26 @@ def main():
     print(f'Wrote {target}')
 
 
-def reading_version(markdown: str) -> str:
-    return BLOCK.sub(cue, markdown)
+def reading_version(markdown: str, base: Path) -> str:
+    return BLOCK.sub(lambda match: cue(match, base), markdown)
 
 
-def cue(match: re.Match) -> str:
+def cue(match: re.Match, base: Path) -> str:
     kind, name = match.group('kind'), match.group('name')
     lines = [re.sub(r'^> ?', '', line) for line in match.group('body').split('\n')]
     if kind == 'Slide':
-        return f'::: {{.cue .slide}}\n🖼️ **Slide** · {name}\n:::'
+        return f'::: {{.cue .slide}}\n🖼️ **Slide** · {name}\n\n{image(lines, base)}\n:::'
     return f'::: {{.cue .question}}\n❓ **Question** · {name}\n\n{prompt(lines)}\n:::'
+
+
+def image(lines: list[str], base: Path) -> str:
+    match = IMAGE.search('\n'.join(lines))
+    if match is None:
+        return ''
+    path = base / match.group('path')
+    if not path.exists():
+        sys.exit(f'Missing image: {path}')
+    return f'<img src="{path.as_uri()}" alt="">'
 
 
 # The question's opening paragraphs, up to its short form, options or fields.
@@ -61,6 +71,7 @@ BLOCK = re.compile(
     r'^> \*\*\S+ (?P<kind>Slide|Question): (?P<name>.+?)\*\*\n(?P<body>(?:>.*\n?)*)',
     re.M,
 )
+IMAGE = re.compile(r'!\[[^\]]*\]\((?P<path>[^)]+)\)')
 PROMPT_END = re.compile(r'^(- |\| |\*\*|\d+\. )')
 
 CSS = """
@@ -75,6 +86,7 @@ p { margin: 0 0 10pt; }
 .cue p { margin: 0 0 6pt; }
 .cue p:last-child { margin-bottom: 0; }
 .slide { font-size: 12pt; color: #555; background: #f1f1f1; padding: 5pt 10pt; }
+.slide img { display: block; max-width: 100%; max-height: 80mm; margin: 0 auto 4pt; border-radius: 4pt; }
 .question { background: #fdeaea; border-left: 5pt solid #b3202a; padding: 10pt 12pt; }
 .question p:first-child { color: #b3202a; font-size: 12pt; }
 """

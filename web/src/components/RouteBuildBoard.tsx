@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useCountdown } from './Countdown';
 import { t } from '../texts';
+import { RouteStepIcon } from './RouteStepIcon';
 
 // Player taps steps to add them to the route, in order. Whatever's built is
 // sent when time runs out.
@@ -39,7 +40,7 @@ export function RouteBuildBoard({
       <div className="route-steps">
         {steps.map((step, i) => (
           <button key={i} className="route-step-button" disabled={submitted} onClick={() => add(i)}>
-            {step}
+            <RouteStepIcon step={step} />
           </button>
         ))}
       </div>
@@ -49,7 +50,7 @@ export function RouteBuildBoard({
         {route.map((step, i) => (
           <li key={i} onClick={() => removeAt(i)}>
             <span className="route-number">{i + 1}</span>
-            {steps[step]}
+            <RouteStepIcon step={steps[step]} />
             {!submitted && <span className="route-remove">✕</span>}
           </li>
         ))}
