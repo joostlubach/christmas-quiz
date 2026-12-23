@@ -1,4 +1,4 @@
-# Christmas Quiz Party 🎄
+# Joey & Mary – A Queer Christmas Miracle 🎄
 
 A Kahoot-style live quiz for Christmas (forked from the Perugia reunion quiz): one big screen (TV) driving the game, everyone else answers on their phone.
 
