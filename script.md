@@ -288,7 +288,7 @@ It was quickly decided that the community would take in Joey and the baby. After
 
 ### Minigame - Ranking the stars
 
-Raising a baby is not a trivial task. Who would be good at what? Let's do RANKING OF THE STARS.
+Raising a baby is not a trivial task. Who should be Baby Cheeses' go to person for which life conundrum? Let's do RANKING OF THE STARS.
 
 
 
@@ -300,27 +300,10 @@ Meanwhile, dinner was nearing an end. There was a worry that the people who'd be
 
 From this day on, the community finally had something to celebrate on December 27th: the acceptance of Joey and baby Cheeses into their midst.
 
-
 Meanwhile, back in Manchester, Mary had a klysma. MARY KLYSMA EVERYBODY!!!
 
+### Group photo
 
+We now take a group picture.
 
-
-
-
-
-## Thoughts
-
-- Wijzen uit het oosten -> wijzen uit Amsterdam Oost, straatnamen: Czaar Peter, Linnaeus, nog eenthje. Maar Czaar Peter is een imposter want dat is in Centrum. QuizQuestion?
-- Mary is eigenlijk te jong voor dit verhaal, maar we willen het wel zo cliché houden dat het eigenlijk weer kan. Echter, ze moet halverwege het verhaal soort van geadopteerd worden door een stel of zo, zodat dat allemaal in goede banen gaat. En Joey komt in de polycule terecht.
-- Aan het einde een ronde ranking the stars met de community
-
-
-
-Algemeen verhaal
-
-- Ze plannen die trip
-- Ze proberen onderdak te vinden - fietsenstalling is niks, etc. Ze proberen verschillende dingen
-- Mary snapt eindelijk dat ze zwanger is en krijgt paniekaanval. Ze strijkt neer in het Vondelpark. Wie komt daar langs: Femke Halsema. Die Questiont wat er aan de hand is. Mary doet haar verhaal en Femke knipt in haar vingers. Mary is niet meer zwanger. Nu is Joey zwanger.
-- Mary gaat terug naar Engeland. De focus verschuift naar Joey.
-- Joey 
+**Idea:** I upload the picture, and the app runs it through Gemini to place baby Cheeses in the photo, which is then shown as the last photo slide on the screen.
