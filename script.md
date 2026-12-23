@@ -306,4 +306,4 @@ Meanwhile, back in Manchester, Mary had a klysma. MARY KLYSMA EVERYBODY!!!
 
 We now take a group picture.
 
-**Idea:** I upload the picture, and the app runs it through Gemini to place baby Cheeses in the photo, which is then shown as the last photo slide on the screen.
+**Idea:** I upload the picture, and the app runs it through Gemini to place baby Cheeses and Penny Wise in the photo, which is then shown as the last photo slide on the screen. Fairy Halsema is seen peeking in from a window with the ring flash behind her.
