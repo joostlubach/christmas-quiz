@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { api, isStaleSession } from '../api'
+import { api, isStaleSession, runthroughApi } from '../api'
 import { audio } from '../audio'
 import { preloadReactionSounds } from '../reactions'
 import { MuteToggle } from '../components/MuteToggle'
@@ -24,8 +24,9 @@ interface Session {
   hostToken: string;
 }
 
-const STORAGE_KEY = 'xmas_host';
-const RESTART_KEY = 'xmas_host_restart';
+// Where the session and the restart flag are kept, apart for the runthrough page.
+const HOST_KEYS = { storage: 'xmas_host', restart: 'xmas_host_restart' };
+const RUNTHROUGH_KEYS = { storage: 'xmas_runthrough', restart: 'xmas_runthrough_restart' };
 const RUNTHROUGH = 'runthrough';
 // The final-lap music announces the start of this many closing questions.
 const FINAL_LAP_QUESTIONS = 1;
@@ -34,12 +35,17 @@ const QUIZ_MUSIC_VOLUME = 0.2;
 // The screens that belong to the current question's category (for its backdrop).
 const IN_CATEGORY: string[] = ['category', 'story', 'intro', 'question', 'reveal'];
 
-export function HostPage() {
-  const [restarting, setRestarting] = useState(() => sessionStorage.getItem(RESTART_KEY) !== null);
+// With `runthrough`, the big screen of the runthrough room: NPCs play every
+// avatar, and a fresh room starts right away, without a lobby.
+export function HostPage({ runthrough = false }: { runthrough?: boolean }) {
+  const host = runthrough ? runthroughApi : api;
+  const keys = runthrough ? RUNTHROUGH_KEYS : HOST_KEYS;
+  const [restarting, setRestarting] = useState(() => pendingRestart(keys, runthrough) !== null);
   const [session, setSession] = useState<Session | null>(() => {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(keys.storage);
     return raw && !restarting ? JSON.parse(raw) : null;
   });
+  const creating = useRef(false);
   const lastStatus = useRef<string | null>(null);
   const [jumping, setJumping] = useState(false);
 
@@ -50,14 +56,18 @@ export function HostPage() {
 
   const fetchView = useCallback(() => {
     if (!session) return Promise.reject(new Error('no session'));
-    return api.getHostView(session.hostToken);
+    return host.getHostView(session.hostToken);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session]);
 
   const { data: view, error } = usePolling(fetchView, 1200, Boolean(session));
 
   useEffect(() => {
-    if (isStaleSession(error)) {
-      localStorage.removeItem(STORAGE_KEY);
+    if (!isStaleSession(error)) return;
+    if (runthrough) {
+      newRoom(true);
+    } else {
+      localStorage.removeItem(keys.storage);
       setSession(null);
     }
   }, [error]);
@@ -86,27 +96,35 @@ export function HostPage() {
   }, [view]);
 
   const handleCreated = (hostToken: string) => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ hostToken }));
+    localStorage.setItem(keys.storage, JSON.stringify({ hostToken }));
     setSession({ hostToken });
   };
 
   useEffect(() => {
-    // Checks the flag itself rather than `restarting`, so StrictMode's double
+    // Guarded by a ref rather than `restarting`, so StrictMode's double
     // effect run doesn't create two rooms.
-    const restart = sessionStorage.getItem(RESTART_KEY);
-    if (restart === null) return;
-    sessionStorage.removeItem(RESTART_KEY);
-    api.createRoom(restart === RUNTHROUGH).then(
-      ({ hostToken }) => handleCreated(hostToken),
+    const restart = pendingRestart(keys, runthrough);
+    if (restart === null || creating.current) return;
+    creating.current = true;
+    sessionStorage.removeItem(keys.restart);
+    createRoom(restart === RUNTHROUGH).then(
+      (hostToken) => handleCreated(hostToken),
       () => {},
     ).finally(() => setRestarting(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The runthrough room starts right away.
+  const createRoom = async (withNpcs: boolean) => {
+    const { hostToken } = await host.createRoom(withNpcs);
+    if (runthrough) await host.startGame(hostToken);
+    return hostToken;
+  };
+
   // Reloads into a fresh room; the flag tells the reloaded page to create it.
-  const newRoom = (runthrough: boolean) => {
-    sessionStorage.setItem(RESTART_KEY, runthrough ? RUNTHROUGH : '1');
-    localStorage.removeItem(STORAGE_KEY);
+  const newRoom = (withNpcs: boolean) => {
+    sessionStorage.setItem(keys.restart, withNpcs ? RUNTHROUGH : '1');
+    localStorage.removeItem(keys.storage);
     window.location.reload();
   };
 
@@ -129,8 +147,8 @@ export function HostPage() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const start = () => session && api.startGame(session.hostToken);
-  const advance = () => session && view && api.advance(session.hostToken, view.status);
+  const start = () => session && host.startGame(session.hostToken);
+  const advance = () => session && view && host.advance(session.hostToken, view.status);
 
   // Not during a question, so a stray press can't cut everyone off.
   const onSpace = useRef<() => void>(() => {});
@@ -158,7 +176,7 @@ export function HostPage() {
       {restarting || (session && !view) ? (
         <div className="page">{t('common.loading')}</div>
       ) : !session || !view ? (
-        <HostSetup onCreated={handleCreated} />
+        <HostSetup createRoom={() => createRoom(false)} onCreated={handleCreated} />
       ) : (
         <>
           {view.category?.backdrop === 'music' && IN_CATEGORY.includes(view.status) && <MusicNotes />}
@@ -172,27 +190,27 @@ export function HostPage() {
             <HostReveal
               view={view}
               onNext={advance}
-              onGrade={(correctAnswer) => session && api.grade(session.hostToken, correctAnswer)}
-              onRule={(pick) => session && api.rule(session.hostToken, pick)}
-              loadAnswer={(playerId) => api.getPlayerAnswer(session!.hostToken, playerId)}
+              onGrade={(correctAnswer) => session && host.grade(session.hostToken, correctAnswer)}
+              onRule={(pick) => session && host.rule(session.hostToken, pick)}
+              loadAnswer={(playerId) => host.getPlayerAnswer(session!.hostToken, playerId)}
             />
           )}
           {view.status === 'leaderboard' && <HostLeaderboard view={view} onNext={advance} />}
           {view.status === 'finale' && <HostFinale onNext={advance} />}
           {view.status === 'ended' && <HostFinal view={view} />}
           <ReactionCallouts reactions={view.reactions ?? []} />
-          {view.status !== 'lobby' && view.status !== 'finale' && view.status !== 'ended' && (
+          {!runthrough && view.status !== 'lobby' && view.status !== 'finale' && view.status !== 'ended' && (
             <JoinQrCorner joinCode={view.joinCode} />
           )}
           {jumping && session && (
             <HostJumpBox
               totalQuestions={view.totalQuestions}
-              onJump={(index) => api.goTo(session.hostToken, index)}
+              onJump={(index) => host.goTo(session.hostToken, index)}
               inProgress={view.status !== 'lobby' && view.status !== 'ended'}
               onNewRoom={newRoom}
-              onResume={() => api.resume(session.hostToken)}
-              onFinale={() => api.finish(session.hostToken)}
-              onResults={() => api.finish(session.hostToken, true)}
+              onResume={() => host.resume(session.hostToken)}
+              onFinale={() => host.finish(session.hostToken)}
+              onResults={() => host.finish(session.hostToken, true)}
               onClose={() => setJumping(false)}
             />
           )}
@@ -200,4 +218,12 @@ export function HostPage() {
       )}
     </>
   );
+}
+
+// The restart flag's value: the room to create on load, if any. The runthrough
+// page also makes one when it has no room yet.
+function pendingRestart(keys: typeof HOST_KEYS, runthrough: boolean): string | null {
+  const flag = sessionStorage.getItem(keys.restart);
+  if (flag !== null) return flag;
+  return runthrough && !localStorage.getItem(keys.storage) ? RUNTHROUGH : null;
 }

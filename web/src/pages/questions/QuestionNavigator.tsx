@@ -1,7 +1,7 @@
 import { QuestionInput } from '../../types';
-import { TestResult } from './TestQuestion';
+import { TryResult } from './QuestionTry';
 
-export function TestNavigator({
+export function QuestionNavigator({
   questions,
   index,
   results,
@@ -11,13 +11,13 @@ export function TestNavigator({
 }: {
   questions: QuestionInput[];
   index: number;
-  results: Record<number, TestResult>;
+  results: Record<number, TryResult>;
   totalScore: number;
   onGoTo: (index: number) => void;
   onRestart: () => void;
 }) {
   return (
-    <div className="test-nav">
+    <div className="questions-nav">
       <button className="btn" disabled={index === 0} onClick={() => onGoTo(index - 1)}>
         ◀
       </button>
@@ -34,12 +34,12 @@ export function TestNavigator({
       <button className="btn btn-gold" onClick={onRestart}>
         ↻
       </button>
-      <div className="test-score">{totalScore} pts</div>
+      <div className="questions-score">{totalScore} pts</div>
     </div>
   );
 }
 
-function resultMark(result: TestResult | undefined) {
+function resultMark(result: TryResult | undefined) {
   if (!result) return '·';
   return result.correct ? '✅' : '❌';
 }

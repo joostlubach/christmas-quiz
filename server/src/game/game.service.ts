@@ -1,5 +1,5 @@
-import { BadRequestException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { ROOM_STORE, RoomStore } from '../storage/store.interface';
+import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
+import { RoomStore } from '../storage/store.interface';
 import { AnswerEntry } from '../storage/room-parts';
 import {
   countCorrectFloors,
@@ -56,9 +56,9 @@ import {
   Slide,
 } from './types';
 
-@Injectable()
+// One per room: the real one and the runthrough one (see game.module.ts).
 export class GameService {
-  constructor(@Inject(ROOM_STORE) private readonly store: RoomStore) {}
+  constructor(private readonly store: RoomStore) {}
 
   async createRoom(runthrough = false): Promise<{ hostToken: string }> {
     const questions: Question[] = sampleQuestions.map((q, i) => ({ ...q, id: `q${i}` }));
@@ -1266,8 +1266,9 @@ function nextStep(room: Room): 'leaderboard' | 'intro' | 'finale' {
 }
 
 function endsAct(room: Room, index: number): boolean {
+  const current = room.questions[index];
   const next = room.questions[index + 1];
-  return Boolean(next) && next.category !== room.questions[index].category;
+  return Boolean(current && next) && next.category !== current.category;
 }
 
 function slidesOf(room: Room): Slide[] {

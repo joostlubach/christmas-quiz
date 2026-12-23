@@ -9,6 +9,15 @@ A Kahoot-style live quiz for Christmas (forked from the Perugia reunion quiz): o
 - `api/index.js` — thin Vercel serverless entry that wraps the compiled Nest app
 - Single Vercel deployment serves both: static site + `/api/*` functions
 
+## Pages
+
+1. `/host`: the big screen (TV) that drives the game.
+2. `/play`: players join here on their phones, through the QR code.
+3. `/runthrough`: the big screen of a separate rehearsal room. It starts right away, NPCs answer every question, and it never touches the real room.
+4. `/questions`: try every question on your own phone, without a room.
+
+Any other address shows a 404 page.
+
 ## How it works
 
 - Host creates a room from `/host`, gets a 5-letter code + QR code, shows it on the TV.
@@ -21,10 +30,12 @@ A Kahoot-style live quiz for Christmas (forked from the Perugia reunion quiz): o
 
 ```bash
 npm install
-npm run dev
+just dev
 ```
 
-This runs the Nest API on `http://localhost:3001` and Vite on `http://localhost:5173` (which proxies `/api` to the Nest server). Open `http://localhost:5173`.
+This runs the Nest API on `http://localhost:3001` and Vite on `https://localhost:5174` (which proxies `/api` to the Nest server). Open `https://localhost:5174`.
+
+The HTTPS certificate comes from [mkcert](https://github.com/FiloSottile/mkcert) (`brew install mkcert`); `just dev` makes it on first run, in `web/.cert/`. It covers localhost, this Mac's `.local` name and its current LAN address: run `just cert` again when that address changes. Phones only trust it once mkcert's root CA (`mkcert -CAROOT`) is installed and trusted on them; without the certificate, Vite falls back to plain HTTP.
 
 ## Customizing questions
 

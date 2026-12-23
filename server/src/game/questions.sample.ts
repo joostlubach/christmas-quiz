@@ -151,7 +151,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
       '5 private cabins',
       'Free condoms and lube',
       'A Jesus statue',
-      '3 slings',
+      '7 slings',
       'A 5-person glory hole',
       'Two large darkrooms',
       'A tub for pissing on someone',

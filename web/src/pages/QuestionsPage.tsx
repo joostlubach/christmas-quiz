@@ -3,15 +3,15 @@ import { api } from '../api';
 import { keepAudioUnlocked } from '../audioSequencer';
 import { QuestionInput } from '../types';
 import { MuteToggle } from '../components/MuteToggle';
-import { TestNavigator } from './test/TestNavigator';
-import { TestQuestion, TestResult } from './test/TestQuestion';
+import { QuestionNavigator } from './questions/QuestionNavigator';
+import { QuestionTry, TryResult } from './questions/QuestionTry';
 
-export function TestPage() {
+export function QuestionsPage() {
   const [questions, setQuestions] = useState<QuestionInput[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
   const [attempt, setAttempt] = useState(0);
-  const [results, setResults] = useState<Record<number, TestResult>>({});
+  const [results, setResults] = useState<Record<number, TryResult>>({});
 
   useEffect(() => {
     keepAudioUnlocked();
@@ -60,7 +60,7 @@ export function TestPage() {
   return (
     <>
       <MuteToggle />
-      <TestNavigator
+      <QuestionNavigator
         questions={questions}
         index={index}
         results={results}
@@ -68,7 +68,7 @@ export function TestPage() {
         onGoTo={goTo}
         onRestart={() => goTo(index)}
       />
-      <TestQuestion
+      <QuestionTry
         key={attempt}
         question={questions[index]}
         index={index}

@@ -1,8 +1,14 @@
 import { useState } from 'react';
-import { api } from '../../api';
 import { t } from '../../texts';
 
-export function HostSetup({ onCreated }: { onCreated: (hostToken: string) => void }) {
+export function HostSetup({
+  createRoom,
+  onCreated,
+}: {
+  // Resolves to the new room's host token.
+  createRoom: () => Promise<string>;
+  onCreated: (hostToken: string) => void;
+}) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -10,8 +16,7 @@ export function HostSetup({ onCreated }: { onCreated: (hostToken: string) => voi
     setLoading(true);
     setError(null);
     try {
-      const { hostToken } = await api.createRoom();
-      onCreated(hostToken);
+      onCreated(await createRoom());
     } catch (err) {
       setError((err as Error).message);
     } finally {

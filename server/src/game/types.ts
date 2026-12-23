@@ -18,12 +18,9 @@ export interface Category {
 // The current question's category.
 export type CategoryView = Category;
 
-// One slide of the story told between the questions.
+// One photo of the story the host tells between the questions.
 export interface Slide {
-  text: string;
-  imageUrl?: string;
-  // Shown smaller under the text, e.g. a translation.
-  subtitle?: string;
+  imageUrl: string;
 }
 
 interface QuestionBase {

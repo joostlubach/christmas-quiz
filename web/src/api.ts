@@ -53,10 +53,6 @@ export const api = {
     return request<string[]>('/avatars');
   },
 
-  createRoom(runthrough = false) {
-    return request<{ hostToken: string }>(`/room${runthrough ? '?runthrough=1' : ''}`, { method: 'POST' });
-  },
-
   // Only answered on localhost.
   getJoinCode() {
     return request<{ joinCode: string }>('/room/join-code');
@@ -69,59 +65,10 @@ export const api = {
     });
   },
 
-  getPlayerAnswer(token: string, playerId: string) {
-    return request<HostPlayerAnswer>(
-      `/room/answer?token=${encodeURIComponent(token)}&playerId=${encodeURIComponent(playerId)}`,
-    );
-  },
-
-  getHostView(token: string) {
-    return request<HostRoomView>(`/room/host?token=${encodeURIComponent(token)}`);
-  },
-
   getPlayerView(playerId: string, token: string) {
     return request<PlayerRoomView>(
       `/room/state?playerId=${encodeURIComponent(playerId)}&token=${encodeURIComponent(token)}`,
     );
-  },
-
-  startGame(token: string) {
-    return request<void>(`/room/start?token=${encodeURIComponent(token)}`, { method: 'POST' });
-  },
-
-  // `from` is the status being advanced out of, so a double press only advances once.
-  advance(token: string, from: RoomStatus) {
-    return request<void>(`/room/advance?token=${encodeURIComponent(token)}&from=${from}`, { method: 'POST' });
-  },
-
-  goTo(token: string, index: number) {
-    return request<void>(`/room/goto?token=${encodeURIComponent(token)}&index=${index}`, { method: 'POST' });
-  },
-
-  grade(token: string, correctAnswer: string) {
-    return request<void>(`/room/grade?token=${encodeURIComponent(token)}`, {
-      method: 'POST',
-      body: JSON.stringify({ correctAnswer }),
-    });
-  },
-
-  rule(token: string, pick: RulingPick) {
-    return request<void>(`/room/rule?token=${encodeURIComponent(token)}`, {
-      method: 'POST',
-      body: JSON.stringify({ pick }),
-    });
-  },
-
-  // Back to the first question nobody has answered yet.
-  resume(token: string) {
-    return request<void>(`/room/resume?token=${encodeURIComponent(token)}`, { method: 'POST' });
-  },
-
-  // To the finale, or with `results` past it to the final results.
-  finish(token: string, results = false) {
-    return request<void>(`/room/finish?token=${encodeURIComponent(token)}${results ? '&results=1' : ''}`, {
-      method: 'POST',
-    });
   },
 
   react(playerId: string, playerToken: string, kind: ReactionKind) {
@@ -152,4 +99,69 @@ export const api = {
       body: JSON.stringify({ playerId, playerToken, ...payload }),
     });
   },
+
+  ...hostApi('/room'),
 };
+
+// The runthrough room, apart from the real one: NPCs only, nobody joins.
+export const runthroughApi = hostApi('/runthrough');
+
+export type HostApi = ReturnType<typeof hostApi>;
+
+// The big screen's calls, to the real room (/room) or the runthrough room.
+function hostApi(base: '/room' | '/runthrough') {
+  return {
+    createRoom(runthrough = false) {
+      return request<{ hostToken: string }>(`${base}${runthrough ? '?runthrough=1' : ''}`, { method: 'POST' });
+    },
+
+    getPlayerAnswer(token: string, playerId: string) {
+      return request<HostPlayerAnswer>(
+        `${base}/answer?token=${encodeURIComponent(token)}&playerId=${encodeURIComponent(playerId)}`,
+      );
+    },
+
+    getHostView(token: string) {
+      return request<HostRoomView>(`${base}/host?token=${encodeURIComponent(token)}`);
+    },
+
+    startGame(token: string) {
+      return request<void>(`${base}/start?token=${encodeURIComponent(token)}`, { method: 'POST' });
+    },
+
+    // `from` is the status being advanced out of, so a double press only advances once.
+    advance(token: string, from: RoomStatus) {
+      return request<void>(`${base}/advance?token=${encodeURIComponent(token)}&from=${from}`, { method: 'POST' });
+    },
+
+    goTo(token: string, index: number) {
+      return request<void>(`${base}/goto?token=${encodeURIComponent(token)}&index=${index}`, { method: 'POST' });
+    },
+
+    grade(token: string, correctAnswer: string) {
+      return request<void>(`${base}/grade?token=${encodeURIComponent(token)}`, {
+        method: 'POST',
+        body: JSON.stringify({ correctAnswer }),
+      });
+    },
+
+    rule(token: string, pick: RulingPick) {
+      return request<void>(`${base}/rule?token=${encodeURIComponent(token)}`, {
+        method: 'POST',
+        body: JSON.stringify({ pick }),
+      });
+    },
+
+    // Back to the first question nobody has answered yet.
+    resume(token: string) {
+      return request<void>(`${base}/resume?token=${encodeURIComponent(token)}`, { method: 'POST' });
+    },
+
+    // To the finale, or with `results` past it to the final results.
+    finish(token: string, results = false) {
+      return request<void>(`${base}/finish?token=${encodeURIComponent(token)}${results ? '&results=1' : ''}`, {
+        method: 'POST',
+      });
+    },
+  };
+}

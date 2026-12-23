@@ -1,4 +1,3 @@
-import { Injectable } from '@nestjs/common';
 import { Player, PlayerAnswer, Reaction, Room } from '../game/types';
 import { MAX_REACTIONS, RoomStore } from './store.interface';
 import { AnswerEntry, StoredPlayer, StoredRoom, answerField, assembleRoom, baseOf, storedPlayer } from './room-parts';
@@ -6,7 +5,6 @@ import { AnswerEntry, StoredPlayer, StoredRoom, answerField, assembleRoom, baseO
 // Works well enough for local dev and for a single warm Vercel instance.
 // For a live event with real traffic across multiple lambda instances,
 // prefer KvRoomStore (see kv-store.ts).
-@Injectable()
 export class MemoryRoomStore implements RoomStore {
   private base: StoredRoom | null = null;
   // By avatar, like KvRoomStore, so an avatar can only be claimed once.

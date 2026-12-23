@@ -16,20 +16,17 @@
 #   player: Which reindeer has a very shiny nose?
 hotels:
   title: No room at the inn
-  host: Drag the right price per night for a standard double room onto the right hotel!
+  host: You'll see the booking.com map on your phone. Your task is to drag the right price per night for a standard double room onto the right hotel.
   player: Drag each price per night to the right hotel.
 
 genAi:
   title: Ask Claude
-  host: |-
-    Joey (17) and Mary (14) aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought.
-
-    In 2025, 19% of Dutch people of Mary's age (14) or older used some form of generative AI at least once a week. What was this figure in 2026?
+  host: Joey (17) and Mary (14) aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. In 2025, 19% of Dutch people of Mary's age (14) or older used some form of generative AI at least once a week. What was this figure in 2026?
   player: In 2025, 19% of Dutch people aged 14 or older used generative AI at least once a week. What was it in 2026?
 
 bikeParking:
   title: First 24 hours free
-  host: How many bikes fit in the underground bike parking at Centraal Station?
+  host: Hoeveel fietsen kunnen er in de stalling?
   player: How many bikes fit in the bike parking at Centraal Station?
 
 bikeRental:
@@ -39,10 +36,7 @@ bikeRental:
 
 dragRace:
   title: Lipsync for your life
-  host: |-
-    Well, how many?
-
-    And here we count _all_ seasons, including all international seasons and all star seasons. No 'untucked'.
+  host: Well, how many? And here we count _all_ seasons, including all international seasons and all star seasons. No 'untucked'.
   player: How many seasons of Drag Race have there been? All international and All Stars seasons count, Untucked doesn't.
 
 postalCode:

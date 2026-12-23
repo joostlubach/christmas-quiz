@@ -3,21 +3,15 @@ import { join } from 'path';
 import { parse } from 'yaml';
 import { Slide } from './types';
 
-// A question's slides from story.yaml: the ones told before it, and after its reveal.
+// A question's photos from story.yaml: the ones shown before it, and after its reveal.
 export function story(key: string): { story: Slide[]; storyAfter: Slide[] } {
   const entry = STORY[key];
   return { story: (entry?.before ?? []).map(toSlide), storyAfter: (entry?.after ?? []).map(toSlide) };
 }
 
-function toSlide({ text, image, subtitle }: StorySlide): Slide {
-  return { text, ...(image ? { imageUrl: image } : {}), ...(subtitle ? { subtitle } : {}) };
+function toSlide(imageUrl: string): Slide {
+  return { imageUrl };
 }
 
-interface StorySlide {
-  text: string;
-  image?: string;
-  subtitle?: string;
-}
-
-const STORY: Record<string, { before?: StorySlide[]; after?: StorySlide[] }> =
+const STORY: Record<string, { before?: string[]; after?: string[] }> =
   parse(readFileSync(join(__dirname, 'story.yaml'), 'utf8')) ?? {};

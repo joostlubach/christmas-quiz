@@ -9,3 +9,4 @@ dist/
 .tsbuild-node/
 .vercel
 script.pdf
+.cert/

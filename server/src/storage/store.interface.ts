@@ -1,7 +1,8 @@
 import { Player, Reaction, Room } from '../game/types';
 import { AnswerEntry } from './room-parts';
 
-// There's only ever one room -- a single reunion, played once.
+// There's only ever one room -- a single party, played once -- plus the
+// runthrough room for rehearsing, each in its own store.
 export interface RoomStore {
   get(): Promise<Room | null>;
   // Saves the room's own state only: players and answers go through the
@@ -25,3 +26,4 @@ export interface RoomStore {
 export const MAX_REACTIONS = 40;
 
 export const ROOM_STORE = Symbol('ROOM_STORE');
+export const RUNTHROUGH_STORE = Symbol('RUNTHROUGH_STORE');

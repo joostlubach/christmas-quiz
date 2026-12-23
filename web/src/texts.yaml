@@ -13,6 +13,12 @@ landing:
   subtitle: "Ho ho ho, get ready for some festive trivia!"
   hostButton: "📺 I'm the Host"
 
+# Any address that isn't a page.
+notFound:
+  title: "Lost in the snow? ❄️"
+  subtitle: "There's no page here. Even Rudolph couldn't find it."
+  home: "🏠 Back to the start"
+
 host:
   questionHeader: "Question {number} / {total} · {category} · {title}"
 
@@ -194,7 +200,7 @@ player:
     finalScore: "Final score: {score}"
     goodbye: "Thanks for playing — Merry Christmas!"
 
-# The answer controls on phones (also used on the /test page).
+# The answer controls on phones (also used on the /questions page).
 boards:
   dragCount:
     hint: "Drag {label} in here, once per guess"

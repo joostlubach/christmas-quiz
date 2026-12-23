@@ -51,7 +51,7 @@ import { RouteBuildBoard } from '../../components/RouteBuildBoard';
 
 type Answer = number | string[][] | SketchAnswer | HamLine | MultiSelectAnswer | TraceAnswer | TextAnswer | TextsAnswer | PinAnswer | FloorsAnswer | null;
 
-export function TestQuestion({
+export function QuestionTry({
   question,
   index,
   total,
@@ -61,14 +61,14 @@ export function TestQuestion({
   question: QuestionInput;
   index: number;
   total: number;
-  onResult: (result: TestResult) => void;
+  onResult: (result: TryResult) => void;
   onNext?: () => void;
 }) {
   const [startedAt] = useState(() => Date.now());
-  const [result, setResult] = useState<TestResult | null>(null);
-  // open_answer has no right answer until the host types it in, so the test page just shows what was typed.
+  const [result, setResult] = useState<TryResult | null>(null);
+  // open_answer has no right answer until the host types it in, so the questions page just shows what was typed.
   const [typedAnswer, setTypedAnswer] = useState<string | null>(null);
-  const resultRef = useRef<TestResult | null>(null);
+  const resultRef = useRef<TryResult | null>(null);
   const partialCredit =
     question.type === 'podium_order' ||
     question.type === 'travel_map' ||
@@ -214,7 +214,7 @@ export function TestQuestion({
         : partialCredit
         ? Math.round((question.points * (value ?? 0)) / correctValue)
         : question.points;
-    const next: TestResult = {
+    const next: TryResult = {
       value,
       elapsedMs,
       correct,
@@ -265,7 +265,7 @@ export function TestQuestion({
             <PinMap
               mapUrl={question.mapUrl}
               aspectRatio={question.aspectRatio}
-              pins={pin ? [{ key: 'me', avatar: TEST_AVATAR, ...pin }] : []}
+              pins={pin ? [{ key: 'me', avatar: TRY_AVATAR, ...pin }] : []}
               answer={question.answer}
             />
           </div>
@@ -373,7 +373,7 @@ export function TestQuestion({
             >
               <Shape index={i} />
               <span style={{ flex: 1, textAlign: 'left' }}>{text}</span>
-              {result && (result as TestResult).value === i && <span>👈</span>}
+              {result && (result as TryResult).value === i && <span>👈</span>}
             </button>
           ))}
         </div>
@@ -412,7 +412,7 @@ export function TestQuestion({
         <MapPinBoard
           mapUrl={question.mapUrl}
           aspectRatio={question.aspectRatio}
-          avatar={TEST_AVATAR}
+          avatar={TRY_AVATAR}
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
           onSubmit={(pin) => finish({ pin })}
@@ -537,9 +537,9 @@ export function TestQuestion({
   );
 }
 
-const TEST_AVATAR = 'joost';
+const TRY_AVATAR = 'joost';
 
-export interface TestResult {
+export interface TryResult {
   value: number | null;
   elapsedMs: number;
   correct: boolean;
@@ -552,7 +552,7 @@ function ResultBanner({
   partialCredit,
   isPercent,
 }: {
-  result: TestResult;
+  result: TryResult;
   correctValue: number;
   partialCredit: boolean;
   isPercent: boolean;
@@ -582,12 +582,12 @@ function ResultBanner({
   );
 }
 
-function optionClass(i: number, correctIndex: number | number[], result: TestResult | null) {
+function optionClass(i: number, correctIndex: number | number[], result: TryResult | null) {
   const classes = ['shape-btn', `shape-${i}`];
   if (result) classes.push(isCorrectOption(correctIndex, i) ? 'correct' : 'dimmed');
   return classes.join(' ');
 }
 
-function resultTitle(result: TestResult) {
+function resultTitle(result: TryResult) {
   return result.correct ? 'Ho ho ho, correct! 🎉' : result.pointsAwarded > 0 ? 'Almost! 👌' : 'Lump of coal! 🪨';
 }

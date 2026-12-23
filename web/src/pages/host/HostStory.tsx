@@ -1,8 +1,7 @@
 import { HostRoomView } from '../../types';
-import { QuestionText } from '../../components/QuestionText';
 import { t } from '../../texts';
 
-// One slide of the story, read out by the host.
+// One photo of the story; the host does the talking.
 export function HostStory({ view, onNext }: { view: HostRoomView; onNext: () => void }) {
   const slide = view.slide;
   if (!slide) return null;
@@ -10,21 +9,12 @@ export function HostStory({ view, onNext }: { view: HostRoomView; onNext: () => 
 
   return (
     <div className="page story">
-      <div key={`${view.currentQuestionIndex}-${view.slideIndex}`} className={`story-slide ${slide.imageUrl ? '' : 'text-only'}`}>
-        {slide.imageUrl && (
-          <div className="story-photo">
-            <img src={slide.imageUrl} alt="" />
-            {slide.subtitle && (
-              <div className="story-subtitle">
-                <QuestionText text={slide.subtitle} />
-              </div>
-            )}
-          </div>
-        )}
-        <p className="story-text">
-          <QuestionText text={slide.text} />
-        </p>
-      </div>
+      <img
+        key={`${view.currentQuestionIndex}-${view.slideIndex}`}
+        className="story-photo"
+        src={slide.imageUrl}
+        alt=""
+      />
       <div className="story-footer">
         <div className="story-dots">
           {Array.from({ length: view.slideCount }, (_, i) => (

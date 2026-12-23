@@ -576,11 +576,9 @@ export interface LeaderboardEntry {
   score: number;
 }
 
-// One slide of the story told between the questions.
+// One photo of the story the host tells between the questions.
 export interface Slide {
-  text: string;
-  imageUrl?: string;
-  subtitle?: string;
+  imageUrl: string;
 }
 
 // The current question's category.
