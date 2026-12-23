@@ -23,7 +23,7 @@ bikeRental:
 dragRace:
   before:
     - /images/prik.jpg # PRIK, the bears and the cosmopolitan
-    - /images/taboo.jpg # Regular bar street, Exit, Taboo and Drag Race
+    - /images/reguliers.jpeg # Reguliersdwarsstraat: Exit, Taboo and Drag Race
 
 postalCode:
   before:
