@@ -5,6 +5,8 @@
 # Each photo is a path in web/public/images. For a caption under the photo:
 #   - image: /images/joey-mary.jpeg
 #     caption: Joey (17) and Mary (14)
+# The group photo taken on the night, uploaded from /photo:
+#   - groupPhoto: true
 hotels:
   before:
     - image: /images/joey-mary.jpeg
@@ -42,3 +44,4 @@ church:
     - /images/hammock.jpg # The hammock, "Simsalabim!", the baby
     - /images/penny-wise.jpeg # Penny and the chosen family
     - /images/cheeses.jpg # The birth of Cheeses (and Mary klysma)
+    - groupPhoto: true # The group photo, with Penny, Cheeses and Fairy Halsema

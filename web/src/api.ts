@@ -5,6 +5,7 @@ import {
   MultiSelectAnswer,
   PinAnswer,
   FloorsAnswer,
+  GroupPhotoStatus,
   TextsAnswer,
   PlayerRoomView,
   QuestionInput,
@@ -107,6 +108,30 @@ export const api = {
 export const runthroughApi = {
   getSlide(number: number) {
     return request<HostRoomView>(`/runthrough/${number}`);
+  },
+};
+
+// The group photo: uploaded from /photo, shown on the last photo slide.
+export const groupPhotoApi = {
+  getStatus() {
+    return request<GroupPhotoStatus>('/group-photo');
+  },
+
+  // Waits for Gemini, which takes a while.
+  upload(photo: Blob) {
+    return request<GroupPhotoStatus>('/group-photo', {
+      method: 'POST',
+      body: photo,
+      headers: { 'Content-Type': photo.type },
+    });
+  },
+
+  retry() {
+    return request<GroupPhotoStatus>('/group-photo/retry', { method: 'POST' });
+  },
+
+  imageUrl(version: number, original = false) {
+    return `/api/group-photo/image?v=${version}${original ? '&original=1' : ''}`;
   },
 };
 

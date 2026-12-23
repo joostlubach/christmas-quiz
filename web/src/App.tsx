@@ -5,6 +5,7 @@ import { RunthroughPage } from './pages/RunthroughPage';
 import { PlayerPage } from './pages/PlayerPage';
 import { QuestionsPage } from './pages/QuestionsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PhotoPage } from './pages/PhotoPage';
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
       <Route path="/play" element={<PlayerPage />} />
       <Route path="/play/:joinCode" element={<PlayerPage />} />
       <Route path="/questions" element={<QuestionsPage />} />
+      <Route path="/photo" element={<PhotoPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

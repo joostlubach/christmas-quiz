@@ -10,11 +10,15 @@ export function story(key: string): { story: Slide[]; storyAfter: Slide[] } {
 }
 
 function toSlide(entry: StoryEntry): Slide {
-  return typeof entry === 'string' ? { imageUrl: entry } : { imageUrl: entry.image, caption: entry.caption };
+  if (typeof entry === 'string') return { imageUrl: entry };
+  if ('groupPhoto' in entry) return { imageUrl: GROUP_PHOTO_URL, caption: entry.caption, groupPhoto: true };
+  return { imageUrl: entry.image, caption: entry.caption };
 }
 
-// A photo path, or a photo with a caption.
-type StoryEntry = string | { image: string; caption?: string };
+// A photo path, a photo with a caption, or the group photo.
+type StoryEntry = string | { image: string; caption?: string } | { groupPhoto: true; caption?: string };
+
+const GROUP_PHOTO_URL = '/api/group-photo/image';
 
 const STORY: Record<string, { before?: StoryEntry[]; after?: StoryEntry[] }> =
   parse(readFileSync(join(__dirname, 'story.yaml'), 'utf8')) ?? {};

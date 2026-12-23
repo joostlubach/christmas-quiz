@@ -325,6 +325,16 @@ He hopped on the back of Penny's bike, as she pedalled through Vondelpark. Soon 
 >
 > **Status:** Not specced out yet
 
+
+Wie   | Kind | Moeder 1 | Moeder 2 |
+------|------|----------|----------|
+Bas   | Boaz |          |          |
+Axel  |      |          |          |
+Guus  |      | Sven     | Sijbe    |
+Joost | Nora | Barbara  | Hotra    |
+Nico  | Elin |          |          |
+
+
 ### Minigame - Ranking the stars
 
 Raising a baby is not a trivial task. Who should be Baby Cheeses' go to person for which life conundrum? Let's do RANKING OF THE STARS.

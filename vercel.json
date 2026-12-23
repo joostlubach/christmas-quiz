@@ -14,7 +14,8 @@
   ],
   "functions": {
     "api/index.js": {
-      "includeFiles": "server/dist/**"
+      "includeFiles": "server/dist/**",
+      "maxDuration": 120
     }
   }
 }

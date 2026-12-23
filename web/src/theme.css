@@ -3104,3 +3104,55 @@ a.btn {
   text-decoration: none;
   display: inline-block;
 }
+
+/* The group photo slide and /photo. */
+.group-photo-waiting {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.group-photo-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-photo.developing {
+  filter: blur(6px) saturate(0.6);
+  transition: filter 0.6s ease;
+}
+
+.group-photo-magic {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  color: white;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+  animation: group-photo-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes group-photo-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.photo-page .photo-result {
+  max-width: 100%;
+  max-height: 55vh;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.photo-error {
+  color: var(--xmas-red);
+  font-weight: 600;
+  margin: 0;
+}

@@ -594,6 +594,15 @@ export interface LeaderboardEntry {
 export interface Slide {
   imageUrl: string;
   caption?: string;
+  // The group photo taken on the night, as Gemini made it (see /photo).
+  groupPhoto?: boolean;
+}
+
+export interface GroupPhotoStatus {
+  state: 'none' | 'generating' | 'ready' | 'failed';
+  // Changes with every new image.
+  version: number;
+  error?: string;
 }
 
 // The current question's category.

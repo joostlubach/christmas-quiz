@@ -137,6 +137,21 @@ host:
     confirmNewRoom: "A game is in progress. Start over in a new room? Everyone will have to join again."
     finale: "🏆 Final standings"
 
+# The group photo: taken with /photo, shown on the last photo slide.
+groupPhoto:
+  host:
+    waitingTitle: "📸 Group photo time!"
+    waitingSubtitle: "Everybody squeeze in and smile!"
+    generating: "✨ Fairy Halsema is working her magic..."
+  phone:
+    title: "📸 Group photo"
+    take: "📷 Take the group photo"
+    retake: "📷 Take a new one"
+    retry: "✨ Do the magic again"
+    generating: "✨ Adding Penny, Cheeses and Fairy Halsema... This takes up to a minute."
+    ready: "On the big screen now!"
+    failed: "That didn't work: {error}"
+
 runthrough:
   missing: "There's no slide with that number."
 

@@ -31,6 +31,8 @@ export type CategoryView = Category;
 export interface Slide {
   imageUrl: string;
   caption?: string;
+  // The group photo taken on the night, as Gemini made it (see /photo).
+  groupPhoto?: boolean;
 }
 
 interface QuestionBase {
