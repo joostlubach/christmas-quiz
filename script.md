@@ -330,7 +330,7 @@ Wie   | Kind | Moeder 1 | Moeder 2 |
 ------|------|----------|----------|
 Bas   | Boaz |          |          |
 Axel  |      |          |          |
-Guus  |      | Sven     | Sijbe    |
+Guus  | Ofke Pola Rosa Matse     | Sven     | Sijben    |
 Joost | Nora | Barbara  | Hotra    |
 Nico  | Elin |          |          |
 
