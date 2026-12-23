@@ -8,3 +8,4 @@ dist/
 *.tsbuildinfo
 .tsbuild-node/
 .vercel
+script.pdf
