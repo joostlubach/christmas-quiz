@@ -150,13 +150,13 @@ export function HostPage({ runthrough = false }: { runthrough?: boolean }) {
   const start = () => session && host.startGame(session.hostToken);
   const advance = () => session && view && host.advance(session.hostToken, view.status);
 
-  // Not during a question, so a stray press can't cut everyone off.
+  // Not during a real question, so a stray press can't cut everyone off.
   const onSpace = useRef<() => void>(() => {});
   onSpace.current = () => {
     if (!view) return;
     if (view.status === 'lobby') {
       if (view.playerCount > 0 || view.runthrough) start();
-    } else if (view.status !== 'ended' && view.status !== 'question') {
+    } else if (view.status !== 'ended' && (view.status !== 'question' || view.runthrough)) {
       advance();
     }
   };
@@ -185,7 +185,7 @@ export function HostPage({ runthrough = false }: { runthrough?: boolean }) {
           {view.status === 'category' && <HostCategory view={view} onNext={advance} />}
           {view.status === 'story' && <HostStory view={view} onNext={advance} />}
           {view.status === 'intro' && <HostIntro view={view} onStart={advance} />}
-          {view.status === 'question' && <HostQuestion view={view} />}
+          {view.status === 'question' && <HostQuestion view={view} onSkip={advance} />}
           {view.status === 'reveal' && (
             <HostReveal
               view={view}

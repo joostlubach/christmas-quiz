@@ -2,10 +2,13 @@
 # tells the story. Keys match question-texts.yaml.
 #   before: photos shown before the question (after its act's splash screen)
 #   after:  photos shown after its reveal (before the standings)
-# Each photo is a path in web/public/images.
+# Each photo is a path in web/public/images. For a caption under the photo:
+#   - image: /images/joey-mary.jpeg
+#     caption: Joey (17) and Mary (14)
 hotels:
   before:
-    - /images/joey-mary.jpeg # Joey (17) and Mary (14) from Manchester
+    - image: /images/joey-mary.jpeg
+      caption: Joey (17) and Mary (14)
     - /images/internet-cafe.jpg # Looking for a hotel on booking.com
 
 genAi:

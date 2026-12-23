@@ -9,9 +9,12 @@ export function story(key: string): { story: Slide[]; storyAfter: Slide[] } {
   return { story: (entry?.before ?? []).map(toSlide), storyAfter: (entry?.after ?? []).map(toSlide) };
 }
 
-function toSlide(imageUrl: string): Slide {
-  return { imageUrl };
+function toSlide(entry: StoryEntry): Slide {
+  return typeof entry === 'string' ? { imageUrl: entry } : { imageUrl: entry.image, caption: entry.caption };
 }
 
-const STORY: Record<string, { before?: string[]; after?: string[] }> =
+// A photo path, or a photo with a caption.
+type StoryEntry = string | { image: string; caption?: string };
+
+const STORY: Record<string, { before?: StoryEntry[]; after?: StoryEntry[] }> =
   parse(readFileSync(join(__dirname, 'story.yaml'), 'utf8')) ?? {};

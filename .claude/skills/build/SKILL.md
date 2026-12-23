@@ -1,5 +1,5 @@
 ---
-name: sync-script
+name: build
 description: Update the quiz app to match script.md (questions, wording, scoring, time limits, slides, acts) and regenerate script.pdf. Use for /sync-script, "update the app according to the script", "sync the script".
 ---
 
@@ -29,7 +29,7 @@ description: Update the quiz app to match script.md (questions, wording, scoring
 3. `server/src/game/story.yaml`: the photos per question key.
    1. Slides between two questions in the same act go under `before` of the next question.
    2. Slides after the last question of an act, before the next `##` act heading, go under `after` of that question.
-   3. Paths are `/images/<file>`, with the slide name as a comment.
+   3. Paths are `/images/<file>`, with the slide name as a comment. A slide with a `**Caption:**` becomes `- image: /images/<file>` with `caption: <caption>`.
    4. Slides that come after a question that isn't specced out go to the next specced-out question.
 4. `server/src/game/categories.ts`: act titles.
 

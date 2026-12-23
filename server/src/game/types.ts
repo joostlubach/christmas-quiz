@@ -21,6 +21,7 @@ export type CategoryView = Category;
 // One photo of the story the host tells between the questions.
 export interface Slide {
   imageUrl: string;
+  caption?: string;
 }
 
 interface QuestionBase {

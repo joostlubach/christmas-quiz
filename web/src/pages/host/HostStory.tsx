@@ -15,6 +15,7 @@ export function HostStory({ view, onNext }: { view: HostRoomView; onNext: () => 
         src={slide.imageUrl}
         alt=""
       />
+      {slide.caption && <p className="story-caption">{slide.caption}</p>}
       <div className="story-footer">
         <div className="story-dots">
           {Array.from({ length: view.slideCount }, (_, i) => (

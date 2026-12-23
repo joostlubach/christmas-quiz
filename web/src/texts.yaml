@@ -51,6 +51,7 @@ host:
 
   question:
     answered: "answered"
+    skip: "Skip ▶"
     # Shown under the question while players answer, per question type.
     money_vase: "Drag the money into the vase. No refunds: bet money is bet!"
     podium_order: "Drag everyone on the podium in finishing order."

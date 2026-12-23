@@ -287,6 +287,8 @@ export class GameService {
     const now = Date.now();
     const due = answerForNpcs(room, question, now - room.questionStartedAt);
     await Promise.all(due.map((entry) => this.store.addAnswer(entry)));
+    // In the runthrough, the host skips ahead when ready.
+    if (room.runthrough) return;
     const timeUp = now >= room.questionStartedAt + question.timeLimitSec * 1000 + LATE_ANSWER_GRACE_MS;
     const lastAnswerAt = allAnsweredAt(room);
     const allDone = lastAnswerAt !== null && now >= lastAnswerAt + ALL_ANSWERED_DELAY_MS;

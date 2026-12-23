@@ -1,6 +1,6 @@
 # Script
 
-## Act 1 - Introduction
+## Act 1 - Meet Joey & Mary
 
 > **🖼️ Slide: Joey & Mary**
 >

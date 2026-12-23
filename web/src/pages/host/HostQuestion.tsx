@@ -14,8 +14,9 @@ import { formatPrice } from '../../priceMap';
 import { t } from '../../texts';
 
 // Answering is open; the server moves on to the reveal once time is up or everyone has answered.
+// In the runthrough there's no clock: the host skips to the reveal.
 // No tallies here: they'd give slower players hints.
-export function HostQuestion({ view }: { view: HostRoomView }) {
+export function HostQuestion({ view, onSkip }: { view: HostRoomView; onSkip: () => void }) {
   const question = view.question!;
 
   return (
@@ -33,7 +34,13 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
         <img className="question-image" src={question.imageUrl} alt="" />
       )}
       <div className="answer-status">
-        <Countdown startedAt={view.questionStartedAt} timeLimitSec={question.timeLimitSec} />
+        {view.runthrough ? (
+          <button className="btn" onClick={onSkip}>
+            {t('host.question.skip')}
+          </button>
+        ) : (
+          <Countdown startedAt={view.questionStartedAt} timeLimitSec={question.timeLimitSec} />
+        )}
         <div className="answer-tally">
           <span className="answer-tally-count">
             {view.answeredCount} / {view.playerCount}
