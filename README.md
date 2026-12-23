@@ -13,7 +13,7 @@ A Kahoot-style live quiz for Christmas (forked from the Perugia reunion quiz): o
 
 1. `/host`: the big screen (TV) that drives the game.
 2. `/play`: players join here on their phones, through the QR code.
-3. `/runthrough`: the big screen of a separate rehearsal room. It starts right away, NPCs answer every question, and it never touches the real room.
+3. `/runthrough/<slide>`: every slide on its own, as the big screen shows it, to check them. Browse with the arrow keys. Results and standings come from made-up NPC answers; there's no room and nothing is stored.
 4. `/questions`: try every question on your own phone, without a room.
 
 Any other address shows a 404 page.

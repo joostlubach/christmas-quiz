@@ -1,3 +1,2 @@
-// The game of the real room, and of the runthrough room for rehearsing.
+// The game of the room, made by a factory around its store (see game.module.ts).
 export const GAME = Symbol('GAME');
-export const RUNTHROUGH_GAME = Symbol('RUNTHROUGH_GAME');

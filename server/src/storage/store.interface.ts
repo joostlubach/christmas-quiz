@@ -26,4 +26,3 @@ export interface RoomStore {
 export const MAX_REACTIONS = 40;
 
 export const ROOM_STORE = Symbol('ROOM_STORE');
-export const RUNTHROUGH_STORE = Symbol('RUNTHROUGH_STORE');

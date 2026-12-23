@@ -26,12 +26,15 @@ import { t } from '../../texts';
 export function HostReveal({
   view,
   onNext,
+  onAdvance,
   onGrade,
   onRule,
   loadAnswer,
 }: {
   view: HostRoomView;
-  onNext: () => void;
+  // Without it, no next button: the runthrough uses arrows.
+  onNext?: () => void;
+  onAdvance: () => void;
   onGrade: (correctAnswer: string) => void;
   onRule: (pick: RulingPick) => void;
   loadAnswer: (playerId: string) => Promise<HostPlayerAnswer>;
@@ -62,7 +65,8 @@ export function HostReveal({
 
   return (
     <div className="page">
-      <PlayerPicker players={view.players} selectedId={selectedId} onSelect={setSelectedId} />
+      {/* The runthrough's players are NPCs; nobody to single out. */}
+      {!view.runthrough && <PlayerPicker players={view.players} selectedId={selectedId} onSelect={setSelectedId} />}
       <h1 className="title">{t('host.reveal.title')}</h1>
       <h2 className="question-text"><QuestionText text={question.playerText ?? question.text} /></h2>
       {question.type === 'multiple_choice' && question.imageUrl && (
@@ -78,7 +82,7 @@ export function HostReveal({
           rivalAnswerFrom={question.rivalAnswerFrom}
           correctAnswer={question.correctAnswer}
           rivalRevealed={view.rivalRevealed}
-          onRevealRival={onNext}
+          onRevealRival={onAdvance}
           onRule={onRule}
         />
       ) : question.type === 'open_answer' ? (
@@ -278,7 +282,7 @@ export function HostReveal({
       )}
 
       {/* With a rival, the reveal has its own buttons until the host has ruled. */}
-      {!(question.type === 'open_answer' && question.rivalAnswerFrom && question.correctAnswer === undefined) && (
+      {onNext && !(question.type === 'open_answer' && question.rivalAnswerFrom && question.correctAnswer === undefined) && (
         <button
           className="btn btn-primary btn-lg"
           disabled={question.type === 'open_answer' && question.correctAnswer === undefined}

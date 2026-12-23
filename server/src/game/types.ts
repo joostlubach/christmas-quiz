@@ -1,9 +1,18 @@
-// `category` is a splash screen before the first question of each category.
-// `story` steps through the slides told before the question, or after its
-// reveal (see `Room.storyAfter`). `intro` shows the question on the big
-// screen while the host reads it out; answering only opens in `question`.
-// `finale` is a pause before the final results.
-export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'leaderboard' | 'finale' | 'ended';
+// Where the room is: the lobby, then one status per kind of slide (see deck.ts):
+// an act's title (category), a photo (story), a question (intro while it's read
+// out, then question while answering), its results (reveal), the standings
+// (leaderboard), and the final standings (ended).
+export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'leaderboard' | 'ended';
+
+export type SlideKind = 'act' | 'image' | 'question' | 'results' | 'leaderboard';
+
+export interface DeckEntry {
+  kind: SlideKind;
+  // The question it belongs to: an act's title belongs to the act's first.
+  question: number;
+  // On the last leaderboard: the final standings.
+  final?: boolean;
+}
 
 export interface Category {
   title: string;
@@ -432,9 +441,8 @@ export interface Room {
   npcAnswers?: Record<string, PlayerAnswer>;
   // At the reveal of an open question with a rival: the rival's answer is shown.
   rivalRevealed?: boolean;
-  // The slide shown in `story`, and whether it's from the story after the reveal.
-  slideIndex?: number;
-  storyAfter?: boolean;
+  // The current slide of the deck (see deck.ts); -1 in the lobby.
+  deckIndex: number;
 }
 
 // The category shows on its own splash screen instead.
@@ -473,7 +481,7 @@ export interface HostGuess {
   pointsAwarded: number;
 }
 
-// `intro` stands for whatever opens the next question.
+// `intro` stands for the next question or act; `finale` for the final standings.
 export type AfterReveal = 'story' | 'leaderboard' | 'intro' | 'finale';
 
 export interface HostRoomView {
@@ -484,10 +492,11 @@ export interface HostRoomView {
   questionStartedAt: number | null;
   question: HostQuestionView | null;
   category: CategoryView | null;
-  // In `story`: the slide, and where it is among the story's slides.
+  // In `story`: the photo.
   slide: Slide | null;
-  slideIndex: number;
-  slideCount: number;
+  // Where the game is in the deck, and the deck itself.
+  deckIndex: number;
+  deck: DeckEntry[];
   runthrough: boolean;
   answeredCount: number;
   // Only populated for multiple_choice and menu_order questions; for

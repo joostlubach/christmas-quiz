@@ -11,10 +11,6 @@ hotels:
       caption: Joey (17) and Mary (14)
     - /images/internet-cafe.jpg # Looking for a hotel on booking.com
 
-genAi:
-  before:
-    - /images/internet-cafe.jpg # Too expensive, so they turn to Claude
-
 bikeParking:
   before:
     - /images/bike-parking.jpg # Claude suggests the fietsenstalling
@@ -31,20 +27,9 @@ dragRace:
 
 postalCode:
   before:
-    - /images/taboo.jpg # Mary breaks up with Joey
     - /images/penny-wise.jpeg # Penny Wise from East
 
-fireworks:
-  before:
-    - /images/penny-wise.jpeg # The star above the city center
-
-whoDied:
-  before:
-    - /images/penny-wise.jpeg # "Who died?"
-
 directions:
-  before:
-    - /images/penny-wise.jpeg # "Let's go to Church"
   after:
     - /images/herengracht.jpg # Mary on the bench at the Herengracht
     - /images/fairy.jpeg # Fairy Halsema: "Simsalabim!"
@@ -54,7 +39,6 @@ church:
   before:
     - /images/church.jpg # Joey enters Church
   after:
-    - /images/church.jpg # Joey feels conflicted
     - /images/hammock.jpg # The hammock, "Simsalabim!", the baby
     - /images/penny-wise.jpeg # Penny and the chosen family
     - /images/cheeses.jpg # The birth of Cheeses (and Mary klysma)

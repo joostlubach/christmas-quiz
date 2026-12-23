@@ -51,7 +51,6 @@ host:
 
   question:
     answered: "answered"
-    skip: "Skip ▶"
     # Shown under the question while players answer, per question type.
     money_vase: "Drag the money into the vase. No refunds: bet money is bet!"
     podium_order: "Drag everyone on the podium in finishing order."
@@ -115,7 +114,7 @@ host:
     routeOf: "{name}'s route"
     toStory: "📖 Continue the story"
     toLeaderboard: "📊 Show Leaderboard"
-    toFinale: "🏁 Finish"
+    toFinale: "🏆 Final standings"
     toNextQuestion: "➡️ Next Question"
 
   leaderboard:
@@ -123,25 +122,23 @@ host:
     toFinalResults: "🏁 Final Results"
     toNextQuestion: "➡️ Next Question"
 
-  finale:
-    title: "That's a wrap! 🎁"
-    subtitle: "That was the last question. Ready for the results? And, remember, playing is more important than winning!"
-    showResults: "🏆 Show the results"
 
   final:
     title: "🎄 Merry Christmas! 🎄"
     subtitle: "Thanks for playing, and happy holidays!"
 
   jump:
-    label: "Go to question (1–{total})"
+    label: "Go to slide (1–{total})"
     go: "Go"
     # Hold Alt to turn "New room" into "New runthrough".
     resume: "▶️ Resume"
     newRoom: "🆕 New room"
     newRunthrough: "🧪 New runthrough"
     confirmNewRoom: "A game is in progress. Start over in a new room? Everyone will have to join again."
-    finale: "🏁 Pre-finale"
-    results: "🏆 Results"
+    finale: "🏆 Final standings"
+
+runthrough:
+  missing: "There's no slide with that number."
 
 player:
   scan:
@@ -160,46 +157,12 @@ player:
     playersInRoom: "{count} players in the room"
     playersInRoom_one: "{count} player in the room"
 
-  story:
-    title: "Story time! 📖"
-    subtitle: "Look at the big screen."
-
-  intro:
-    header: "Question {number} / {total}"
+  lookUp:
     title: "Look at the screen! 👀"
-    subtitle: "You can answer once the question has been read out."
 
   question:
     answeredTitle: "Answer sent! ✅"
     answeredSubtitle: "Waiting for everyone else..."
-
-  reveal:
-    correct: "Ho ho ho, correct! 🎉"
-    partlyCorrect: "Almost! 👌"
-    wrong: "Lump of coal! 🪨"
-    timeUp: "Out of time! ⏰"
-    # Open question, while the host hasn't typed in the right answer yet.
-    awaitingGradingTitle: "Hmm... 🤔"
-    awaitingGradingSubtitle: "The host is checking the answers. Look at the screen!"
-    points: "+{points} points"
-    penalty: "{points} points for not giving a real answer 😈"
-    noPoints: "No presents this time"
-    totalScore: "Total score: {score}"
-
-  leaderboard:
-    title: "You're #{rank}!"
-    subtitle: "out of {count} players"
-    totalScore: "Total score: {score}"
-
-  finale:
-    title: "That's a wrap! 🎁"
-    subtitle: "That was the last question. The results are coming up on the big screen..."
-
-  final:
-    title: "That's a wrap! {medal}"
-    subtitle: "You finished #{rank} of {count}"
-    finalScore: "Final score: {score}"
-    goodbye: "Thanks for playing — Merry Christmas!"
 
 # The answer controls on phones (also used on the /questions page).
 boards:

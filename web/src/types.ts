@@ -1,4 +1,18 @@
-export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'leaderboard' | 'finale' | 'ended';
+// Where the room is: the lobby, then one status per kind of slide (see deck.ts):
+// an act's title (category), a photo (story), a question (intro while it's read
+// out, then question while answering), its results (reveal), the standings
+// (leaderboard), and the final standings (ended).
+export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'leaderboard' | 'ended';
+
+export type SlideKind = 'act' | 'image' | 'question' | 'results' | 'leaderboard';
+
+export interface DeckEntry {
+  kind: SlideKind;
+  // The question it belongs to: an act's title belongs to the act's first.
+  question: number;
+  // On the last leaderboard: the final standings.
+  final?: boolean;
+}
 
 export interface MultipleChoiceInput {
   type: 'multiple_choice';
@@ -602,10 +616,11 @@ export interface HostRoomView {
   questionStartedAt: number | null;
   question: HostQuestionView | null;
   category: CategoryView | null;
-  // In `story`: the slide, and where it is among the story's slides.
+  // In `story`: the photo.
   slide: Slide | null;
-  slideIndex: number;
-  slideCount: number;
+  // Where the game is in the deck, and the deck itself.
+  deckIndex: number;
+  deck: DeckEntry[];
   // Starting fills every free avatar with a randomly scoring NPC.
   runthrough: boolean;
   answeredCount: number;

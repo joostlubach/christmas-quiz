@@ -1,14 +1,15 @@
-import { Controller, Post } from '@nestjs/common';
-import { HostRoutes } from './host-routes';
-import { RUNTHROUGH_GAME } from './game.tokens';
+import { Controller, Get, Inject, ParseIntPipe, Param } from '@nestjs/common';
+import { GameService } from './game.service';
+import { GAME } from './game.tokens';
 
-// The runthrough room, for rehearsing on /runthrough: NPCs play every
-// avatar, and nobody joins. Kept apart from the real room, so a rehearsal
-// never wipes the real game.
+// /runthrough: the slides on their own, for checking them. No room, nothing stored.
 @Controller('runthrough')
-export class RunthroughController extends HostRoutes(RUNTHROUGH_GAME) {
-  @Post()
-  createRoom() {
-    return this.game.createRoom(true);
+export class RunthroughController {
+  constructor(@Inject(GAME) private readonly game: GameService) {}
+
+  // `number` counts from 1, like the page's URL.
+  @Get(':number')
+  slide(@Param('number', ParseIntPipe) number: number) {
+    return this.game.slideView(number - 1);
   }
 }

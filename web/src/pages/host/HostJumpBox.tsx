@@ -1,33 +1,31 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { t } from '../../texts';
 
-// The Go To box: jump to a question by its 1-based number, resume at the first
-// unanswered one, start a new room (a runthrough while Alt is held), or skip to
-// the finale or the results.
+// The Go To box: jump to a slide by its 1-based number, resume at the first
+// unanswered question, start a new room (a runthrough while Alt is held), or
+// skip to the final standings.
 export function HostJumpBox({
-  totalQuestions,
+  totalSlides,
   inProgress,
   onJump,
   onNewRoom,
   onResume,
-  onFinale,
-  onResults,
+  onFinish,
   onClose,
 }: {
-  totalQuestions: number;
+  totalSlides: number;
   // Starting a new room then asks for confirmation first.
   inProgress: boolean;
   onJump: (index: number) => void;
   onNewRoom: (runthrough: boolean) => void;
   onResume: () => void;
-  onFinale: () => void;
-  onResults: () => void;
+  onFinish: () => void;
   onClose: () => void;
 }) {
   const [value, setValue] = useState('');
   const altHeld = useAltHeld();
   const number = Number(value);
-  const valid = Number.isInteger(number) && number >= 1 && number <= totalQuestions;
+  const valid = Number.isInteger(number) && number >= 1 && number <= totalSlides;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -45,13 +43,13 @@ export function HostJumpBox({
     <div className="jump-box-backdrop" onClick={onClose}>
       <form className="jump-box" onSubmit={submit} onClick={(e) => e.stopPropagation()}>
         <label className="hint" htmlFor="jump-box-input">
-          {t('host.jump.label', { total: totalQuestions })}
+          {t('host.jump.label', { total: totalSlides })}
         </label>
         <input
           id="jump-box-input"
           type="number"
           min={1}
-          max={totalQuestions}
+          max={totalSlides}
           autoFocus
           value={value}
           onChange={(e) => setValue(e.target.value)}
@@ -74,11 +72,8 @@ export function HostJumpBox({
           >
             {altHeld ? t('host.jump.newRunthrough') : t('host.jump.newRoom')}
           </button>
-          <button type="button" className="btn" onClick={then(onFinale)}>
+          <button type="button" className="btn" onClick={then(onFinish)}>
             {t('host.jump.finale')}
-          </button>
-          <button type="button" className="btn" onClick={then(onResults)}>
-            {t('host.jump.results')}
           </button>
         </div>
       </form>

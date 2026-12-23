@@ -37,10 +37,6 @@ To prepare for their Stag & Doe Party, Joey (17) and Mary (14) decided to head o
 > **Scoring:** 200 points for a correct match  
 > **Time limit:** 45 seconds
 
-> **🖼️ Slide: Internet cafe**
->
-> **Image:** ![Internet cafe](web/public/images/internet-cafe.jpg)
-
 This was all too expensive for them. Sure, Joey (17) had just been promoted to assistant manager at McDonald's, but even with his grandiose salary, they could not afford any of these hotels in Amsterdam. So they turned to Claude for alternatives.
 
 > **❓ Question: Ask Claude**
@@ -132,10 +128,6 @@ They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary
 > **Scoring:** 1000 if spot on, then -100 for every one off, so 900 for 91 or 93, 800 for 90 or 94, etc. More than 10 off? 0 Points  
 > **Time limit:** 30 seconds
 
-> **🖼️ Slide: Taboo**
->
-> **Image:** ![Taboo](web/public/images/taboo.jpg)
-
 To Mary's disgust, Joey was hooked. As Mary tried to convince him to leave, Joey resisted: "But they're gonna lipsync for their lives, I wanna see who gets eliminated!" Mary couldn't take it anymore. "I'm breaking up with you!" she yelled, as she stormed out of the bar.
 
 Next to Joey, a drag queen suddenly emerged.
@@ -160,10 +152,6 @@ She had a faint golden glow, and smelled of mhyrr and frankincense. "Hey there h
 > **Scoring:** 500 if correct, 0 otherwise  
 > **Time limit:** 20 seconds
 
-> **🖼️ Slide: Penny Wise**
->
-> **Image:** ![Penny Wise](web/public/images/penny-wise.jpeg)
-
 "I was sitting at home when all of a sudden I noticed a star in the sky above the city center." What Penny had not realized that this was a kid from Osdorp setting off fireworks. Illegally, as The Netherlands had entered a fireworks ban.
 
 > **❓ Question: Fireworks ban**
@@ -181,10 +169,6 @@ She had a faint golden glow, and smelled of mhyrr and frankincense. "Hey there h
 >
 > **Scoring:** 200 for each correct answer  
 > **Time limit:** 40 seconds
-
-> **🖼️ Slide: Penny Wise**
->
-> **Image:** ![Penny Wise](web/public/images/penny-wise.jpeg)
 
 "The star signalled me to come here. To meet you!", Penny continued. "I just heard your row. That doesnt't sound all too good, you okay hun? Who died?"
 
@@ -212,10 +196,6 @@ She had a faint golden glow, and smelled of mhyrr and frankincense. "Hey there h
 >
 > **Scoring:** 100 for each correct answer, 200 bonus for all correct to get 1000  
 > **Time limit:** 45 seconds
-
-> **🖼️ Slide: Penny Wise**
->
-> **Image:** ![Penny Wise](web/public/images/penny-wise.jpeg)
 
 Joey explained the situation. "I know what can cheer you up.", Penny said. "Let's go to Church, ever heard of it?".
 
@@ -320,10 +300,6 @@ A few moments earlier, Joey entered Church. He immediately noticed the absence o
 >
 > **Scoring:** 200 per correct answer  
 > **Time limit:** 45 seconds
-
-> **🖼️ Slide: Church**
->
-> **Image:** ![Church](web/public/images/church.jpg)
 
 Joey felt conflicted - he always had his doubts about Mary, but the prospect of raising a child did somehow appeal to him. He felt tired and needed a rest.
 

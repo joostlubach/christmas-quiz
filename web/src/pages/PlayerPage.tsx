@@ -11,13 +11,8 @@ import { MuteToggle } from '../components/MuteToggle';
 import { ReactionBar } from '../components/ReactionBar';
 import { PlayerJoin } from './player/PlayerJoin';
 import { PlayerLobby } from './player/PlayerLobby';
-import { PlayerIntro } from './player/PlayerIntro';
-import { PlayerStory } from './player/PlayerStory';
+import { PlayerLookUp } from './player/PlayerLookUp';
 import { PlayerQuestion } from './player/PlayerQuestion';
-import { PlayerReveal } from './player/PlayerReveal';
-import { PlayerLeaderboard } from './player/PlayerLeaderboard';
-import { PlayerFinal } from './player/PlayerFinal';
-import { PlayerFinale } from './player/PlayerFinale';
 import { t } from '../texts';
 
 interface Session {
@@ -105,14 +100,13 @@ export function PlayerPage() {
         )
       ) : (
         <div className="with-reaction-bar">
-          {view.status === 'lobby' && <PlayerLobby view={view} />}
-          {view.status === 'story' && <PlayerStory />}
-          {(view.status === 'category' || view.status === 'intro') && <PlayerIntro view={view} />}
-          {view.status === 'question' && <PlayerQuestion view={view} onAnswer={answer} />}
-          {view.status === 'reveal' && <PlayerReveal view={view} />}
-          {view.status === 'leaderboard' && <PlayerLeaderboard view={view} />}
-          {view.status === 'finale' && <PlayerFinale />}
-          {view.status === 'ended' && <PlayerFinal view={view} />}
+          {view.status === 'lobby' ? (
+            <PlayerLobby view={view} />
+          ) : view.status === 'question' ? (
+            <PlayerQuestion view={view} onAnswer={answer} />
+          ) : (
+            <PlayerLookUp />
+          )}
           <ReactionBar
             playerId={session.playerId}
             playerToken={session.playerToken}

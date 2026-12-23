@@ -2,7 +2,7 @@ import { HostRoomView } from '../../types';
 import { AnimatedLeaderboard } from '../../components/AnimatedLeaderboard';
 import { t } from '../../texts';
 
-export function HostLeaderboard({ view, onNext }: { view: HostRoomView; onNext: () => void }) {
+export function HostLeaderboard({ view, onNext }: { view: HostRoomView; onNext?: () => void }) {
   const isLast = view.currentQuestionIndex >= view.totalQuestions - 1;
   return (
     <div className="page">
@@ -19,9 +19,11 @@ export function HostLeaderboard({ view, onNext }: { view: HostRoomView; onNext: 
           ))}
         </ol>
       )}
-      <button className="btn btn-primary btn-lg" onClick={onNext}>
-        {isLast ? t('host.leaderboard.toFinalResults') : t('host.leaderboard.toNextQuestion')}
-      </button>
+      {onNext && (
+        <button className="btn btn-primary btn-lg" onClick={onNext}>
+          {isLast ? t('host.leaderboard.toFinalResults') : t('host.leaderboard.toNextQuestion')}
+        </button>
+      )}
     </div>
   );
 }

@@ -103,13 +103,15 @@ export const api = {
   ...hostApi('/room'),
 };
 
-// The runthrough room, apart from the real one: NPCs only, nobody joins.
-export const runthroughApi = hostApi('/runthrough');
+// /runthrough: one slide on its own, `number` counting from 1.
+export const runthroughApi = {
+  getSlide(number: number) {
+    return request<HostRoomView>(`/runthrough/${number}`);
+  },
+};
 
-export type HostApi = ReturnType<typeof hostApi>;
-
-// The big screen's calls, to the real room (/room) or the runthrough room.
-function hostApi(base: '/room' | '/runthrough') {
+// The big screen's calls.
+function hostApi(base: '/room') {
   return {
     createRoom(runthrough = false) {
       return request<{ hostToken: string }>(`${base}${runthrough ? '?runthrough=1' : ''}`, { method: 'POST' });
@@ -157,11 +159,9 @@ function hostApi(base: '/room' | '/runthrough') {
       return request<void>(`${base}/resume?token=${encodeURIComponent(token)}`, { method: 'POST' });
     },
 
-    // To the finale, or with `results` past it to the final results.
-    finish(token: string, results = false) {
-      return request<void>(`${base}/finish?token=${encodeURIComponent(token)}${results ? '&results=1' : ''}`, {
-        method: 'POST',
-      });
+    // To the final standings.
+    finish(token: string) {
+      return request<void>(`${base}/finish?token=${encodeURIComponent(token)}`, { method: 'POST' });
     },
   };
 }

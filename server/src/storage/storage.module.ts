@@ -1,14 +1,13 @@
 import { Module } from '@nestjs/common';
-import { ROOM_STORE, RUNTHROUGH_STORE, RoomStore } from './store.interface';
+import { ROOM_STORE, RoomStore } from './store.interface';
 import { MemoryRoomStore } from './memory-store';
 import { KvRoomStore } from './kv-store';
 
 @Module({
   providers: [
     { provide: ROOM_STORE, useFactory: () => newStore('christmas-quiz') },
-    { provide: RUNTHROUGH_STORE, useFactory: () => newStore('christmas-quiz:runthrough') },
   ],
-  exports: [ROOM_STORE, RUNTHROUGH_STORE],
+  exports: [ROOM_STORE],
 })
 export class StorageModule {}
 

@@ -27,6 +27,7 @@ import { CATEGORIES } from './categories';
 import { POINT_FACTORS } from './point-factors';
 import { countCorrectPrices, priceOptions } from './price-map';
 import { addNpcs, answerForNpcs, planNpcAnswers } from './npc';
+import { buildDeck, DeckSlide } from './deck';
 import { isRealAnswer, matchAnswers, matchesOpenAnswer, scoreHitList } from './open-answer';
 import { multiSelectTotal, scoreMultiSelect } from './multi-select';
 import { scoreNumberGuess } from './number-guess';
@@ -50,6 +51,7 @@ import {
   OpenAnswerQuestion,
   Room,
   RoomStatus,
+  SlideKind,
   RulingPick,
   SituationSketchQuestion,
   SketchPlacement,
@@ -61,22 +63,30 @@ export class GameService {
   constructor(private readonly store: RoomStore) {}
 
   async createRoom(runthrough = false): Promise<{ hostToken: string }> {
-    const questions: Question[] = sampleQuestions.map((q, i) => ({ ...q, id: `q${i}` }));
-
-    const room: Room = {
-      hostToken: newToken(),
-      joinCode: newJoinCode(),
-      status: 'lobby',
-      questions,
-      currentQuestionIndex: -1,
-      questionStartedAt: null,
-      players: {},
-      createdAt: Date.now(),
-      runthrough,
-    };
+    const room = newRoom(runthrough);
     await this.store.delete();
     await this.store.set(room);
     return { hostToken: room.hostToken };
+  }
+
+  // For /runthrough: any slide on its own, as the big screen shows it, with
+  // NPCs having answered everything before it. Nothing is stored.
+  slideView(index: number): HostRoomView {
+    const room = newRoom(true);
+    addNpcs(room);
+    const deck = buildDeck(room.questions);
+    if (!deck[index]) throw new NotFoundException('No such slide');
+    deck.slice(0, index + 1).forEach((slide) => {
+      if (slide.kind !== 'results') return;
+      const question = room.questions[slide.question];
+      room.currentQuestionIndex = slide.question;
+      room.npcAnswers = planNpcAnswers(room, question);
+      answerForNpcs(room, question);
+    });
+    this.enterSlide(room, index);
+    // The question as it's being answered, but without a clock.
+    if (deck[index].kind === 'question') room.status = 'question';
+    return this.toHostView(room);
   }
 
   async getJoinCode(): Promise<{ joinCode: string }> {
@@ -110,7 +120,7 @@ export class GameService {
     if (room.status !== 'lobby') return;
     if (room.questions.length === 0) throw new BadRequestException('There are no questions yet');
     if (room.runthrough) await Promise.all(addNpcs(room).map((npc) => this.store.addPlayer(npc)));
-    this.goToQuestion(room, 0);
+    this.enterSlide(room, 0);
     await this.store.set(room);
   }
 
@@ -120,22 +130,16 @@ export class GameService {
     const room = await this.requireHost(hostToken);
     if (from && room.status !== from) return;
 
-    if (room.status === 'category') {
-      this.openStory(room);
-    } else if (room.status === 'story') {
-      const slideIndex = (room.slideIndex ?? 0) + 1;
-      if (slideIndex < slidesOf(room).length) room.slideIndex = slideIndex;
-      else if (room.storyAfter) this.leaveQuestion(room, nextStep(room));
-      else room.status = 'intro';
-    } else if (room.status === 'intro') {
+    if (room.status === 'lobby' || room.status === 'ended') return;
+    if (room.status === 'intro') {
       room.status = 'question';
       room.questionStartedAt = Date.now();
       room.npcAnswers = planNpcAnswers(room, room.questions[room.currentQuestionIndex]);
     } else if (room.status === 'question') {
       await this.reveal(room);
-    } else if (room.status === 'reveal') {
+    } else {
       const question = room.questions[room.currentQuestionIndex];
-      if (question.type === 'open_answer' && question.rivalAnswerFrom) {
+      if (room.status === 'reveal' && question.type === 'open_answer' && question.rivalAnswerFrom) {
         if (!room.rivalRevealed) {
           room.rivalRevealed = true;
           await this.store.set(room);
@@ -144,18 +148,7 @@ export class GameService {
         // The host has to rule first (see rule).
         if (question.correctAnswer === undefined) return;
       }
-      if (question.storyAfter?.length) {
-        room.status = 'story';
-        room.storyAfter = true;
-        room.slideIndex = 0;
-      } else {
-        this.leaveQuestion(room, nextStep(room));
-      }
-    } else if (room.status === 'leaderboard') {
-      if (room.currentQuestionIndex + 1 < room.questions.length) this.goToQuestion(room, room.currentQuestionIndex + 1);
-      else room.status = 'finale';
-    } else if (room.status === 'finale') {
-      room.status = 'ended';
+      if (room.deckIndex + 1 < buildDeck(room.questions).length) this.enterSlide(room, room.deckIndex + 1);
     }
     await this.store.set(room);
   }
@@ -221,61 +214,56 @@ export class GameService {
     return entries;
   }
 
-  // Host shortcut: straight to a question (zero-based), shown as its intro.
-  // Earlier answers to it are wiped, points included, so it can be replayed.
+  // Host shortcut: straight to a slide (zero-based). A question starts over,
+  // its earlier answers wiped, points included.
   async goTo(hostToken: string, index: number): Promise<void> {
     const room = await this.requireHost(hostToken);
-    if (index < 0 || index >= room.questions.length) throw new BadRequestException('No such question');
-    const question = room.questions[index];
-    const questionId = question.id;
-    if (question.type === 'open_answer') question.correctAnswer = undefined;
-    const answered = Object.values(room.players).filter((p) => p.answers[questionId]);
-    await this.store.deleteAnswers(questionId, answered.map((p) => p.id));
-    this.goToQuestion(room, index);
+    const deck = buildDeck(room.questions);
+    const target = deck[index];
+    if (!target) throw new BadRequestException('No such slide');
+    if (target.kind === 'question') {
+      const question = room.questions[target.question];
+      if (question.type === 'open_answer') question.correctAnswer = undefined;
+      const answered = Object.values(room.players).filter((p) => p.answers[question.id]);
+      await this.store.deleteAnswers(question.id, answered.map((p) => p.id));
+      for (const player of answered) {
+        player.score -= player.answers[question.id].pointsAwarded;
+        delete player.answers[question.id];
+      }
+    }
+    this.enterSlide(room, index);
     await this.store.set(room);
   }
 
   // Host shortcut: back to the first question nobody has answered yet, or the
-  // finale if they all have. Unlike goTo, no answers are wiped.
+  // final standings if they all have. Unlike goTo, no answers are wiped.
   async resume(hostToken: string): Promise<void> {
     const room = await this.requireHost(hostToken);
     const players = Object.values(room.players);
     const index = room.questions.findIndex((q) => !players.some((p) => p.answers[q.id]));
-    if (index === -1) room.status = 'finale';
-    else this.goToQuestion(room, index);
+    const deck = buildDeck(room.questions);
+    this.enterSlide(room, index === -1 ? deck.length - 1 : deck.findIndex((s) => s.kind === 'question' && s.question === index));
     await this.store.set(room);
   }
 
-  // Host shortcut: straight to the finale, or past it to the results, from wherever the game is.
-  async finish(hostToken: string, results = false): Promise<void> {
+  // Host shortcut: straight to the final standings, from wherever the game is.
+  async finish(hostToken: string): Promise<void> {
     const room = await this.requireHost(hostToken);
-    room.status = results ? 'ended' : 'finale';
+    this.enterSlide(room, buildDeck(room.questions).length - 1);
     await this.store.set(room);
   }
 
-  // Opens with the category's splash screen when it's the first of its
-  // category, then its story.
-  private goToQuestion(room: Room, index: number) {
-    const category = room.questions[index].category;
-    room.currentQuestionIndex = index;
-    room.questionStartedAt = null;
-    delete room.npcAnswers;
-    delete room.rivalRevealed;
-    delete room.storyAfter;
-    if (category && category !== room.questions[index - 1]?.category) room.status = 'category';
-    else this.openStory(room);
-  }
-
-  private leaveQuestion(room: Room, next: 'leaderboard' | 'intro' | 'finale') {
-    if (next === 'intro') this.goToQuestion(room, room.currentQuestionIndex + 1);
-    else room.status = next;
-  }
-
-  // The first slide of the story before the question, or straight on to the question when it has none.
-  private openStory(room: Room) {
-    room.slideIndex = 0;
-    room.storyAfter = false;
-    room.status = slidesOf(room).length > 0 ? 'story' : 'intro';
+  private enterSlide(room: Room, index: number) {
+    const slide = buildDeck(room.questions)[index];
+    room.deckIndex = index;
+    room.currentQuestionIndex = slide.question;
+    if (slide.kind === 'question') {
+      room.questionStartedAt = null;
+      delete room.npcAnswers;
+      delete room.rivalRevealed;
+    }
+    room.status = STATUS_OF[slide.kind];
+    if (slide.final) room.status = 'ended';
   }
 
   // Hands in the NPC answers that are due, and closes answering once time is
@@ -287,8 +275,6 @@ export class GameService {
     const now = Date.now();
     const due = answerForNpcs(room, question, now - room.questionStartedAt);
     await Promise.all(due.map((entry) => this.store.addAnswer(entry)));
-    // In the runthrough, the host skips ahead when ready.
-    if (room.runthrough) return;
     const timeUp = now >= room.questionStartedAt + question.timeLimitSec * 1000 + LATE_ANSWER_GRACE_MS;
     const lastAnswerAt = allAnsweredAt(room);
     const allDone = lastAnswerAt !== null && now >= lastAnswerAt + ALL_ANSWERED_DELAY_MS;
@@ -297,8 +283,10 @@ export class GameService {
     await this.store.set(room);
   }
 
+  // On to the question's results, the slide after it.
   private async reveal(room: Room) {
     room.status = 'reveal';
+    room.deckIndex += 1;
     const question = room.questions[room.currentQuestionIndex];
     if (question.type === 'open_answer') {
       await this.store.setAnswers([
@@ -602,6 +590,7 @@ export class GameService {
   }
 
   private toHostView(room: Room): HostRoomView {
+    const deck = buildDeck(room.questions);
     const question = room.questions[room.currentQuestionIndex] ?? null;
     const revealed = room.status === 'reveal' || room.status === 'leaderboard' || room.status === 'ended';
     const answeredCount = question
@@ -914,14 +903,14 @@ export class GameService {
       questionStartedAt: room.questionStartedAt,
       question: hostQuestion,
       category: categoryView(room),
-      slide: room.status === 'story' ? slidesOf(room)[room.slideIndex ?? 0] ?? null : null,
-      slideIndex: room.slideIndex ?? 0,
-      slideCount: slidesOf(room).length,
+      slide: room.status === 'story' ? deck[room.deckIndex]?.slide ?? null : null,
+      deckIndex: room.deckIndex,
+      deck: deck.map(({ kind, question, final }) => ({ kind, question, final })),
       runthrough: Boolean(room.runthrough),
       answeredCount,
       optionCounts,
       guesses,
-      afterReveal: afterReveal(room),
+      afterReveal: afterReveal(deck[room.deckIndex + 1]),
       rivalRevealed: Boolean(room.rivalRevealed),
       playerCount: Object.keys(room.players).length,
       players: Object.values(room.players).map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score })),
@@ -1225,6 +1214,21 @@ export class GameService {
   }
 }
 
+function newRoom(runthrough: boolean): Room {
+  return {
+    hostToken: newToken(),
+    joinCode: newJoinCode(),
+    status: 'lobby',
+    questions: sampleQuestions.map((q, i) => ({ ...q, id: `q${i}` })),
+    currentQuestionIndex: -1,
+    deckIndex: -1,
+    questionStartedAt: null,
+    players: {},
+    createdAt: Date.now(),
+    runthrough,
+  };
+}
+
 function sortLeaderboard(entries: LeaderboardEntry[]): LeaderboardEntry[] {
   return entries.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 }
@@ -1256,26 +1260,17 @@ function categoryView(room: Room): CategoryView | null {
   return (key && CATEGORIES[key as keyof typeof CATEGORIES]) || null;
 }
 
-function afterReveal(room: Room): AfterReveal {
-  return room.questions[room.currentQuestionIndex]?.storyAfter?.length ? 'story' : nextStep(room);
+function afterReveal(next: DeckSlide | undefined): AfterReveal {
+  if (next?.kind === 'image') return 'story';
+  if (next?.kind === 'leaderboard') return next.final ? 'finale' : 'leaderboard';
+  return 'intro';
 }
 
-// Where a question is left for: the standings at the end of every act
-// (category) but the last, else the next question.
-function nextStep(room: Room): 'leaderboard' | 'intro' | 'finale' {
-  if (room.currentQuestionIndex + 1 >= room.questions.length) return 'finale';
-  return endsAct(room, room.currentQuestionIndex) ? 'leaderboard' : 'intro';
-}
-
+// Whether the question is the last of its act.
 function endsAct(room: Room, index: number): boolean {
   const current = room.questions[index];
   const next = room.questions[index + 1];
   return Boolean(current && next) && next.category !== current.category;
-}
-
-function slidesOf(room: Room): Slide[] {
-  const question = room.questions[room.currentQuestionIndex];
-  return (room.storyAfter ? question?.storyAfter : question?.story) ?? [];
 }
 
 function sortedPeople(groups: string[][]): string[] {
@@ -1286,6 +1281,13 @@ function sortedGroups(groups: string[][]): string[][] {
   return groups.map((group) => [...group].sort());
 }
 
+const STATUS_OF: Record<SlideKind, RoomStatus> = {
+  act: 'category',
+  image: 'story',
+  question: 'intro',
+  results: 'reveal',
+  leaderboard: 'leaderboard',
+};
 const ROUTE_MAX_STEPS = 20;
 const OPEN_ANSWER_MAX_LENGTH = 100;
 // After everyone has answered, give the last one a moment to look up.

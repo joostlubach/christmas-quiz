@@ -4,8 +4,7 @@ import { GameService } from './game.service';
 import { GradeDto } from './dto/grade.dto';
 import { RuleDto } from './dto/rule.dto';
 
-// The big screen's routes, shared by the real room and the runthrough room.
-// The controller extending this sets the path.
+// The big screen's routes. The controller extending this sets the path.
 export function HostRoutes(gameToken: symbol) {
   class Routes {
     constructor(@Inject(gameToken) readonly game: GameService) {}
@@ -51,8 +50,8 @@ export function HostRoutes(gameToken: symbol) {
     }
 
     @Post('finish')
-    finish(@Query('token') token: string, @Query('results') results?: string) {
-      return this.game.finish(token, results === '1');
+    finish(@Query('token') token: string) {
+      return this.game.finish(token);
     }
   }
   return Routes;
