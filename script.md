@@ -109,9 +109,9 @@ As they cycled through Spuistraat, Mary noticed a pinkly lit terrace: hey, look 
 
 They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. One bear said: "Beer? No beer!" And gave him an cosmopolitan instead. It was the best drink he'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
 
-> **🖼️ Slide: Taboo**
+> **🖼️ Slide: Reguliersdwarsstraat**
 >
-> **Image:** ![Taboo](web/public/images/taboo.jpg)
+> **Image:** ![Reguliers](web/public/images/reguliers.jpeg)
 
 After a while, Mary got bothered, and dragged Joey away from the terrace. They cycled on, past something called Spui, and along a canal. Mary saw a street sign: "Regular bar street" it seemed to say. She sighed in relief. A regular bar is all she wanted. "Hey look Joey, why don't we get a drink here and watch a football match?"
 

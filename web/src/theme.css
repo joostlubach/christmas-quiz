@@ -2918,32 +2918,168 @@ textarea.json-editor {
 }
 
 .coffin {
-  width: 100%;
-  min-height: 300px;
-  padding: 18% 14% 12%;
+  --coffin-shape: polygon(28% 0, 72% 0, 100% 20%, 84% 100%, 16% 100%, 0 20%);
+  --coffin-inner: polygon(
+    calc(28% + 6px) 16px,
+    calc(72% - 6px) 16px,
+    calc(100% - 16px) 20%,
+    calc(84% - 13px) calc(100% - 16px),
+    calc(16% + 13px) calc(100% - 16px),
+    16px 20%
+  );
+  --coffin-wood:
+    repeating-linear-gradient(
+      92deg,
+      rgba(0, 0, 0, 0.1) 0 2px,
+      transparent 2px 9px,
+      rgba(255, 220, 170, 0.06) 9px 11px,
+      transparent 11px 19px
+    ),
+    linear-gradient(165deg, #8a552b, #5a3216 55%, #3b200d);
+  position: relative;
+  width: 86%;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.35));
+  transition: transform 200ms;
+}
+
+.coffin.hover {
+  transform: scale(1.03);
+}
+
+.coffin-box {
+  display: flex;
+  min-height: 380px;
+  background: var(--coffin-wood);
+  clip-path: var(--coffin-shape);
+}
+
+.coffin-lining {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  background: linear-gradient(160deg, #6b4423, #3e2513);
-  clip-path: polygon(30% 0, 70% 0, 100% 22%, 82% 100%, 18% 100%, 0 22%);
-  transition: filter 300ms;
+  padding: calc(16px + 6%) 16% calc(16px + 10%);
+  clip-path: var(--coffin-inner);
+  background:
+    radial-gradient(circle, rgba(140, 100, 60, 0.45) 1.5px, transparent 2.5px) 0 0 / 22px 22px,
+    radial-gradient(circle, rgba(140, 100, 60, 0.45) 1.5px, transparent 2.5px) 11px 11px / 22px 22px,
+    linear-gradient(45deg, transparent 48%, rgba(160, 120, 80, 0.18) 48% 52%, transparent 52%) 11px 11px / 22px 22px,
+    linear-gradient(-45deg, transparent 48%, rgba(160, 120, 80, 0.18) 48% 52%, transparent 52%) 11px 11px / 22px 22px,
+    radial-gradient(ellipse at 50% 30%, #fffaf0, #eadcc2 70%, #cdb995);
+  transition: filter 200ms;
 }
 
-.coffin.closed {
-  filter: brightness(0.6);
+.coffin.hover .coffin-lining {
+  filter: brightness(1.08) saturate(1.2);
+}
+
+.coffin-pillow {
+  width: 46%;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 45% / 60%;
+  background: radial-gradient(ellipse at 50% 40%, #ffffff, #efe6d6 75%, #d8c8ad);
+  box-shadow: 0 3px 6px rgba(90, 60, 30, 0.3);
+}
+
+.coffin-handle {
+  position: absolute;
+  width: 10px;
+  height: 40px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #8a6a1c, var(--gold), #8a6a1c);
+}
+
+.coffin-handle.left {
+  left: -9px;
+}
+
+.coffin-handle.right {
+  right: -9px;
+}
+
+/* Hugs the slanted sides: the edge moves in 16% over the lower 80% of the height. */
+.coffin-handle.top {
+  top: calc(38% - 20px);
+  margin-inline: 3.6%;
+}
+
+.coffin-handle.bottom {
+  top: calc(72% - 20px);
+  margin-inline: 10.4%;
 }
 
 .coffin-lid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--coffin-wood);
+  clip-path: var(--coffin-shape);
+  opacity: 0;
+  transform: translateY(-40px);
+  pointer-events: none;
+  transition:
+    transform 700ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 300ms;
+}
+
+.coffin-lid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--coffin-inner);
+  background: var(--coffin-wood);
+  filter: brightness(1.2);
+}
+
+.coffin.closed .coffin-lid {
+  opacity: 1;
+  transform: none;
+}
+
+.coffin-cross,
+.coffin-plaque {
+  position: relative;
+}
+
+.coffin-cross {
+  width: 18px;
+  height: 130px;
+  background: linear-gradient(90deg, #8a6a1c, var(--gold), #8a6a1c);
+  border-radius: 3px;
+}
+
+.coffin-cross::after {
+  content: '';
+  position: absolute;
+  top: 30px;
+  left: -32px;
+  width: 82px;
+  height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(#8a6a1c, var(--gold), #8a6a1c);
+}
+
+.coffin-plaque {
+  padding: 6px 18px;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #f6d873, var(--gold) 50%, #a8831a);
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
+  color: #5a4210;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .coffin .coffin-name {
-  background: #f3e7d3;
+  background: #fff;
+  border-color: #6b4423;
+  box-shadow: 0 2px 4px rgba(90, 60, 30, 0.25);
 }
 
 .countdown.big-number {

@@ -40,7 +40,7 @@ export function CoffinBoard({
     e.preventDefault();
     // Stays set through the click that follows a drag, so that click is ignored.
     draggedRef.current = false;
-    setDrag({ option, startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY, moved: false });
+    setDrag({ option, startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY, moved: false, over: false });
   };
 
   useEffect(() => {
@@ -48,7 +48,8 @@ export function CoffinBoard({
     const onMove = (e: PointerEvent) => {
       if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > TAP_SLOP) draggedRef.current = true;
       const moved = draggedRef.current;
-      setDrag((prev) => prev && { ...prev, x: e.clientX, y: e.clientY, moved });
+      const over = moved && Boolean(document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-coffin]'));
+      setDrag((prev) => prev && { ...prev, x: e.clientX, y: e.clientY, moved, over });
     };
     // Taps are handled by the chip's click instead.
     const onUp = (e: PointerEvent) => {
@@ -86,9 +87,20 @@ export function CoffinBoard({
     <div className="coffin-board">
       <p className="hint">{t('boards.coffin.hint')}</p>
       <div className="coffin-pile">{options.map((_, i) => i).filter((i) => !buried.includes(i)).map(chip)}</div>
-      <div className={`coffin ${submitted ? 'closed' : ''}`} data-coffin>
-        <div className="coffin-lid">{t('boards.coffin.lid')}</div>
-        <div className="coffin-names">{buried.map(chip)}</div>
+      <div className={`coffin ${submitted ? 'closed' : ''} ${drag?.over ? 'hover' : ''}`} data-coffin>
+        {HANDLES.map((h) => (
+          <div key={h} className={`coffin-handle ${h}`} />
+        ))}
+        <div className="coffin-box">
+          <div className="coffin-lining">
+            <div className="coffin-pillow" />
+            <div className="coffin-names">{buried.map(chip)}</div>
+          </div>
+        </div>
+        <div className="coffin-lid">
+          <div className="coffin-cross" />
+          <div className="coffin-plaque">{t('boards.coffin.lid')}</div>
+        </div>
       </div>
 
       {!submitted && (
@@ -114,6 +126,9 @@ interface DragState {
   y: number;
   // Past the tap slop: a drag, not a tap.
   moved: boolean;
+  over: boolean;
 }
+
+const HANDLES = ['left top', 'left bottom', 'right top', 'right bottom'];
 
 const TAP_SLOP = 8;
