@@ -201,9 +201,9 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 >
 > "I'll just finish up here. You go ahead. To get to Church is very simple, just..."
 >
-> Which instructions will Penny give to Joey to get to Club Church? Put the instructions in the right order to get to Church from Taboo. Keep in mind that Joey is cycling.
+> Which instructions will Penny give to Joey to get to Club Church? Put the instructions in the right order to get to Church from Taboo. Keep in mind that Joey is cycling. And even though he's a tourist, he's gonna abide by the rules. That means - no going the wrong way.
 >
-> **Short:** Give Joey the directions from Taboo to Church, in order. He's cycling!
+> **Short:** Give Joey the directions from Taboo to Church, in order. On a bike, follow rules.
 >
 > - First right
 > - First left
@@ -214,7 +214,22 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 >
 > **Correct answers:**
 >
-> Variant 1:
+> Route 1:
+>
+> 1. First right
+> 2. First left
+> 3. Cross the bridge
+> 4. First right
+> 5. Cross the bridge
+> 5. First left
+> 6. Cross the bridge
+> 7. First left
+> 8. Cross the bridge
+> 9. First left
+> 10. First right
+> 10. It's on your right
+>
+> Route 2:
 >
 > 1. First right
 > 2. First left
@@ -225,7 +240,7 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 > 7. First right
 > 8. It's on your left
 >
-> Variant 2:
+> Route 3:
 >
 > 1. First left
 > 2. First right
@@ -236,7 +251,7 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 > 7. First right
 > 8. It's on your left
 >
-> **Scoring:** 1000 for a correct route, partial points for partially correct  
+> **Scoring:** 1000 for a correct route, partial points for partially correct. Use a Hamming or Levenshtein distance to calculate -> missed one step? 100 demerits. Etc. Compare to all routes, take most points.  
 > **Time limit:** 60 seconds
 
 > **🖼️ Slide: Herengracht**

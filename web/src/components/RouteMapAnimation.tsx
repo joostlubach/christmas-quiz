@@ -13,7 +13,7 @@ export function RouteMapAnimation({ steps, route, geometry }: { steps: string[];
   const [headX, headY] = pointAt(timeline, length);
   const reached = Math.min(route.length, stopsReached(timeline, length));
   const done = elapsed >= timeline.duration;
-  const current = reached > 0 && !done ? geometry.points[geometry.stops[reached - 1]] : null;
+  const current = reached > 0 ? timeline.stopPoints[reached - 1] : null;
   const { width, height } = ROUTE_MAP;
 
   return (
@@ -27,8 +27,8 @@ export function RouteMapAnimation({ steps, route, geometry }: { steps: string[];
             strokeDasharray={timeline.total}
             strokeDashoffset={timeline.total - length}
           />
-          {geometry.stops.slice(0, reached).map((s, i) => (
-            <g key={i} className="route-map-stop" transform={`translate(${geometry.points[s].join(' ')})`}>
+          {timeline.stopPoints.slice(0, reached).map((point, i) => (
+            <g key={i} className="route-map-stop" transform={`translate(${point.join(' ')})`}>
               <circle r={16} />
               <text dy={6}>{i + 1}</text>
             </g>

@@ -33,10 +33,10 @@ const turnRight = (
 
 const onYourRight = (
   <>
-    <path d="M14 44 V8" />
-    <path d="M7 15 L14 8 L21 15" />
-    <path d="M27 31 L35 23 L43 31 V42 H27 Z" fill="currentColor" strokeWidth={2} />
-    <path d="M35 12 V22 M31 16 H39" strokeWidth={3} />
+    <path d="M8 45 V38 Q8 31 15 31 H22" />
+    <path d="M16 25 L22 31 L16 37" />
+    <path d="M27 25 L35.5 16.5 L44 25 V40 H27 Z" fill="currentColor" strokeWidth={2} />
+    <path d="M35.5 4 V14 M31.5 8 H39.5" strokeWidth={3} />
   </>
 );
 
