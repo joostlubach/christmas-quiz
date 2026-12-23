@@ -34,7 +34,7 @@ npm install
 just dev
 ```
 
-This runs the Nest API on `http://localhost:3001` and Vite on `https://localhost:5174` (which proxies `/api` to the Nest server). Open `https://localhost:5174`.
+This runs the Nest API on `http://localhost:3001` and Vite on `https://localhost:5180` (which proxies `/api` to the Nest server). Open `https://localhost:5180`.
 
 The HTTPS certificate comes from [mkcert](https://github.com/FiloSottile/mkcert) (`brew install mkcert`); `just dev` makes it on first run, in `web/.cert/`. It covers localhost, this Mac's `.local` name and its current LAN address: run `just cert` again when that address changes. Phones only trust it once mkcert's root CA (`mkcert -CAROOT`) is installed and trusted on them; without the certificate, Vite falls back to plain HTTP.
 
