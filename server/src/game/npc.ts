@@ -2,6 +2,8 @@ import { AVATAR_KEYS } from './avatars';
 import { countCorrectFloors, isCorrectOption, newToken, rankOptions, scoreCount, scoreDistance, scoreEstimate, scoreForAnswer, scoreRank } from './room.util';
 import { AnswerEntry } from '../storage/room-parts';
 import { countCorrectPrices, priceOptions } from './price-map';
+import { scoreNumberGuess } from './number-guess';
+import { scoreRoute } from './route-build';
 import { Player, PlayerAnswer, Question, Room } from './types';
 
 // Fills every avatar nobody picked with an NPC, for a runthrough. Returns
@@ -126,6 +128,19 @@ function randomAnswer(question: Question, answeredAtMs: number): PlayerAnswer {
     }
     const { share, exact } = scoreRank(order, question.items);
     return { ...withShare(share, exact, exact === order.length), selection: order };
+  }
+  if (question.type === 'number_guess') {
+    const guess = Math.max(0, question.correctNumber + Math.round((Math.random() - 0.5) * 3 * question.maxOff));
+    const share = scoreNumberGuess(guess, question.correctNumber, question.maxOff);
+    return withShare(share, guess, share === 1);
+  }
+  if (question.type === 'route_build') {
+    // A right route, with a step now and then mixed up.
+    const route = question.routes[Math.floor(Math.random() * question.routes.length)].map((step) =>
+      Math.random() < NPC_RIGHT_CHANCE + 0.3 ? step : Math.floor(Math.random() * question.steps.length),
+    );
+    const { share, exact } = scoreRoute(route, question.routes);
+    return { ...withShare(share, exact, share === 1), selection: route };
   }
   const share = Math.random() < NPC_RIGHT_CHANCE ? 0.4 + Math.random() * 0.6 : Math.random() * 0.3;
   // The percentage for the types scored that way; ignored for the rest.

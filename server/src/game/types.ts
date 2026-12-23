@@ -1,7 +1,9 @@
 // `category` is a splash screen before the first question of each category.
-// `intro` shows the question on the big screen while the host reads it out;
-// answering only opens in `question`. `finale` is a pause before the final results.
-export type RoomStatus = 'lobby' | 'category' | 'intro' | 'question' | 'reveal' | 'leaderboard' | 'finale' | 'ended';
+// `story` steps through the slides told before the question, or after its
+// reveal (see `Room.storyAfter`). `intro` shows the question on the big
+// screen while the host reads it out; answering only opens in `question`.
+// `finale` is a pause before the final results.
+export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'leaderboard' | 'finale' | 'ended';
 
 export interface Category {
   title: string;
@@ -16,6 +18,14 @@ export interface Category {
 // The current question's category.
 export type CategoryView = Category;
 
+// One slide of the story told between the questions.
+export interface Slide {
+  text: string;
+  imageUrl?: string;
+  // Shown smaller under the text, e.g. a translation.
+  subtitle?: string;
+}
+
 interface QuestionBase {
   id: string;
   // Key into CATEGORIES (see categories.ts).
@@ -24,6 +34,9 @@ interface QuestionBase {
   text: string;
   // Shown on players' phones instead of `text` when set; the host always shows `text`.
   playerText?: string;
+  // The slides shown before the question's intro, and after its reveal.
+  story?: Slide[];
+  storyAfter?: Slide[];
   timeLimitSec: number;
   points: number;
 }
@@ -162,6 +175,30 @@ export interface MultiSelectQuestion extends QuestionBase {
   // Option indexes in the order the reveal lists them (correct ones, then
   // wrong ones, each in this order). Defaults to the options' own order.
   revealOrder?: number[];
+  // Scored per right option ticked instead, every wrong one ticked cancelling
+  // a right one out.
+  perHit?: boolean;
+  // Part of `points`, only for ticking exactly the right ones.
+  allCorrectBonus?: number;
+  // Phones show the options as names to drag into a coffin.
+  look?: 'coffin';
+}
+
+// Estimation: player types a number. Full points when spot on, sliding down
+// to nothing at `maxOff` off.
+export interface NumberGuessQuestion extends QuestionBase {
+  type: 'number_guess';
+  correctNumber: number;
+  maxOff: number;
+}
+
+// Player builds a route out of `steps`, each usable any number of times.
+// Scored against the closest of the `routes`, per step in its right place.
+export interface RouteBuildQuestion extends QuestionBase {
+  type: 'route_build';
+  steps: string[];
+  // Indexes into `steps`; each route counts as right.
+  routes: number[][];
 }
 
 // Player puts the items in order, e.g. hotels from most to least expensive.
@@ -303,7 +340,9 @@ export type Question =
   | OpenAnswerQuestion
   | MultiTextQuestion
   | TraceMarksQuestion
-  | PhotoFloorsQuestion;
+  | PhotoFloorsQuestion
+  | NumberGuessQuestion
+  | RouteBuildQuestion;
 
 // Plain `Omit<Question, K>` doesn't distribute over the union and collapses
 // to the shared shape, losing the type-specific fields -- this does.
@@ -395,6 +434,9 @@ export interface Room {
   npcAnswers?: Record<string, PlayerAnswer>;
   // At the reveal of an open question with a rival: the rival's answer is shown.
   rivalRevealed?: boolean;
+  // The slide shown in `story`, and whether it's from the story after the reveal.
+  slideIndex?: number;
+  storyAfter?: boolean;
 }
 
 // The category shows on its own splash screen instead.
@@ -414,8 +456,10 @@ export type HostQuestionView = DistributiveOmit<
   | (Omit<PhotoFloorsQuestion, 'photos'> & { photoUrls: string[]; correctFloors?: number[] })
   | (Omit<TravelMapQuestion, 'correctGroups'> & { people: string[]; correctGroups?: string[][] })
   | (Omit<MoneyVaseQuestion, 'correctCents'> & { correctCents?: number })
-  | (Omit<MapPinQuestion, 'answer'> & { answer?: Point }),
-  'category'
+  | (Omit<MapPinQuestion, 'answer'> & { answer?: Point })
+  | (Omit<NumberGuessQuestion, 'correctNumber'> & { correctNumber?: number })
+  | (Omit<RouteBuildQuestion, 'routes'> & { routes?: number[][] }),
+  'category' | 'story' | 'storyAfter'
 >;
 
 export interface HostGuess {
@@ -431,6 +475,9 @@ export interface HostGuess {
   pointsAwarded: number;
 }
 
+// `intro` stands for whatever opens the next question.
+export type AfterReveal = 'story' | 'leaderboard' | 'intro' | 'finale';
+
 export interface HostRoomView {
   status: RoomStatus;
   joinCode: string;
@@ -439,6 +486,10 @@ export interface HostRoomView {
   questionStartedAt: number | null;
   question: HostQuestionView | null;
   category: CategoryView | null;
+  // In `story`: the slide, and where it is among the story's slides.
+  slide: Slide | null;
+  slideIndex: number;
+  slideCount: number;
   runthrough: boolean;
   answeredCount: number;
   // Only populated for multiple_choice and menu_order questions; for
@@ -447,7 +498,7 @@ export interface HostRoomView {
   // Only populated for drag_count and podium_order questions once revealed.
   guesses: HostGuess[];
   // Where advancing from the reveal goes.
-  afterReveal: 'leaderboard' | 'intro' | 'finale';
+  afterReveal: AfterReveal;
   rivalRevealed: boolean;
   playerCount: number;
   players: LeaderboardEntry[];
@@ -478,8 +529,10 @@ export type PlayerQuestionView = DistributiveOmit<
   // People are sorted alphabetically so they don't leak the answer.
   | (Omit<TravelMapQuestion, 'correctGroups'> & { people: string[] })
   | Omit<MoneyVaseQuestion, 'correctCents'>
-  | Omit<MapPinQuestion, 'answer'>,
-  'category'
+  | Omit<MapPinQuestion, 'answer'>
+  | Omit<NumberGuessQuestion, 'correctNumber'>
+  | Omit<RouteBuildQuestion, 'routes'>,
+  'category' | 'story' | 'storyAfter'
 >;
 
 export interface PlayerRoomView {

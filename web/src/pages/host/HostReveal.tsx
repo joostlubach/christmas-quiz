@@ -19,6 +19,8 @@ import { PlayerAnswerView } from './PlayerAnswerView';
 import { PlayerPicker } from './PlayerPicker';
 import { PriceMap } from '../../components/PriceMap';
 import { PriceList } from '../../components/PriceList';
+import { NumberGuessReveal } from './NumberGuessReveal';
+import { RouteReveal } from './RouteReveal';
 import { t } from '../../texts';
 
 export function HostReveal({
@@ -248,6 +250,16 @@ export function HostReveal({
           />
           {correctTally}
         </>
+      ) : question.type === 'number_guess' ? (
+        <>
+          <NumberGuessReveal correctNumber={question.correctNumber ?? 0} guesses={view.guesses} />
+          {correctTally}
+        </>
+      ) : question.type === 'route_build' ? (
+        <>
+          <RouteReveal steps={question.steps} routes={question.routes ?? []} counts={view.optionCounts} />
+          {correctTally}
+        </>
       ) : (
         <>
           <div
@@ -272,7 +284,9 @@ export function HostReveal({
           disabled={question.type === 'open_answer' && question.correctAnswer === undefined}
           onClick={onNext}
         >
-          {view.afterReveal === 'leaderboard'
+          {view.afterReveal === 'story'
+            ? t('host.reveal.toStory')
+            : view.afterReveal === 'leaderboard'
             ? t('host.reveal.toLeaderboard')
             : view.afterReveal === 'finale'
               ? t('host.reveal.toFinale')

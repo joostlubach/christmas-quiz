@@ -6,7 +6,6 @@ import {
   countCorrectGroupings,
   countCorrectMenuPicks,
   countCorrectPlacements,
-  countCorrectSelections,
   isCorrectOption,
   mapDistanceKm,
   rankOptions,
@@ -43,6 +42,12 @@ import { OpenAnswerBoard } from '../../components/OpenAnswerBoard';
 import { MultiTextBoard } from '../../components/MultiTextBoard';
 import { PhotoFloorsBoard } from '../../components/PhotoFloorsBoard';
 import { matchAnswers, scoreHitList } from '../../openAnswer';
+import { multiSelectTotal, scoreMultiSelect } from '../../multiSelect';
+import { scoreNumberGuess } from '../../numberGuess';
+import { scoreRoute } from '../../routeBuild';
+import { CoffinBoard } from '../../components/CoffinBoard';
+import { NumberGuessBoard } from '../../components/NumberGuessBoard';
+import { RouteBuildBoard } from '../../components/RouteBuildBoard';
 
 type Answer = number | string[][] | SketchAnswer | HamLine | MultiSelectAnswer | TraceAnswer | TextAnswer | TextsAnswer | PinAnswer | FloorsAnswer | null;
 
@@ -76,7 +81,8 @@ export function TestQuestion({
     question.type === 'menu_order' ||
     question.type === 'multi_text' ||
     question.type === 'trace_marks' ||
-    question.type === 'photo_floors';
+    question.type === 'photo_floors' ||
+    question.type === 'route_build';
   const isPercent = question.type === 'ham_cut' || question.type === 'trace_marks' || question.type === 'situation_sketch';
 
   const correctValue =
@@ -87,7 +93,11 @@ export function TestQuestion({
       : question.type === 'ham_cut' || question.type === 'trace_marks' || question.type === 'situation_sketch'
       ? 100
       : question.type === 'multi_select'
-      ? question.options.length
+      ? multiSelectTotal(question)
+      : question.type === 'number_guess'
+      ? question.correctNumber
+      : question.type === 'route_build'
+      ? Math.max(...question.routes.map((route) => route.length))
       : question.type === 'rank_order'
       ? question.items.length
       : question.type === 'price_map'
@@ -134,7 +144,16 @@ export function TestQuestion({
     } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'strokes' in answer && question.type === 'trace_marks') {
       value = scoreTraceMarks(answer.strokes, question.marks, question.aspectRatio);
     } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'selected' in answer && question.type === 'multi_select') {
-      value = countCorrectSelections(answer.selected, question.correctIndexes, question.options.length);
+      const scored = scoreMultiSelect(question, answer.selected);
+      value = scored.value;
+      hitShare = scored.share;
+    } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'selected' in answer && question.type === 'route_build') {
+      const scored = scoreRoute(answer.selected, question.routes);
+      value = scored.exact;
+      hitShare = scored.share;
+    } else if (typeof answer === 'number' && question.type === 'number_guess') {
+      value = answer;
+      hitShare = scoreNumberGuess(answer, question.correctNumber, question.maxOff);
     } else if (answer && !Array.isArray(answer) && typeof answer === 'object' && 'selected' in answer && question.type === 'price_map') {
       setPricePicks(answer.selected);
       value = countCorrectPrices(answer.selected, question.hotels);
@@ -434,7 +453,29 @@ export function TestQuestion({
         />
       )}
 
-      {!result && question.type === 'multi_select' && (
+      {!result && question.type === 'multi_select' && question.look === 'coffin' && (
+        <CoffinBoard
+          options={question.options}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={(selected) => finish({ selected })}
+        />
+      )}
+
+      {!result && question.type === 'number_guess' && (
+        <NumberGuessBoard startedAt={startedAt} timeLimitSec={question.timeLimitSec} onSubmit={finish} />
+      )}
+
+      {!result && question.type === 'route_build' && (
+        <RouteBuildBoard
+          steps={question.steps}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={(selected) => finish({ selected })}
+        />
+      )}
+
+      {!result && question.type === 'multi_select' && question.look !== 'coffin' && (
         <MultiSelectBoard
           options={question.options}
           startedAt={startedAt}

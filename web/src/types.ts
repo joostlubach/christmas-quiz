@@ -1,4 +1,4 @@
-export type RoomStatus = 'lobby' | 'category' | 'intro' | 'question' | 'reveal' | 'leaderboard' | 'finale' | 'ended';
+export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'leaderboard' | 'finale' | 'ended';
 
 export interface MultipleChoiceInput {
   type: 'multiple_choice';
@@ -138,6 +138,32 @@ export interface MultiSelectInput {
   text: string;
   options: string[];
   correctIndexes: number[];
+  perHit?: boolean;
+  allCorrectBonus?: number;
+  look?: 'coffin';
+  timeLimitSec: number;
+  points: number;
+}
+
+export interface NumberGuessInput {
+  type: 'number_guess';
+  title: string;
+  text: string;
+  playerText?: string;
+  correctNumber: number;
+  maxOff: number;
+  timeLimitSec: number;
+  points: number;
+}
+
+// `routes` are indexes into `steps`.
+export interface RouteBuildInput {
+  type: 'route_build';
+  title: string;
+  text: string;
+  playerText?: string;
+  steps: string[];
+  routes: number[][];
   timeLimitSec: number;
   points: number;
 }
@@ -262,7 +288,9 @@ export type QuestionInput =
   | OpenAnswerInput
   | MultiTextInput
   | TraceMarksInput
-  | PhotoFloorsInput;
+  | PhotoFloorsInput
+  | NumberGuessInput
+  | RouteBuildInput;
 
 export interface SketchAnswer {
   placements: SketchPlacement[];
@@ -395,10 +423,33 @@ export type HostQuestionView = (
       title: string;
       text: string;
       options: string[];
+      perHit?: boolean;
+      allCorrectBonus?: number;
+      look?: 'coffin';
       timeLimitSec: number;
       points: number;
       correctIndexes?: number[];
       revealOrder?: number[];
+    }
+  | {
+      id: string;
+      type: 'number_guess';
+      title: string;
+      text: string;
+      maxOff: number;
+      timeLimitSec: number;
+      points: number;
+      correctNumber?: number;
+    }
+  | {
+      id: string;
+      type: 'route_build';
+      title: string;
+      text: string;
+      steps: string[];
+      timeLimitSec: number;
+      points: number;
+      routes?: number[][];
     }
   | {
       id: string;
@@ -525,6 +576,13 @@ export interface LeaderboardEntry {
   score: number;
 }
 
+// One slide of the story told between the questions.
+export interface Slide {
+  text: string;
+  imageUrl?: string;
+  subtitle?: string;
+}
+
 // The current question's category.
 export interface CategoryView {
   title: string;
@@ -545,12 +603,16 @@ export interface HostRoomView {
   questionStartedAt: number | null;
   question: HostQuestionView | null;
   category: CategoryView | null;
+  // In `story`: the slide, and where it is among the story's slides.
+  slide: Slide | null;
+  slideIndex: number;
+  slideCount: number;
   // Starting fills every free avatar with a randomly scoring NPC.
   runthrough: boolean;
   answeredCount: number;
   optionCounts: number[];
   guesses: HostGuess[];
-  afterReveal: 'leaderboard' | 'intro' | 'finale';
+  afterReveal: 'story' | 'leaderboard' | 'intro' | 'finale';
   // At the reveal of an open question with a rival: the rival's answer is shown.
   rivalRevealed: boolean;
   playerCount: number;
@@ -644,6 +706,25 @@ export type PlayerQuestionView =
       title: string;
       text: string;
       options: string[];
+      look?: 'coffin';
+      timeLimitSec: number;
+      points: number;
+    }
+  | {
+      id: string;
+      type: 'number_guess';
+      title: string;
+      text: string;
+      maxOff: number;
+      timeLimitSec: number;
+      points: number;
+    }
+  | {
+      id: string;
+      type: 'route_build';
+      title: string;
+      text: string;
+      steps: string[];
       timeLimitSec: number;
       points: number;
     }

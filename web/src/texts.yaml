@@ -34,6 +34,11 @@ host:
   category:
     next: "Let's go! ▶"
 
+  # The slides of the story told between the questions.
+  story:
+    next: "Next ▶"
+    done: "Continue ▶"
+
   intro:
     header: "Question {number} / {total}"
     start: "Go!"
@@ -54,6 +59,9 @@ host:
     multi_text: "Type your answers on your phone!"
     map_pin: "Drag yourself to the right spot on your phone!"
     photo_floors: "⚡ Lightning round! Pick the floor on your phone, quick!"
+    number_guess: "Type your guess on your phone!"
+    route_build: "Put the directions in order on your phone!"
+    coffin: "Drag everyone who died into the coffin on your phone!"
 
   reveal:
     title: "The right answer"
@@ -93,6 +101,12 @@ host:
     gotItRight: "{count} got it right"
     # Questions with partial credit; "close" is what the phones call "Almost!".
     spotOnCount: "{count} of {total} spot on, {close} close"
+    # Number guess: the guesses closest to the right number.
+    closest: "Closest guesses"
+    # Route question: how many built each right route exactly.
+    routeCount: "{count} got this one exactly"
+    routeOf: "{name}'s route"
+    toStory: "📖 Continue the story"
     toLeaderboard: "📊 Show Leaderboard"
     toFinale: "🏁 Finish"
     toNextQuestion: "➡️ Next Question"
@@ -138,6 +152,10 @@ player:
     soundOn: "🔊 Turn the sound on your phone on for the full jingle!"
     playersInRoom: "{count} players in the room"
     playersInRoom_one: "{count} player in the room"
+
+  story:
+    title: "Story time! 📖"
+    subtitle: "Look at the big screen."
 
   intro:
     header: "Question {number} / {total}"
@@ -200,6 +218,19 @@ boards:
     done: "🏺 Bet it"
   multiSelect:
     done: "✅ Lock in answers"
+  coffin:
+    hint: "Drag the dead into the coffin. Wrong? Drag them back out."
+    lid: "R.I.P."
+    done: "⚰️ Close the coffin"
+  numberGuess:
+    placeholder: "Your guess..."
+    done: "✅ Send"
+  routeBuild:
+    hint: "Tap the steps in order. Steps can be used more than once."
+    empty: "Your route is still empty"
+    undo: "↩️ Undo"
+    clear: "🗑️ Clear"
+    done: "🚲 Lock in the route"
   priceMap:
     allPlaced: "Every price is on the map"
     done: "🏨 Book it"

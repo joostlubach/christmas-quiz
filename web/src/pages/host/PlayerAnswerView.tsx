@@ -14,6 +14,8 @@ import { isCorrectOption } from '../../scoring';
 import { PriceMap } from '../../components/PriceMap';
 import { PriceList } from '../../components/PriceList';
 import { formatPrice } from '../../priceMap';
+import { RouteList } from '../../components/RouteList';
+import { scoreRoute } from '../../routeBuild';
 import { t } from '../../texts';
 
 // One player's answer at the reveal, drawn the way they gave it.
@@ -137,6 +139,13 @@ function AnswerBody({ question, answer, avatar }: { question: HostQuestionView; 
       );
     case 'drag_count':
       return <BigNumber value={answer.value} correct={question.correctCount} />;
+    case 'number_guess':
+      return <BigNumber value={answer.value} correct={question.correctNumber} />;
+    case 'route_build': {
+      const route = answer.selection ?? [];
+      const routes = question.routes ?? [];
+      return <RouteList steps={question.steps} route={route} rightRoute={routes[scoreRoute(route, routes).best]} />;
+    }
     case 'money_vase':
       return (
         <>

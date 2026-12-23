@@ -3,8 +3,8 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only --watch src/game/question-texts.yaml src/main.ts",
-    "build": "tsc -p tsconfig.json && cp src/game/question-texts.yaml dist/game/",
+    "dev": "ts-node-dev --respawn --transpile-only --watch src/game/question-texts.yaml,src/game/story.yaml src/main.ts",
+    "build": "tsc -p tsconfig.json && cp src/game/question-texts.yaml src/game/story.yaml dist/game/",
     "start": "node dist/main.js"
   },
   "dependencies": {

@@ -18,6 +18,7 @@ import { HostLobby } from './host/HostLobby'
 import { HostQuestion } from './host/HostQuestion'
 import { HostReveal } from './host/HostReveal'
 import { HostSetup } from './host/HostSetup'
+import { HostStory } from './host/HostStory'
 
 interface Session {
   hostToken: string;
@@ -31,7 +32,7 @@ const FINAL_LAP_QUESTIONS = 1;
 // Kept well under the lobby tarantella so it stays in the background.
 const QUIZ_MUSIC_VOLUME = 0.2;
 // The screens that belong to the current question's category (for its backdrop).
-const IN_CATEGORY: string[] = ['category', 'intro', 'question', 'reveal'];
+const IN_CATEGORY: string[] = ['category', 'story', 'intro', 'question', 'reveal'];
 
 export function HostPage() {
   const [restarting, setRestarting] = useState(() => sessionStorage.getItem(RESTART_KEY) !== null);
@@ -74,9 +75,11 @@ export function HostPage() {
     else audio.stop('quizMusic');
     if (view.status === 'ended') audio.play('standings');
     else audio.stop('standings');
-    // On the category splash if the question has one, else on its intro.
+    // On the category splash if the question has one, else on its story or intro.
     const startsQuestion =
-      view.status === 'category' || (view.status === 'intro' && previousStatus !== 'category');
+      view.status === 'category' ||
+      (view.status === 'story' && previousStatus !== 'category' && previousStatus !== 'reveal') ||
+      (view.status === 'intro' && previousStatus !== 'category' && previousStatus !== 'story');
     if (startsQuestion && view.currentQuestionIndex === view.totalQuestions - FINAL_LAP_QUESTIONS) {
       audio.play('finalLap');
     }
@@ -162,6 +165,7 @@ export function HostPage() {
           {view.runthrough && <div className="runthrough-badge">{t('host.runthrough')}</div>}
           {view.status === 'lobby' && <HostLobby view={view} onStart={start} />}
           {view.status === 'category' && <HostCategory view={view} onNext={advance} />}
+          {view.status === 'story' && <HostStory view={view} onNext={advance} />}
           {view.status === 'intro' && <HostIntro view={view} onStart={advance} />}
           {view.status === 'question' && <HostQuestion view={view} />}
           {view.status === 'reveal' && (

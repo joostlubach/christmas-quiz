@@ -6,7 +6,6 @@ import {
   countCorrectGroupings,
   countCorrectMenuPicks,
   countCorrectPlacements,
-  countCorrectSelections,
   HamLine,
   isCorrectOption,
   mapDistanceKm,
@@ -29,7 +28,11 @@ import { POINT_FACTORS } from './point-factors';
 import { countCorrectPrices, priceOptions } from './price-map';
 import { addNpcs, answerForNpcs, planNpcAnswers } from './npc';
 import { isRealAnswer, matchAnswers, matchesOpenAnswer, scoreHitList } from './open-answer';
+import { multiSelectTotal, scoreMultiSelect } from './multi-select';
+import { scoreNumberGuess } from './number-guess';
+import { scoreRoute } from './route-build';
 import {
+  AfterReveal,
   AnswerDetail,
   CategoryView,
   HostGuess,
@@ -50,6 +53,7 @@ import {
   RulingPick,
   SituationSketchQuestion,
   SketchPlacement,
+  Slide,
 } from './types';
 
 @Injectable()
@@ -117,7 +121,12 @@ export class GameService {
     if (from && room.status !== from) return;
 
     if (room.status === 'category') {
-      room.status = 'intro';
+      this.openStory(room);
+    } else if (room.status === 'story') {
+      const slideIndex = (room.slideIndex ?? 0) + 1;
+      if (slideIndex < slidesOf(room).length) room.slideIndex = slideIndex;
+      else if (room.storyAfter) this.leaveQuestion(room, nextStep(room));
+      else room.status = 'intro';
     } else if (room.status === 'intro') {
       room.status = 'question';
       room.questionStartedAt = Date.now();
@@ -135,9 +144,13 @@ export class GameService {
         // The host has to rule first (see rule).
         if (question.correctAnswer === undefined) return;
       }
-      const next = afterReveal(room);
-      if (next === 'intro') this.goToQuestion(room, room.currentQuestionIndex + 1);
-      else room.status = next;
+      if (question.storyAfter?.length) {
+        room.status = 'story';
+        room.storyAfter = true;
+        room.slideIndex = 0;
+      } else {
+        this.leaveQuestion(room, nextStep(room));
+      }
     } else if (room.status === 'leaderboard') {
       if (room.currentQuestionIndex + 1 < room.questions.length) this.goToQuestion(room, room.currentQuestionIndex + 1);
       else room.status = 'finale';
@@ -240,14 +253,29 @@ export class GameService {
     await this.store.set(room);
   }
 
-  // Opens with the category's splash screen when it's the first of its category.
+  // Opens with the category's splash screen when it's the first of its
+  // category, then its story.
   private goToQuestion(room: Room, index: number) {
     const category = room.questions[index].category;
-    room.status = category && category !== room.questions[index - 1]?.category ? 'category' : 'intro';
     room.currentQuestionIndex = index;
     room.questionStartedAt = null;
     delete room.npcAnswers;
     delete room.rivalRevealed;
+    delete room.storyAfter;
+    if (category && category !== room.questions[index - 1]?.category) room.status = 'category';
+    else this.openStory(room);
+  }
+
+  private leaveQuestion(room: Room, next: 'leaderboard' | 'intro' | 'finale') {
+    if (next === 'intro') this.goToQuestion(room, room.currentQuestionIndex + 1);
+    else room.status = next;
+  }
+
+  // The first slide of the story before the question, or straight on to the question when it has none.
+  private openStory(room: Room) {
+    room.slideIndex = 0;
+    room.storyAfter = false;
+    room.status = slidesOf(room).length > 0 ? 'story' : 'intro';
   }
 
   // Hands in the NPC answers that are due, and closes answering once time is
@@ -459,13 +487,34 @@ export class GameService {
       if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
         throw new ForbiddenException('Wrong answer shape for this question');
       }
-      // Partial credit per correctly-set checkbox (leaving a wrong one unchecked counts too).
+      // Partial credit per correctly-set checkbox (leaving a wrong one unchecked
+      // counts too), or with `perHit`, per right one ticked.
       selection = answer as number[];
-      const total = question.options.length;
-      value = countCorrectSelections(selection, question.correctIndexes, total);
-      correct = value === total;
+      const scored = scoreMultiSelect(question, selection);
+      value = scored.value;
+      correct = scored.correct;
       pointsAwarded =
-        value > 0 ? scoreForAnswer(Math.round((question.points * value) / total), question.timeLimitSec, elapsedMs) : 0;
+        scored.share > 0
+          ? scoreForAnswer(Math.round(question.points * scored.share), question.timeLimitSec, elapsedMs)
+          : 0;
+    } else if (question.type === 'number_guess') {
+      if (typeof answer !== 'number') throw new ForbiddenException('Wrong answer shape for this question');
+      value = answer;
+      const share = scoreNumberGuess(value, question.correctNumber, question.maxOff);
+      correct = share === 1;
+      pointsAwarded =
+        share > 0 ? scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, elapsedMs) : 0;
+    } else if (question.type === 'route_build') {
+      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
+        throw new ForbiddenException('Wrong answer shape for this question');
+      }
+      // Partial credit per step in its right place, on the closest right route.
+      selection = (answer as number[]).slice(0, ROUTE_MAX_STEPS);
+      const { share, exact } = scoreRoute(selection, question.routes);
+      value = exact;
+      correct = share === 1;
+      pointsAwarded =
+        share > 0 ? scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, elapsedMs) : 0;
     } else if (question.type === 'drag_count') {
       if (typeof answer !== 'number') throw new ForbiddenException('Wrong answer shape for this question');
       // Full points when exact; close guesses can earn a share (see nearMisses).
@@ -592,6 +641,14 @@ export class GameService {
         ? question.photos.map(
             (photo, i) =>
               Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.[i] === photo.floor).length,
+          )
+        : question.type === 'route_build'
+        ? question.routes.map(
+            (route) =>
+              Object.values(room.players).filter((p) => {
+                const built = p.answers[question.id]?.selection;
+                return built?.length === route.length && route.every((step, i) => built[i] === step);
+              }).length,
           )
         : question.type === 'menu_order'
         ? question.menu
@@ -802,9 +859,34 @@ export class GameService {
           title: question.title,
           text: question.text,
           options: question.options,
+          perHit: question.perHit,
+          allCorrectBonus: question.allCorrectBonus,
+          look: question.look,
           timeLimitSec: question.timeLimitSec,
           points: question.points,
           ...(revealed ? { correctIndexes: question.correctIndexes, revealOrder: question.revealOrder } : {}),
+        };
+      } else if (question.type === 'number_guess') {
+        hostQuestion = {
+          id: question.id,
+          type: 'number_guess',
+          title: question.title,
+          text: question.text,
+          maxOff: question.maxOff,
+          timeLimitSec: question.timeLimitSec,
+          points: question.points,
+          ...(revealed ? { correctNumber: question.correctNumber } : {}),
+        };
+      } else if (question.type === 'route_build') {
+        hostQuestion = {
+          id: question.id,
+          type: 'route_build',
+          title: question.title,
+          text: question.text,
+          steps: question.steps,
+          timeLimitSec: question.timeLimitSec,
+          points: question.points,
+          ...(revealed ? { routes: question.routes } : {}),
         };
       } else {
         hostQuestion = {
@@ -830,6 +912,9 @@ export class GameService {
       questionStartedAt: room.questionStartedAt,
       question: hostQuestion,
       category: categoryView(room),
+      slide: room.status === 'story' ? slidesOf(room)[room.slideIndex ?? 0] ?? null : null,
+      slideIndex: room.slideIndex ?? 0,
+      slideCount: slidesOf(room).length,
       runthrough: Boolean(room.runthrough),
       answeredCount,
       optionCounts,
@@ -1019,6 +1104,27 @@ export class GameService {
           title: question.title,
           text: question.playerText ?? question.text,
           options: question.options,
+          look: question.look,
+          timeLimitSec: question.timeLimitSec,
+          points: question.points,
+        };
+      } else if (question.type === 'number_guess') {
+        playerQuestion = {
+          id: question.id,
+          type: 'number_guess',
+          title: question.title,
+          text: question.playerText ?? question.text,
+          maxOff: question.maxOff,
+          timeLimitSec: question.timeLimitSec,
+          points: question.points,
+        };
+      } else if (question.type === 'route_build') {
+        playerQuestion = {
+          id: question.id,
+          type: 'route_build',
+          title: question.title,
+          text: question.playerText ?? question.text,
+          steps: question.steps,
           timeLimitSec: question.timeLimitSec,
           points: question.points,
         };
@@ -1048,7 +1154,9 @@ export class GameService {
       else if (question.type === 'ham_cut' || question.type === 'trace_marks' || question.type === 'situation_sketch') {
         correctValue = 100;
       }
-      else if (question.type === 'multi_select') correctValue = question.options.length;
+      else if (question.type === 'multi_select') correctValue = multiSelectTotal(question);
+      else if (question.type === 'number_guess') correctValue = question.correctNumber;
+      else if (question.type === 'route_build') correctValue = Math.max(...question.routes.map((r) => r.length));
       else if (question.type === 'rank_order') correctValue = question.items.length;
       else if (question.type === 'price_map') correctValue = question.hotels.length;
       else if (question.type === 'photo_floors') correctValue = question.photos.length;
@@ -1084,7 +1192,8 @@ export class GameService {
   // can animate from there. Only on a ranking screen that isn't the first.
   private previousLeaderboard(room: Room): LeaderboardEntry[] | null {
     if (room.status !== 'leaderboard') return null;
-    const lastIndex = room.currentQuestionIndex - LEADERBOARD_EVERY;
+    let lastIndex = room.currentQuestionIndex - 1;
+    while (lastIndex >= 0 && !endsAct(room, lastIndex)) lastIndex--;
     if (lastIndex < 0) return null;
     const questionIds = room.questions.slice(0, lastIndex + 1).map((q) => q.id);
     return sortLeaderboard(
@@ -1145,10 +1254,25 @@ function categoryView(room: Room): CategoryView | null {
   return (key && CATEGORIES[key as keyof typeof CATEGORIES]) || null;
 }
 
-function afterReveal(room: Room): 'leaderboard' | 'intro' | 'finale' {
-  const next = room.currentQuestionIndex + 1;
-  if (next >= room.questions.length) return 'finale';
-  return next % LEADERBOARD_EVERY === 0 ? 'leaderboard' : 'intro';
+function afterReveal(room: Room): AfterReveal {
+  return room.questions[room.currentQuestionIndex]?.storyAfter?.length ? 'story' : nextStep(room);
+}
+
+// Where a question is left for: the standings at the end of every act
+// (category) but the last, else the next question.
+function nextStep(room: Room): 'leaderboard' | 'intro' | 'finale' {
+  if (room.currentQuestionIndex + 1 >= room.questions.length) return 'finale';
+  return endsAct(room, room.currentQuestionIndex) ? 'leaderboard' : 'intro';
+}
+
+function endsAct(room: Room, index: number): boolean {
+  const next = room.questions[index + 1];
+  return Boolean(next) && next.category !== room.questions[index].category;
+}
+
+function slidesOf(room: Room): Slide[] {
+  const question = room.questions[room.currentQuestionIndex];
+  return (room.storyAfter ? question?.storyAfter : question?.story) ?? [];
 }
 
 function sortedPeople(groups: string[][]): string[] {
@@ -1159,7 +1283,7 @@ function sortedGroups(groups: string[][]): string[][] {
   return groups.map((group) => [...group].sort());
 }
 
-const LEADERBOARD_EVERY = 5;
+const ROUTE_MAX_STEPS = 20;
 const OPEN_ANSWER_MAX_LENGTH = 100;
 // After everyone has answered, give the last one a moment to look up.
 const ALL_ANSWERED_DELAY_MS = 2000;

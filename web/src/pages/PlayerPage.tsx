@@ -12,6 +12,7 @@ import { ReactionBar } from '../components/ReactionBar';
 import { PlayerJoin } from './player/PlayerJoin';
 import { PlayerLobby } from './player/PlayerLobby';
 import { PlayerIntro } from './player/PlayerIntro';
+import { PlayerStory } from './player/PlayerStory';
 import { PlayerQuestion } from './player/PlayerQuestion';
 import { PlayerReveal } from './player/PlayerReveal';
 import { PlayerLeaderboard } from './player/PlayerLeaderboard';
@@ -105,6 +106,7 @@ export function PlayerPage() {
       ) : (
         <div className="with-reaction-bar">
           {view.status === 'lobby' && <PlayerLobby view={view} />}
+          {view.status === 'story' && <PlayerStory />}
           {(view.status === 'category' || view.status === 'intro') && <PlayerIntro view={view} />}
           {view.status === 'question' && <PlayerQuestion view={view} onAnswer={answer} />}
           {view.status === 'reveal' && <PlayerReveal view={view} />}

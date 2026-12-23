@@ -1,26 +1,18 @@
 import { texts } from './question-texts'
+import { story } from './story'
 import { DistributiveOmit, Question } from './types'
 
-// The quiz, in running order. Wording lives in question-texts.yaml: spread
-// `...texts('key')` into a question (import it from './question-texts').
-//
-// Example:
-//   {
-//     type: 'multiple_choice',
-//     ...texts('reindeer'),
-//     category: 'wonder',
-//     options: ['Rudolph', 'Blitzen', 'Comet', 'Dancer'],
-//     correctIndex: 0,
-//     timeLimitSec: 20,
-//     points: 1000,
-//   },
+// The quiz, in running order. Wording lives in question-texts.yaml and the
+// slides around each question in story.yaml: spread `...texts('key')` and
+// `...story('key')` into a question.
 export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
   {
     // Booking.com, cheapest double for 2 adults, night of 25 to 26 December 2026, checked 21 December.
     // Positions from tools/make-map.py.
     type: 'price_map',
     ...texts('hotels'),
-    category: 'wonder',
+    ...story('hotels'),
+    category: 'act1',
     mapUrl: '/images/amsterdam-map.jpg',
     aspectRatio: 0.6413,
     hotels: [
@@ -31,6 +23,143 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
       { name: 'Hotel Okura', price: 277, x: 0.576, y: 0.722 },
       { name: 'citizenM South', price: 98, x: 0.166, y: 0.89 },
     ],
+    timeLimitSec: 45,
+    points: 1200,
+  },
+  {
+    type: 'multiple_choice',
+    ...texts('genAi'),
+    ...story('genAi'),
+    category: 'act1',
+    options: ['27%', '33%', '40%', '52%'],
+    correctIndex: 2,
+    timeLimitSec: 20,
+    points: 500,
+  },
+  {
+    type: 'multiple_choice',
+    ...texts('bikeParking'),
+    ...story('bikeParking'),
+    category: 'act1',
+    options: ['7000', '5000', '2000', '500'],
+    correctIndex: 0,
+    timeLimitSec: 20,
+    points: 500,
+  },
+  {
+    type: 'multiple_choice',
+    ...texts('bikeRental'),
+    ...story('bikeRental'),
+    category: 'act2',
+    options: ['Yellow Bike', 'Black Bikes', 'A-Bike', 'Bike City'],
+    correctIndex: 3,
+    timeLimitSec: 20,
+    points: 500,
+  },
+  {
+    type: 'number_guess',
+    ...texts('dragRace'),
+    ...story('dragRace'),
+    category: 'act2',
+    correctNumber: 92,
+    maxOff: 10,
+    timeLimitSec: 30,
+    points: 1000,
+  },
+  {
+    type: 'multiple_choice',
+    ...texts('postalCode'),
+    ...story('postalCode'),
+    category: 'act2',
+    options: ['1072 HS', '1022 BN', '1115 VT', '1092 HJ'],
+    correctIndex: 3,
+    timeLimitSec: 20,
+    points: 500,
+  },
+  {
+    // 200 per right one.
+    type: 'multi_select',
+    ...texts('fireworks'),
+    ...story('fireworks'),
+    category: 'act2',
+    options: [
+      'Sparklers (sterretjes)',
+      'Rockets (vuurpijlen)',
+      'Pull-string poppers (trektouwtjes)',
+      'Cakes (multi-shot fireworks boxes)',
+      'Snap pops (knalerwten)',
+      'Bangers (knalvuurwerk)',
+    ],
+    correctIndexes: [0, 2, 4],
+    perHit: true,
+    timeLimitSec: 40,
+    points: 600,
+  },
+  {
+    // 100 per right one, plus 200 for all of them.
+    type: 'multi_select',
+    ...texts('whoDied'),
+    ...story('whoDied'),
+    category: 'act2',
+    options: [
+      'Tim Curry',
+      'David Attenborough',
+      'Dolly Parton',
+      'Dick Van Dyke',
+      'Bonnie Tyler',
+      'Rita Moreno',
+      "Catherine O'Hara",
+      'Gloria Steinem',
+      'Valentino',
+      'Princess Beatrix',
+      'Sophia Loren',
+      'Michael Caine',
+      'Mel Brooks',
+      'Clint Eastwood',
+      'Herman van Veen',
+    ],
+    correctIndexes: [0, 2, 4, 6, 7, 8, 11, 13],
+    perHit: true,
+    allCorrectBonus: 200,
+    look: 'coffin',
+    timeLimitSec: 45,
+    points: 1000,
+  },
+  {
+    // From Taboo to Club Church, by bike.
+    type: 'route_build',
+    ...texts('directions'),
+    ...story('directions'),
+    category: 'act2',
+    steps: ['First right', 'First left', "It's on your right", "It's on your left", 'Cross the bridge', 'Cross the street'],
+    routes: [
+      [0, 1, 4, 1, 0, 4, 0, 3],
+      [1, 0, 4, 0, 1, 4, 0, 3],
+      [1, 0, 4, 4, 0, 5, 3],
+    ],
+    timeLimitSec: 60,
+    points: 1000,
+  },
+  {
+    // 200 per right one.
+    type: 'multi_select',
+    ...texts('church'),
+    ...story('church'),
+    category: 'act3',
+    options: [
+      'A large cage',
+      '5 private cabins',
+      'Free condoms and lube',
+      'A Jesus statue',
+      '3 slings',
+      'A 5-person glory hole',
+      'Two large darkrooms',
+      'A tub for pissing on someone',
+      'A weekly meat market',
+      'Toilets with douching facilities',
+    ],
+    correctIndexes: [1, 2, 5, 7, 9],
+    perHit: true,
     timeLimitSec: 45,
     points: 1000,
   },

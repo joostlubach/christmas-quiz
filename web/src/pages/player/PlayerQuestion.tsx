@@ -17,6 +17,9 @@ import { QuestionText } from '../../components/QuestionText';
 import { OpenAnswerBoard } from '../../components/OpenAnswerBoard';
 import { MultiTextBoard } from '../../components/MultiTextBoard';
 import { PhotoFloorsBoard } from '../../components/PhotoFloorsBoard';
+import { CoffinBoard } from '../../components/CoffinBoard';
+import { NumberGuessBoard } from '../../components/NumberGuessBoard';
+import { RouteBuildBoard } from '../../components/RouteBuildBoard';
 import { t } from '../../texts';
 
 export function PlayerQuestion({
@@ -182,7 +185,29 @@ export function PlayerQuestion({
         />
       )}
 
-      {question.type === 'multi_select' && (
+      {question.type === 'multi_select' && question.look === 'coffin' && (
+        <CoffinBoard
+          options={question.options}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={(selected) => onAnswer({ selected })}
+        />
+      )}
+
+      {question.type === 'number_guess' && (
+        <NumberGuessBoard startedAt={startedAt} timeLimitSec={question.timeLimitSec} onSubmit={onAnswer} />
+      )}
+
+      {question.type === 'route_build' && (
+        <RouteBuildBoard
+          steps={question.steps}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={(selected) => onAnswer({ selected })}
+        />
+      )}
+
+      {question.type === 'multi_select' && question.look !== 'coffin' && (
         <MultiSelectBoard
           options={question.options}
           startedAt={startedAt}

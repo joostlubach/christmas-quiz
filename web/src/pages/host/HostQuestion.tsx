@@ -88,7 +88,18 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
       ) : question.type === 'open_answer' ? (
         <p className="subtitle">{t('host.question.open_answer')}</p>
       ) : question.type === 'multi_select' ? (
-        <p className="subtitle">{t('host.question.multi_select')}</p>
+        <p className="subtitle">{t(question.look === 'coffin' ? 'host.question.coffin' : 'host.question.multi_select')}</p>
+      ) : question.type === 'number_guess' ? (
+        <p className="subtitle">{t('host.question.number_guess')}</p>
+      ) : question.type === 'route_build' ? (
+        <>
+          <p className="subtitle">{t('host.question.route_build')}</p>
+          <div className="rank-order-options">
+            {question.steps.map((step) => (
+              <span key={step}>{step}</span>
+            ))}
+          </div>
+        </>
       ) : question.type === 'price_map' ? (
         <>
           <p className="subtitle">{t('host.question.price_map')}</p>
