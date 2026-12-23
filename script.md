@@ -256,7 +256,7 @@ Which of the following did Joey find in Church? Multiple answers may be selected
 - 5 private cabins [correct]
 - Free condoms and lube [correct]
 - A Jesus statue
-- 3 slings
+- 7 slings
 - A 5-person glory hole [correct]
 - Two large darkrooms
 - A tub for pissing on someone [correct]
