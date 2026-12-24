@@ -354,7 +354,7 @@ As it happened, everyone was gathered already for a random celebration dinner on
 
 > **🖼️ Slide: Cheeses**
 >
-> **Image:** ![Cheeses](web/public/images/cheeses.jpg)
+> **Image:** ![Joey & Baby](web/public/images/joey-baby.jpg)
 
 Meanwhile, dinner was nearing an end. There was a worry that the people who'd been tending to Joey and the baby would miss the cheese course. And it came to pass that exactly at the moment the baby emerged from Joey's womb, Bas came into the room and asked: "Cheeses?".
 

@@ -1,9 +1,9 @@
-import { readFileSync } from 'fs';
-import { join } from 'path';
-import { aspectRatioOf } from './aspect-ratio';
-import { StoredImage } from './group-photo.store';
+import { readFileSync } from 'fs'
+import { join } from 'path'
+import { aspectRatioOf } from './aspect-ratio'
+import { StoredImage } from './group-photo.store'
 
-// Puts Penny Wise, baby Cheeses and Fairy Halsema into the group photo.
+// Puts Penny Wise, Joey with baby Cheeses, and Fairy Halsema into the group photo.
 export async function addCharacters(photo: StoredImage): Promise<StoredImage> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY is not set');
@@ -51,15 +51,18 @@ const DEFAULT_MODEL = 'gemini-nano-banana-3';
 // For when the first one fails, e.g. because it's overloaded.
 const FALLBACK_MODEL = 'gemini-3-pro-image';
 
-const REFERENCES = ['penny-wise.jpg', 'cheeses.jpg', 'fairy.jpg'];
+const REFERENCES = ['penny-wise.jpg', 'joey-baby.jpg', 'fairy.jpg'];
 
-const PROMPT = `Image 1 is a group photo of friends at a Christmas party. Edit it so it looks like the same real photo, with three guests added:
+const PROMPT = `Image 1 is a group photo of friends at a Christmas party. Edit it so it looks like the same real photo, with these guests added:
 
 1. Penny Wise, the drag queen from image 2 (the woman in the gold and purple royal gown with the crown, not the building), standing in the group and posing proudly for the camera.
-2. Baby Cheeses, the newborn from image 3, swaddled in a white cloth, held in the middle of the group, in the arms of Penny Wise.
+2. Joey, the young man from image 3, standing in the middle of the group next to Penny Wise, smiling at the camera, holding baby Cheeses, the newborn from image 3, swaddled in a white cloth, in his arms. There is only one baby, and Joey is the one holding it.
 3. The woman from image 4, peeking in from a window in the background of the room, smiling, with a ring light glowing behind her, like in image 4.
 
-Keep every person in image 1 exactly as they are: same faces, poses, clothes and positions. Keep the room, the framing and the aspect ratio of image 1. Match the lighting, perspective, focus and grain of image 1, so the result looks like one untouched photo.`;
+Keep every person in image 1 exactly as they are: same faces, poses, clothes and positions. Keep the room, the framing and the aspect ratio of image 1. Match the lighting, perspective, focus and grain of image 1, so the result looks like one untouched photo.
+
+Place Penny Wise and Joey such that they don't occlude anyone. Ideally put them on the side. If there's not enough space to pu them behind everybody.
+`;
 
 function inline(image: StoredImage) {
   return { inlineData: { mimeType: image.mimeType, data: image.base64 } };

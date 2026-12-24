@@ -1,5 +1,6 @@
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { groupPhotoApi } from '../api';
+import { Spinner } from '../components/Spinner';
 import { usePolling } from '../hooks/usePolling';
 import { t } from '../texts';
 import { GroupPhotoStatus } from '../types';
@@ -45,7 +46,10 @@ export function PhotoPage() {
     <div className="page photo-page">
       <h1 className="title">{t('groupPhoto.phone.title')}</h1>
       {generating ? (
-        <p className="subtitle">{t('groupPhoto.phone.generating')}</p>
+        <>
+          <p className="subtitle">{t('groupPhoto.phone.generating')}</p>
+          <Spinner />
+        </>
       ) : (
         <>
           {failure && <p className="photo-error">{t('groupPhoto.phone.failed', { error: failure })}</p>}

@@ -317,7 +317,7 @@ PHOTOS = [
     ('internet-cafe.jpg', 0.63, 0.50, 0.38),
     ('prik.jpeg', 0.55, 0.66, 0.30),
     ('penny-wise.jpeg', 0.50, 0.86, 0.26),
-    ('cheeses.jpg', 0.55, 0.78, 0.30),
+    ('joey-baby.jpg', 0.55, 0.78, 0.30),
     ('fairy.jpeg', 0.51, 0.635, 0.24),
     ('church.jpg', 0.80, 0.62, 0.28),
 ]

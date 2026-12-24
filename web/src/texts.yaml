@@ -165,7 +165,7 @@ groupPhoto:
     retry: "✨ Try again"
     # For a version made in Gemini's own site.
     useFinished: "🖼️ Upload a finished photo"
-    generating: "✨ Adding Penny, Cheeses and Fairy Halsema... This takes up to a minute."
+    generating: "Creating group photo..."
     review: "What do you think? It's not on the big screen yet."
     ready: "On the big screen now!"
     failed: "That didn't work: {error}"
