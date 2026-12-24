@@ -15,6 +15,7 @@ import { HostIntro } from './host/HostIntro'
 import { HostJumpBox } from './host/HostJumpBox'
 import { HostLeaderboard } from './host/HostLeaderboard'
 import { HostLobby } from './host/HostLobby'
+import { HostPrompt } from './host/HostPrompt'
 import { HostQuestion } from './host/HostQuestion'
 import { HostReveal } from './host/HostReveal'
 import { HostSetup } from './host/HostSetup'
@@ -34,7 +35,7 @@ const LOBBY_MUSIC_VOLUME = 0.6;
 // Kept well under the lobby music so it stays in the background.
 const QUIZ_MUSIC_VOLUME = 0.2;
 // The screens that belong to the current question's category (for its backdrop).
-const IN_CATEGORY: string[] = ['category', 'story', 'intro', 'question', 'reveal'];
+const IN_CATEGORY: string[] = ['category', 'story', 'intro', 'prompt', 'question', 'reveal'];
 
 export function HostPage() {
   const [round, setRound] = useState(0);
@@ -179,6 +180,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
           {view.status === 'category' && <HostCategory view={view} onNext={advance} />}
           {view.status === 'story' && <HostStory view={view} onNext={advance} />}
           {view.status === 'intro' && <HostIntro view={view} onStart={advance} />}
+          {view.status === 'prompt' && <HostPrompt view={view} onStart={advance} />}
           {view.status === 'question' && <HostQuestion view={view} />}
           {view.status === 'reveal' && (
             <HostReveal

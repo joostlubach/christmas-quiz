@@ -1,8 +1,8 @@
 # Every question's wording, in quiz order. The story around each question
 # lives in story.yaml.
 #   title:  short label
-#   host:   long text, shown on the big screen while you read it out
-#   player: short text, on phones and on the big screen while answering and at the reveal
+#   host:   long text, for reading out; never shown
+#   player: short text, on phones and on the big screen
 #
 # Line breaks show up on screen. For several lines, start the text with |- and
 # indent the lines below it; a blank line gives a blank line. _Underscores_
@@ -20,32 +20,32 @@ hotels:
   player: Drag each price per night to the right hotel.
 
 genAi:
-  title: Ask Claude
+  title: Claude will know
   host: Joey (17) and Mary (14) aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. In 2025, 19% of Dutch people of Mary's age (14) or older used some form of generative AI at least once a week. What was this figure in 2026?
   player: In 2025, 19% of Dutch people aged 14 or older used generative AI at least once a week. What was it in 2026?
 
 bikeParking:
-  title: First 24 hours free
+  title: Place in the stalling
   host: Hoeveel fietsen kunnen er in de stalling?
   player: How many bikes fit in the bike parking at Centraal Station?
 
 bikeRental:
-  title: On yer bike
+  title: Bike rentals
   host: Which of these bicycle rental places can _not_ be found at Amsterdam Central Station?
   player: Which of these bike rentals is _not_ at Amsterdam Central Station?
 
 dragRace:
-  title: Lipsync for your life
+  title: "'T is which season?"
   host: Well, how many? And here we count _all_ seasons, including all international seasons and all star seasons. No 'untucked'.
   player: How many seasons of Drag Race have there been? All international and All Stars seasons count, Untucked doesn't.
 
 postalCode:
-  title: Just East
+  title: East
   host: What is Penny's postal code?
   player: What is Penny's postal code?
 
 fireworks:
-  title: Fireworks ban
+  title: Cracker jacker
   host: In 2026, almost all fireworks are banned. But not _all_ fireworks. Which of these are _still allowed_ in 2026?
   player: Which of these fireworks are _still allowed_ in 2026?
 

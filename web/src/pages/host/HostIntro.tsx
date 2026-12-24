@@ -1,7 +1,7 @@
 import { HostRoomView } from '../../types';
 import { t } from '../../texts';
 
-// Just the question's number and title, while the host reads out the long prompt; phones say "look at the screen".
+// Just the question's number and title; the prompt comes next.
 export function HostIntro({ view, onStart }: { view: HostRoomView; onStart?: () => void }) {
   return (
     <div className="page">

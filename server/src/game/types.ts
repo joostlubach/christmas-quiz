@@ -1,8 +1,8 @@
 // Where the room is: the lobby, then one status per kind of slide (see deck.ts):
-// an act's title (category), a photo (story), a question (intro while it's read
-// out, then question while answering), its results (reveal), the standings
+// an act's title (category), a photo (story), a question (intro for its
+// title, prompt while it's read out, then question while answering), its results (reveal), the standings
 // (leaderboard), and the final standings (ended).
-export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'leaderboard' | 'ended';
+export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'prompt' | 'question' | 'reveal' | 'leaderboard' | 'ended';
 
 export type SlideKind = 'act' | 'image' | 'question' | 'results' | 'leaderboard';
 

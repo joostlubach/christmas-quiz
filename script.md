@@ -43,7 +43,7 @@ To prepare for their Stag & Doe Party, Joey (17) and Mary (14) decided to head o
 
 This was all too expensive for them. Sure, Joey (17) had just been promoted to assistant manager at McDonald's, but even with his grandiose salary, they could not afford any of these hotels in Amsterdam. So they turned to Claude for alternatives.
 
-> **❓ Question: Ask Claude**
+> **❓ Question: Claude will know**
 >
 > Joey (17) and Mary (14) aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. In 2025, 19% of Dutch people of Mary's age (14) or older used some form of generative AI at least once a week. What was this figure in 2026?
 >
@@ -63,7 +63,7 @@ This was all too expensive for them. Sure, Joey (17) had just been promoted to a
 
 As Joey (17) and Mary (14) had never learned to spell, and Claude is not the type of entity to say things like "wtf do you mean?", Claude had mistaken their query as one for a place to store their bikes, and suggested to them the underground fietsenstalling at Centraal Station. They read "the first 24 hours are free" and they immediately decided that this is where they'd be staying.
 
-> **❓ Question: First 24 hours free**
+> **❓ Question: Place in the stalling**
 >
 > Hoeveel fietsen kunnen er in de stalling?
 >
@@ -87,7 +87,7 @@ As the Flixbus with Joey (18, he had his birthday in November) and Mary (still 1
 
 Arrived at Central Station, they quickly realized their mistake; this was no place to stay for the weekend. Disillusioned, Joey and Mary decided to rent a bicycle and head into town.
 
-> **❓ Question: On yer bike**
+> **❓ Question: Bike rentals**
 >
 > Which of these bicycle rental places can _not_ be found at Amsterdam Central Station?
 >
@@ -117,7 +117,7 @@ After a while, Mary got bothered, and dragged Joey away from the terrace. They c
 
 They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary, annoyed, said: "I never want you to say that word again! It's forbidden from here on out!", so they went to Taboo. Instead of a football match, an episode of RuPaul's Drag Race was being displayed. A re-run from season 10. "Season 10?" Mary asked? If that's a re-run, then how many seasons have there been?
 
-> **❓ Question: Lipsync for your life**
+> **❓ Question: 'T is which season?**
 >
 > Well, how many? And here we count _all_ seasons, including all international seasons and all star seasons. No 'untucked'.
 >
@@ -138,7 +138,7 @@ Next to Joey, a drag queen suddenly emerged.
 
 She had a faint golden glow, and smelled of myrrh and frankincense. "Hey there handsome, my name is Penelope the Wise, but you may call me Penny Wise. I'm from East." Joey was confused. "East what?". "Just East. You know: Tropical Museum, Brave Market, Indonesian Neighborhood, Water Grave's Lake. East!"
 
-> **❓ Question: Just East**
+> **❓ Question: East**
 >
 > What is Penny's postal code?
 >
@@ -154,7 +154,7 @@ She had a faint golden glow, and smelled of myrrh and frankincense. "Hey there h
 
 "I was sitting at home when all of a sudden I noticed a star in the sky above the city center." What Penny had not realized that this was a kid from Osdorp setting off fireworks. Illegally, as The Netherlands had entered a fireworks ban.
 
-> **❓ Question: Fireworks ban**
+> **❓ Question: Cracker jacker**
 >
 > In 2026, almost all fireworks are banned. But not _all_ fireworks. Which of these are _still allowed_ in 2026?
 >
