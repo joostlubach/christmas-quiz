@@ -270,7 +270,7 @@ Behind her, she heard a voice coming out of a window (Femke Halsema, audio met o
 
 The lady snaps her fingers. "Simsalabim!" Mary, who had not understood a single word of what this crazy lady had been saying to her, felt a strange sensation in her belly. The strain she felt went away, and she realized this lady had granted her her wish. She was free! Free of Joey, free of the imprisonment of bearing a child. With the clarity of having this weight lifted off her shoulders, she turned to the lady and said: "Thank you, thank you", and decided to go back to Manchester forthwith. There would always be another McDonald's assistant manager called Joey or whatever, she decided.
 
-And thus we conclude Act 2 of our story. Mary has gone back to Manchester, but what of Joey? And what of the little baby? Where did the little baby go from Mary's belly. We will now fill our own belly's with the main course, and we will finally reach the conclusion of our story afterwards.
+And thus we conclude Act 2 of our story. Mary has gone back to Manchester, but what of Joey? And what of the little baby? Where did the little baby go from Mary's belly? We will now fill our own bellies with the main course, and we will finally reach the conclusion of our story afterwards.
 
 ## Act 3 - Everything falls into place
 
@@ -365,7 +365,7 @@ From this day on, the community finally had something to celebrate on December 2
 
 And what of Mary? Her baby had been weighing on her mind, and on her belly. And now that the baby was gone, she felt cleansed. Cleansed of everything in her belly. In a way, this Christmas Miracle was no less than Mary's Klysma.
 
-Let's all raise our glass toast to the wonder of Christmas, and to Mary's Klysma.
+Let's all raise our glasses in a toast to the wonder of Christmas, and to Mary's Klysma.
 
 MARY'S KLYSMA!!!!!
 

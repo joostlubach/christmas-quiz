@@ -63,9 +63,9 @@ directions:
   player: Give Joey the directions from Taboo to Church, in order. On a bike, follow rules.
 
 church:
-  title: Sunday service
-  host: Which of the following did Joey find in Church? Multiple answers may be selected.
-  player: Which of these did Joey find in Church?
+  title: Church relics
+  host: Which of the following relics did Joey find in Church? Multiple answers may be selected.
+  player: Which of these can be found in Club Church?
 
 whosWho:
   title: Who's who
