@@ -71,13 +71,15 @@ As Joey and Mary had never learned to spell, and Claude is not the type of entit
 > **Scoring:** 500 for correct answer  
 > **Time limit:** 20 seconds
 
+Dear friends, this is the end of act 1. What will happen to Joey and Mary in Amsterdam? Who will they encounter, and what of the Christmas Miracle? We will continue after the first course.
+
 ## Act 2 - Amsterdam's harsh
 
 > **🖼️ Slide: Flixbus**
 >
 > **Image:** ![Flixbus](web/public/images/coach.jpg)
 
-As the Flixbus with Joey (18, he had his birthday in November) and Mary (still 14, I will now stop with the ages) pulled into Sloterdijk Station, Mary's tummy was hurting. Maybe it was the fish & chips she'd brought onto the bus. It could definitely not be the baby, because she had not been pregnant for 12 months yet; it was only 8.5 months ago, there was still time.
+As the Flixbus with Joey (18, he had his birthday in November) and Mary (still 14) pulled into Sloterdijk Station, Mary's tummy was hurting. Maybe it was the fish & chips she'd brought onto the bus. It could definitely not be the baby, because she had not been pregnant for 12 months yet; it was only 8.5 months ago, there was still time.
 
 Arrived at Central Station, they quickly realized their mistake; this was no place to stay for the weekend. Disillusioned, Joey and Mary decided to rent a bicycle and head into town.
 
@@ -264,23 +266,27 @@ Behind her, she heard a voice coming out of a window (Femke Halsema, audio met o
 >
 > **Image:** ![Christmas fairy](web/public/images/fairy.jpeg)
 
-"... de positie van vrouwen in Amsterd... wacht even hoor, ik hoor gehuil. Hé hallo jij daar, ik hoorde toevallig wat je tegen jezelf zei. Je bent in de steek gelaten door je man, terwijl je zwanger bent? Hoe durft-ie. Het is ook eigenlijk maar ouderwets hè, hoe vrouwen altijd de _burden_ van zwangerschap moeten dragen. Weet je wat? We doen het deze kerst eens anders." 
+"...de positie van vrouwen in Amsterd... wacht even hoor, ik hoor gehuil. Hé hallo jij daar, je huilt een beetje door m'n interview heen. Je man heeft je in de steek gelaten aan de vooravond van je bevalling? Hoe durft-ie. Het is ook eigenlijk maar ouderwets hè, hoe vrouwen altijd de _burden_ van zwangerschap moeten dragen. Weet je wat? We doen het deze winter eens anders." 
 
 The lady snaps her fingers. "Simsalabim!" Mary, who had not understood a single word of what this crazy lady had been saying to her, felt a strange sensation in her belly. The strain she felt went away, and she realized this lady had granted her her wish. She was free! Free of Joey, free of the imprisonment of bearing a child. With the clarity of having this weight lifted off her shoulders, she turned to the lady and said: "Thank you, thank you", and decided to go back to Manchester forthwith. There would always be another McDonald's assistant manager called Joey or whatever, she decided.
 
+And thus we conclude Act 2 of our story. Mary has gone back to Manchester, but what of Joey? And what of the little baby? Where did the little baby go from Mary's belly. We will now fill our own belly's with the main course, and we will finally reach the conclusion of our story afterwards.
+
 ## Act 3 - Everything falls into place
+
+With Mary back in Manchester after her encounter with Fairy Halsema, let's see how Joey fares. We last saw him cycling from Taboo to Church.
 
 > **🖼️ Slide: Church**
 >
 > **Image:** ![Church](web/public/images/church.jpg)
 
-A few moments earlier, Joey entered Church. He immediately noticed the absence of such typical things you find in a church, like pews, a pulpit, and an organ. Instead, he noticed a few other very practical things.
+Upon entering Church, he immediately noticed the absence of such typical things you find in a church, like pews, a pulpit, or an organ. Instead, he noticed a few other relics.
 
-> **❓ Question: Sunday service**
+> **❓ Question: Church relics**
 >
-> Which of the following did Joey find in Church? Multiple answers may be selected.
+> Which of the following relics did Joey find in Church? Multiple answers may be selected.
 >
-> **Short:** Which of these did Joey find in Church?
+> **Short:** Which of these can be found in Club Church?
 >
 > - A large cage
 > - 5 private cabins [correct]
@@ -306,7 +312,7 @@ Downstairs, he found a small dark cabin with a comfortable hammock, or at least 
 
 > **🖼️ Slide: Penny Wise**
 >
-> **Image:** ![Penny Wise](web/public/images/penny-wise.jpeg)
+> **Image:** ![Penny Wise](web/public/images/penny-church.jpg)
 
 As he emerged from the small cabin, he found his friend Penny had arrived. He felt elated, but also worried; how would he raise this child? Penny said: damn honey, I left you alone for 10 minutes, and someone made you pregnant already? What are you gonna do? Hey you know what, I know! Have you ever had a chosen family? I know some great people who'd take you and the little one in.
 
@@ -336,7 +342,7 @@ He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon 
 
 Raising a baby is not a trivial task. Who should be Baby Cheeses' go-to person for which life conundrum? Let's do RANKING OF THE STARS.
 
-> **🖼️ Slide: Cheeses**
+> **🖼️ Slide: Community**
 >
 > **Image:** ![Community](web/public/images/community.jpg)
 

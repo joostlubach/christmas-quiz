@@ -61,9 +61,9 @@ church:
 whosWho:
   before:
     - /images/hammock.jpg # The hammock, "Simsalabim!", the baby
-    - /images/penny-wise.jpeg # Penny and the chosen family
+    - /images/penny-church.jpg # Penny at the bar in Church
   after:
-    - /images/penny-wise.jpeg # Penny Wise (repeated)
+    - /images/penny-church.jpg # Penny in Church (repeated)
     - /images/cheeses.jpg # The birth of Cheeses (and Mary klysma)
     - /images/cheese-platter.jpg # Someone in the doorway: "Cheeses?"
     - groupPhoto: true # The group photo, with Penny, Cheeses and Fairy Halsema
