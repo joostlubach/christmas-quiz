@@ -4,6 +4,7 @@ import { isCorrectOption } from '../scoring';
 import { t } from '../texts';
 import { AnswerOption } from './AnswerOption';
 import { BigNumber } from './BigNumber';
+import { FamilyTree } from './FamilyTree';
 import { MenuCard } from './MenuCard';
 import { Vase } from './MoneyVase';
 import { PhotoStrip } from './PhotoStrip';
@@ -46,6 +47,8 @@ export function RightAnswer({ question }: { question: HostQuestionView }) {
       );
     case 'price_map':
       return <PriceList hotels={question.hotels} prices={question.correctPrices ?? []} />;
+    case 'family_tree':
+      return <FamilyTree families={question.families} babies={question.babies} ties={question.correctTies ?? []} />;
     case 'route_build':
       return (
         <>

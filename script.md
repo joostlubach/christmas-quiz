@@ -318,12 +318,12 @@ He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon 
 >
 > It was quickly decided that the community would take in Joey and the baby. After all, there were already some who had put in their two (hundred million) cells. But: who's who?
 >
-> **Status:** Not specced out yet
+> On your phone, drag the correct baby to the correct mothers, and connect the umbilical chord to the actual birth mother.
 
 
 Who   | Kid 1  | Kid 2   | Mother 1 | Mother 2 |
 ------|--------|---------|----------|----------|
-Bas   | ???    |         |          |          |
+Bas   | Otis   |         | Malou    | Suzanne  |
 Axel  | Lenny  | Moos    | Eva      |          |
 Guus  | Okkie  |         | Sven     | Sijben   |
 Joost | Nora   |         | Barbara  | Hotra    |

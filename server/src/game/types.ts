@@ -333,7 +333,22 @@ export interface MapPinQuestion extends QuestionBase {
   zeroPointsKm: number;
 }
 
+// Player drags each baby to its family and ties the umbilical cord to the
+// birth mother. Scored per baby: half for the family, half for the cord.
+export interface FamilyTreeQuestion extends QuestionBase {
+  type: 'family_tree';
+  families: Family[];
+}
+
+export interface Family {
+  father: string;
+  mothers: string[];
+  // `birthMother` is an index into `mothers`.
+  kids: { name: string; birthMother: number }[];
+}
+
 export type Question =
+  | FamilyTreeQuestion
   | MultipleChoiceQuestion
   | MapPinQuestion
   | MoneyVaseQuestion
@@ -464,7 +479,8 @@ export type HostQuestionView = DistributiveOmit<
   | (Omit<MoneyVaseQuestion, 'correctCents'> & { correctCents?: number })
   | (Omit<MapPinQuestion, 'answer'> & { answer?: Point })
   | (Omit<NumberGuessQuestion, 'correctNumber'> & { correctNumber?: number })
-  | (Omit<RouteBuildQuestion, 'routes'> & { routes?: number[][] }),
+  | (Omit<RouteBuildQuestion, 'routes'> & { routes?: number[][] })
+  | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[]; correctTies?: number[] }),
   'category' | 'story' | 'storyAfter'
 >;
 
@@ -537,7 +553,8 @@ export type PlayerQuestionView = DistributiveOmit<
   | Omit<MoneyVaseQuestion, 'correctCents'>
   | Omit<MapPinQuestion, 'answer'>
   | Omit<NumberGuessQuestion, 'correctNumber'>
-  | Omit<RouteBuildQuestion, 'routes'>,
+  | Omit<RouteBuildQuestion, 'routes'>
+  | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[] }),
   'category' | 'story' | 'storyAfter'
 >;
 

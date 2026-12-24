@@ -1,6 +1,7 @@
 import { HostAnswer, HostQuestionView } from '../types';
 import { AnswerOption } from './AnswerOption';
 import { BigNumber } from './BigNumber';
+import { FamilyTree } from './FamilyTree';
 import { HamCutView } from './HamCutView';
 import { MenuCard } from './MenuCard';
 import { formatEuro, Vase } from './MoneyVase';
@@ -13,6 +14,7 @@ import { TravelMap } from './TravelMap';
 import { isCorrectOption } from '../scoring';
 import { PriceMap } from './PriceMap';
 import { PriceList } from './PriceList';
+import { markTie, NO_TIE } from '../familyTree';
 import { formatPrice } from '../priceMap';
 import { RouteList } from './RouteList';
 import { scoreRoute } from '../routeBuild';
@@ -133,6 +135,18 @@ export function AnswerBody({
       return <BigNumber value={answer.value} correct={question.correctCount} />;
     case 'number_guess':
       return <BigNumber value={answer.value} correct={question.correctNumber} />;
+    case 'family_tree': {
+      const ties = question.babies.map((_, b) => answer.selection?.[b] ?? NO_TIE);
+      return (
+        <FamilyTree
+          families={question.families}
+          babies={question.babies}
+          ties={ties}
+          marks={ties.map((given, b) => markTie(given, question.correctTies?.[b] ?? NO_TIE))}
+          large={large}
+        />
+      );
+    }
     case 'route_build': {
       const route = answer.selection ?? [];
       const routes = question.routes ?? [];

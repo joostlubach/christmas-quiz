@@ -31,6 +31,7 @@ import { buildDeck, DeckSlide } from './deck';
 import { isRealAnswer, matchAnswers, matchesOpenAnswer, scoreHitList } from './open-answer';
 import { multiSelectTotal, scoreMultiSelect } from './multi-select';
 import { scoreNumberGuess } from './number-guess';
+import { babyNames, correctTies, countRightTies } from './family-tree';
 import { scoreRoute } from './route-build';
 import { hostQuestionView, sortedGroups, sortedPeople } from './host-question';
 import {
@@ -510,6 +511,16 @@ export class GameService {
       correct = share === 1;
       pointsAwarded =
         share > 0 ? scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, elapsedMs) : 0;
+    } else if (question.type === 'family_tree') {
+      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
+        throw new ForbiddenException('Wrong answer shape for this question');
+      }
+      const total = correctTies(question.families).length;
+      selection = (answer as number[]).slice(0, total);
+      value = countRightTies(selection, question.families);
+      correct = value === total * 2;
+      pointsAwarded =
+        value > 0 ? scoreForAnswer(Math.round((question.points * value) / (total * 2)), question.timeLimitSec, elapsedMs) : 0;
     } else if (question.type === 'drag_count') {
       if (typeof answer !== 'number') throw new ForbiddenException('Wrong answer shape for this question');
       // Full points when exact; close guesses can earn a share (see nearMisses).
@@ -647,6 +658,11 @@ export class GameService {
                 const built = p.answers[question.id]?.selection;
                 return built?.length === route.length && route.every((step, i) => built[i] === step);
               }).length,
+          )
+        : question.type === 'family_tree'
+        ? correctTies(question.families).map(
+            (right, b) =>
+              Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.[b] === right).length,
           )
         : question.type === 'menu_order'
         ? question.menu
@@ -895,6 +911,17 @@ export class GameService {
           timeLimitSec: question.timeLimitSec,
           points: question.points,
         };
+      } else if (question.type === 'family_tree') {
+        playerQuestion = {
+          id: question.id,
+          type: 'family_tree',
+          title: question.title,
+          text: question.playerText ?? question.text,
+          families: question.families.map(({ kids: _, ...family }) => family),
+          babies: babyNames(question.families),
+          timeLimitSec: question.timeLimitSec,
+          points: question.points,
+        };
       } else {
         playerQuestion = {
           id: question.id,
@@ -924,6 +951,7 @@ export class GameService {
       else if (question.type === 'multi_select') correctValue = multiSelectTotal(question);
       else if (question.type === 'number_guess') correctValue = question.correctNumber;
       else if (question.type === 'route_build') correctValue = Math.max(...question.routes.map((r) => r.length));
+      else if (question.type === 'family_tree') correctValue = correctTies(question.families).length * 2;
       else if (question.type === 'rank_order') correctValue = question.items.length;
       else if (question.type === 'price_map') correctValue = question.hotels.length;
       else if (question.type === 'photo_floors') correctValue = question.photos.length;

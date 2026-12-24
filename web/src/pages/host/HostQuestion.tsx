@@ -9,6 +9,8 @@ import { PinMap } from '../../components/PinMap';
 import { QuestionText } from '../../components/QuestionText';
 import { PhotoStrip } from '../../components/PhotoStrip';
 import { usePhotoIndex } from '../../hooks/usePhotoIndex';
+import { FamilyTree } from '../../components/FamilyTree';
+import { NO_TIE } from '../../familyTree';
 import { PriceMap } from '../../components/PriceMap';
 import { RouteStepIcon } from '../../components/RouteStepIcon';
 import { formatPrice } from '../../priceMap';
@@ -95,6 +97,23 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
         <p className="subtitle">{t(question.look === 'coffin' ? 'host.question.coffin' : 'host.question.multi_select')}</p>
       ) : question.type === 'number_guess' ? (
         <p className="subtitle">{t('host.question.number_guess')}</p>
+      ) : question.type === 'family_tree' ? (
+        <>
+          <p className="subtitle">{t('host.question.family_tree')}</p>
+          <div className="baby-tray">
+            {question.babies.map((name) => (
+              <span key={name} className="baby">
+                👶 {name}
+              </span>
+            ))}
+          </div>
+          <FamilyTree
+            families={question.families}
+            babies={question.babies}
+            ties={question.babies.map(() => NO_TIE)}
+            large
+          />
+        </>
       ) : question.type === 'route_build' ? (
         <>
           <p className="subtitle">{t('host.question.route_build')}</p>

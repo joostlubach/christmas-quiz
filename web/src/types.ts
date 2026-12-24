@@ -286,7 +286,25 @@ export interface MapPinInput {
   points: number;
 }
 
+export interface Family {
+  father: string;
+  mothers: string[];
+  // `birthMother` is an index into `mothers`.
+  kids: { name: string; birthMother: number }[];
+}
+
+export interface FamilyTreeInput {
+  type: 'family_tree';
+  title: string;
+  text: string;
+  playerText?: string;
+  families: Family[];
+  timeLimitSec: number;
+  points: number;
+}
+
 export type QuestionInput =
+  | FamilyTreeInput
   | MultipleChoiceInput
   | MapPinInput
   | MoneyVaseInput
@@ -454,6 +472,19 @@ export type HostQuestionView = (
       timeLimitSec: number;
       points: number;
       correctNumber?: number;
+    }
+  | {
+      id: string;
+      type: 'family_tree';
+      title: string;
+      text: string;
+      families: { father: string; mothers: string[] }[];
+      // Alphabetical.
+      babies: string[];
+      timeLimitSec: number;
+      points: number;
+      // Per baby (see familyTree.ts), once revealed.
+      correctTies?: number[];
     }
   | {
       id: string;
@@ -738,6 +769,17 @@ export type PlayerQuestionView =
       title: string;
       text: string;
       maxOff: number;
+      timeLimitSec: number;
+      points: number;
+    }
+  | {
+      id: string;
+      type: 'family_tree';
+      title: string;
+      text: string;
+      families: { father: string; mothers: string[] }[];
+      // Alphabetical.
+      babies: string[];
       timeLimitSec: number;
       points: number;
     }

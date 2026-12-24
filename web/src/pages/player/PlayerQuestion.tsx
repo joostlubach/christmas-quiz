@@ -7,6 +7,7 @@ import { PodiumOrder } from '../../components/PodiumOrder';
 import { HamCutBoard } from '../../components/HamCutBoard';
 import { MultiSelectBoard } from '../../components/MultiSelectBoard';
 import { RankOrderBoard } from '../../components/RankOrderBoard';
+import { FamilyTreeBoard } from '../../components/FamilyTreeBoard';
 import { PriceMapBoard } from '../../components/PriceMapBoard';
 import { TraceMarksBoard } from '../../components/TraceMarksBoard';
 import { TravelMapBoard } from '../../components/TravelMapBoard';
@@ -196,6 +197,16 @@ export function PlayerQuestion({
 
       {question.type === 'number_guess' && (
         <NumberGuessBoard startedAt={startedAt} timeLimitSec={question.timeLimitSec} onSubmit={onAnswer} />
+      )}
+
+      {question.type === 'family_tree' && (
+        <FamilyTreeBoard
+          families={question.families}
+          babies={question.babies}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={(selected) => onAnswer({ selected })}
+        />
       )}
 
       {question.type === 'route_build' && (

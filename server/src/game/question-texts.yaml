@@ -21,11 +21,11 @@ hotels:
 
 genAi:
   title: Claude will know
-  host: Joey (17) and Mary (14) aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. In 2025, 19% of Dutch people of Mary's age (14) or older used some form of generative AI at least once a week. What was this figure in 2026?
+  host: Joey and Mary aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. In 2025, 19% of Dutch people of Mary's age or older used some form of generative AI at least once a week. What was this figure in 2026?
   player: In 2025, 19% of Dutch people aged 14 or older used generative AI at least once a week. What was it in 2026?
 
 bikeParking:
-  title: Place in the stalling
+  title: There's always place in the stalling
   host: How many bikes fit in the bike parking?
   player: How many bikes fit in the bike parking at Centraal Station?
 
@@ -66,3 +66,11 @@ church:
   title: Sunday service
   host: Which of the following did Joey find in Church? Multiple answers may be selected.
   player: Which of these did Joey find in Church?
+
+whosWho:
+  title: Who's who
+  host: |-
+    It was quickly decided that the community would take in Joey and the baby. After all, there were already some who had put in their two (hundred million) cells. But: who's who?
+
+    On your phone, drag the correct baby to the correct mothers, and connect the umbilical chord to the actual birth mother.
+  player: Drag each baby to the right mothers, then connect the umbilical cord to the birth mother.

@@ -2,6 +2,7 @@ import { AVATAR_KEYS, avatarName } from './avatars';
 import { countCorrectFloors, isCorrectOption, newToken, rankOptions, scoreCount, scoreDistance, scoreEstimate, scoreForAnswer, scoreRank } from './room.util';
 import { AnswerEntry } from '../storage/room-parts';
 import { countCorrectPrices, priceOptions } from './price-map';
+import { correctTies, countRightTies, tie } from './family-tree';
 import { scoreNumberGuess } from './number-guess';
 import { scoreRoute } from './route-build';
 import { Player, PlayerAnswer, Question, Room } from './types';
@@ -141,6 +142,16 @@ function randomAnswer(question: Question, answeredAtMs: number): PlayerAnswer {
     );
     const { share, exact } = scoreRoute(route, question.routes);
     return { ...withShare(share, exact, share === 1), selection: route };
+  }
+  if (question.type === 'family_tree') {
+    const ties = correctTies(question.families).map((right) => {
+      if (Math.random() < NPC_RIGHT_CHANCE) return right;
+      const f = Math.floor(Math.random() * question.families.length);
+      return tie(f, Math.floor(Math.random() * question.families[f].mothers.length));
+    });
+    const count = countRightTies(ties, question.families);
+    const total = ties.length * 2;
+    return { ...withShare(count / total, count, count === total), selection: ties };
   }
   const share = Math.random() < NPC_RIGHT_CHANCE ? 0.4 + Math.random() * 0.6 : Math.random() * 0.3;
   // The percentage for the types scored that way; ignored for the rest.

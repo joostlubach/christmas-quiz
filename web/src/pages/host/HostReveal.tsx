@@ -16,6 +16,7 @@ import { RivalAnswerReveal } from './RivalAnswerReveal';
 import { CorrectTally } from './CorrectTally';
 import { PlayerAnswerView } from './PlayerAnswerView';
 import { PlayerPicker } from './PlayerPicker';
+import { FamilyTree } from '../../components/FamilyTree';
 import { PriceMap } from '../../components/PriceMap';
 import { PriceList } from '../../components/PriceList';
 import { NumberGuessReveal } from './NumberGuessReveal';
@@ -255,6 +256,17 @@ export function HostReveal({
       ) : question.type === 'number_guess' ? (
         <>
           <NumberGuessReveal correctNumber={question.correctNumber ?? 0} guesses={view.guesses} />
+          {correctTally}
+        </>
+      ) : question.type === 'family_tree' ? (
+        <>
+          <FamilyTree
+            families={question.families}
+            babies={question.babies}
+            ties={question.correctTies ?? []}
+            notes={view.optionCounts.map((count) => `${count} ✅`)}
+            large
+          />
           {correctTally}
         </>
       ) : question.type === 'route_build' ? (

@@ -1,3 +1,4 @@
+import { babyNames, correctTies } from './family-tree';
 import { priceOptions } from './price-map';
 import { rankOptions } from './room.util';
 import { HostQuestionView, Question } from './types';
@@ -218,6 +219,18 @@ export function hostQuestionView(question: Question | null, revealed: boolean): 
         timeLimitSec: question.timeLimitSec,
         points: question.points,
         ...(revealed ? { routes: question.routes } : {}),
+      };
+    } else if (question.type === 'family_tree') {
+      hostQuestion = {
+        id: question.id,
+        type: 'family_tree',
+        title: question.title,
+        text: question.text,
+        families: question.families.map(({ kids: _, ...family }) => family),
+        babies: babyNames(question.families),
+        timeLimitSec: question.timeLimitSec,
+        points: question.points,
+        ...(revealed ? { correctTies: correctTies(question.families) } : {}),
       };
     } else {
       hostQuestion = {

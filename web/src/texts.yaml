@@ -77,6 +77,7 @@ host:
     photo_floors: "⚡ Lightning round! Pick the floor on your phone, quick!"
     number_guess: "Type your guess on your phone!"
     route_build: "Put the directions in order on your phone!"
+    family_tree: "Sort out the families on your phone!"
     coffin: "Drag everyone who died into the coffin on your phone!"
 
   reveal:
@@ -239,6 +240,10 @@ boards:
     undo: "↩️ Undo"
     clear: "🗑️ Clear"
     done: "🚲 Lock in the route"
+  familyTree:
+    cords: "Now drag each cord (the pink dot) to the birth mother"
+    allDone: "Every baby has a mother"
+    done: "✂️ Cut the cord"
   priceMap:
     allPlaced: "Every price is on the map"
     done: "🏨 Book it"
