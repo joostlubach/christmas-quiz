@@ -405,7 +405,7 @@ export interface Player {
   npc?: boolean;
 }
 
-export const REACTION_KINDS = ['hohoho', 'jingle', 'bells', 'organ', 'merry'] as const;
+export const REACTION_KINDS = ['hohoho', 'nonono', 'jingle', 'cracker', 'bells', 'rocket', 'organ', 'snowball', 'merry'] as const;
 export type ReactionKind = (typeof REACTION_KINDS)[number];
 
 // A player's reaction, shown and heard on the big screen for a moment.

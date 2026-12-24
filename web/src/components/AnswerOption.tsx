@@ -34,6 +34,7 @@ export function AnswerOption({
       </div>
       {count !== undefined && <div>{count}</div>}
       {picked && <div>👈</div>}
+      {picked !== undefined && isCorrect && <div>✅</div>}
     </div>
   );
 }

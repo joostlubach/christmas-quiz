@@ -5,7 +5,7 @@ import { preloadDragSounds } from '../components/DragCanvas';
 import { HamLine, MultiSelectAnswer, SketchAnswer, TextAnswer, TextsAnswer, PinAnswer, TraceAnswer, FloorsAnswer } from '../types';
 import { usePolling } from '../hooks/usePolling';
 import { audio } from '../audio';
-import { gameMode } from '../gameMode';
+import { canReact } from '../reactions';
 import { MuteToggle } from '../components/MuteToggle';
 import { ReactionBar } from '../components/ReactionBar';
 import { PlayerJoin } from './player/PlayerJoin';
@@ -79,7 +79,7 @@ export function PlayerPage() {
       ) : !session || !view ? (
         <PlayerJoin onJoined={handleJoined} />
       ) : (
-        <div className="with-reaction-bar">
+        <div className={canReact(view.status) ? 'with-reaction-bar' : undefined}>
           {view.status === 'lobby' ? (
             <PlayerLobby view={view} />
           ) : view.status === 'question' ? (
@@ -92,7 +92,7 @@ export function PlayerPage() {
           <ReactionBar
             playerId={session.playerId}
             playerToken={session.playerToken}
-            mode={gameMode(view.status)}
+            status={view.status}
           />
         </div>
       )}

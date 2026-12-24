@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Collage } from '../components/Collage';
 import { t } from '../texts';
 
-// Players don't start here: they join through the QR code in the host's lobby.
+// The host doesn't start here, but at /host.
 
 export function Landing() {
   const navigate = useNavigate();
@@ -11,8 +11,8 @@ export function Landing() {
       <Collage />
       <p className="subtitle">{t('landing.subtitle')}</p>
       <div className="btn-row">
-        <button className="btn btn-primary btn-lg" onClick={() => navigate('/host')}>
-          {t('landing.hostButton')}
+        <button className="btn btn-primary btn-lg" onClick={() => navigate('/play')}>
+          {t('landing.playButton')}
         </button>
       </div>
     </div>

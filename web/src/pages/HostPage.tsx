@@ -106,7 +106,9 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     if (restart === null || creating.current) return;
     creating.current = true;
     sessionStorage.removeItem(RESTART_KEY);
-    host.createRoom(restart === RUNTHROUGH).then(
+    const old = localStorage.getItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY);
+    host.createRoom(old ? JSON.parse(old).hostToken : '', restart === RUNTHROUGH).then(
       ({ hostToken }) => handleCreated(hostToken),
       () => {},
     ).finally(() => setRestarting(false));
@@ -117,7 +119,6 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   // reloading the page: the browser would block the music until a click.
   const newRoom = (withNpcs: boolean) => {
     sessionStorage.setItem(RESTART_KEY, withNpcs ? RUNTHROUGH : '1');
-    localStorage.removeItem(STORAGE_KEY);
     onRestart();
   };
 
@@ -169,7 +170,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
       {restarting || (session && !view) ? (
         <div className="page">{t('common.loading')}</div>
       ) : !session || !view ? (
-        <HostSetup createRoom={() => host.createRoom().then(({ hostToken }) => hostToken)} onCreated={handleCreated} />
+        <HostSetup onClaimed={handleCreated} />
       ) : (
         <>
           {view.category?.backdrop === 'music' && IN_CATEGORY.includes(view.status) && <MusicNotes />}

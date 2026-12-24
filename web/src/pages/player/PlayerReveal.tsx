@@ -11,7 +11,9 @@ export function PlayerReveal({ view, question }: { view: PlayerRoomView; questio
   const verdict = verdictOf(view, question);
   const points = answer?.pointsAwarded ?? 0;
 
-  useEffect(() => window.scrollTo(0, 0), []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <div className="page">

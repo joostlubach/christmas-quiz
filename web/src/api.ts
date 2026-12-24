@@ -148,8 +148,16 @@ export const groupPhotoApi = {
 // The big screen's calls.
 function hostApi(base: '/room') {
   return {
-    createRoom(runthrough = false) {
-      return request<{ hostToken: string }>(`${base}${runthrough ? '?runthrough=1' : ''}`, { method: 'POST' });
+    claimHost(password: string) {
+      return request<{ hostToken: string }>(`${base}/claim`, { method: 'POST', body: JSON.stringify({ password }) });
+    },
+
+    // Replaces the current room.
+    createRoom(token: string, runthrough = false) {
+      return request<{ hostToken: string }>(
+        `${base}?token=${encodeURIComponent(token)}${runthrough ? '&runthrough=1' : ''}`,
+        { method: 'POST' },
+      );
     },
 
     getPlayerAnswer(token: string, playerId: string) {

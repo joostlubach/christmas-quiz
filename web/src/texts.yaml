@@ -11,7 +11,7 @@ common:
 landing:
   title: "🎄 Joey & Mary – A Queer Christmas Miracle 🌈"
   subtitle: "Ho ho ho, get ready for some festive trivia!"
-  hostButton: "📺 I'm the Host"
+  playButton: "🎄 Join the game"
 
 # Any address that isn't a page.
 notFound:
@@ -23,8 +23,7 @@ host:
   questionHeader: "Question {number} / {total} · {category} · {title}"
 
   setup:
-    title: "Host Setup"
-    createRoom: "🎉 Create Room"
+    title: "Enter password"
 
   # Badge on every screen of a runthrough, where everyone missing is played by an NPC.
   runthrough: "🧪 Runthrough"
@@ -57,7 +56,7 @@ host:
     done: "Continue ▶"
 
   intro:
-    header: "Question {number} / {total}"
+    header: "Question {number}"
     start: "Go!"
 
   question:
@@ -272,15 +271,31 @@ reactions:
   hohoho:
     label: "Ho ho ho!"
     callout: "Ho ho ho!"
+  # Replaces "Ho ho ho!" while the right answer is on the screen.
+  nonono:
+    label: "No no no!"
+    callout: "No no no!"
   jingle:
     label: "Jingle!"
     callout: "Jingle bells, jingle bells!"
+  # Replaces "Jingle!" while the right answer is on the screen.
+  cracker:
+    label: "Cracker!"
+    callout: "Bang! 🎉"
   bells:
     label: "Ding dong"
     callout: "Ding dong 🔔"
+  # Replaces "Ding dong" while the right answer is on the screen.
+  rocket:
+    label: "Rocket!"
+    callout: "Wheee... boom! 🎆"
   organ:
     label: "Organ"
     callout: "Organ 🎶"
+  # Replaces "Organ" while the right answer is on the screen.
+  snowball:
+    label: "Snowball!"
+    callout: "Splat! ❄️"
   merry:
     label: "Merry Xmas!"
     callout: "Merry Christmas!"

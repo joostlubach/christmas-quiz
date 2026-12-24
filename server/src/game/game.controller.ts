@@ -3,6 +3,7 @@ import { AVATAR_KEYS } from './avatars';
 import { EXTRA_PLAYERS, ExtraPlayersStore } from './extra-players.store';
 import { HostRoutes } from './host-routes';
 import { GAME } from './game.tokens';
+import { ClaimHostDto } from './dto/claim-host.dto';
 import { JoinRoomDto } from './dto/join-room.dto';
 import { AnswerDto } from './dto/answer.dto';
 import { ReactDto } from './dto/react.dto';
@@ -14,8 +15,13 @@ export class GameController extends HostRoutes(GAME) {
   @Inject(EXTRA_PLAYERS) private readonly extras!: ExtraPlayersStore;
 
   @Post()
-  createRoom(@Query('runthrough') runthrough?: string) {
-    return this.game.createRoom(runthrough === '1');
+  createRoom(@Query('token') token: string, @Query('runthrough') runthrough?: string) {
+    return this.game.replaceRoom(token, runthrough === '1');
+  }
+
+  @Post('claim')
+  claimHost(@Body() dto: ClaimHostDto) {
+    return this.game.claimHost(dto.password);
   }
 
   @Post('join')

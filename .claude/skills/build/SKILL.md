@@ -12,7 +12,7 @@ description: Update the quiz app to match script.md (questions, wording, scoring
 1. `## Act N - Title`: an act. It maps to a category in `server/src/game/categories.ts` (`actN`, title just `Act N`; the rest of the heading is only for the script PDF).
 2. A slide is a blockquote starting with `> **🖼️ Slide: <name>**`, followed by `> **Image:** ![<name>](web/public/images/<file>)`.
 3. A question is a blockquote starting with `> **❓ Question: <title>**`, containing, in order:
-   1. The long prompt: the opening paragraphs, read aloud and shown on the big screen.
+   1. The long prompt: the opening paragraphs, read aloud by the host, never shown.
    2. `**Short:**`: the short text shown on phones.
    3. The options (a list, with `[correct]` on the right ones), a table, or no options at all for an estimation.
    4. Fields such as `**Question type:**`, `**Correct answer:**`, `**Correct answers:**`, `**Scoring:**` and `**Time limit:**`.

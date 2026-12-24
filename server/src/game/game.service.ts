@@ -22,6 +22,7 @@ import {
   scoreRank,
 } from './room.util';
 import { sampleQuestions } from './questions.sample';
+import { HOST_PASSWORD } from './host-password';
 import { CATEGORIES } from './categories';
 import { POINT_FACTORS } from './point-factors';
 import { countCorrectPrices, priceOptions } from './price-map';
@@ -61,7 +62,20 @@ import {
 export class GameService {
   constructor(private readonly store: RoomStore) {}
 
-  async createRoom(runthrough = false): Promise<{ hostToken: string }> {
+  // With a room already there, this browser mirrors it. Only replaceRoom wipes it.
+  async claimHost(password: string): Promise<{ hostToken: string }> {
+    if (password !== HOST_PASSWORD) throw new ForbiddenException('Wrong password');
+    const room = await this.store.get();
+    if (room) return { hostToken: room.hostToken };
+    return this.createRoom(false);
+  }
+
+  async replaceRoom(hostToken: string, runthrough: boolean): Promise<{ hostToken: string }> {
+    await this.requireHost(hostToken);
+    return this.createRoom(runthrough);
+  }
+
+  private async createRoom(runthrough: boolean): Promise<{ hostToken: string }> {
     const room = newRoom(runthrough);
     await this.store.delete();
     await this.store.set(room);
@@ -537,8 +551,8 @@ export class GameService {
     if (!player || player.token !== playerToken) {
       throw new ForbiddenException('Unknown player');
     }
-    // No interrupting the storyteller; phones that haven't caught up yet may still try.
-    if (room.status === 'category' || room.status === 'story') return;
+    // Phones hide the buttons on other screens, but may not have caught up yet.
+    if (room.status !== 'lobby' && room.status !== 'reveal') return;
     await this.store.addReaction({
       id: newToken(),
       playerId,

@@ -6,7 +6,7 @@ const SOUND_FILES: Record<'background' | 'quizMusic' | 'storyMusic' | 'standings
   standings: '/audio/we-wish-you.mp3', // final results, once
   fidatidime: '/audio/fidatidime.mp3',
   finalLap: '/audio/sleigh-bells.mp3', // when the last three questions start
-  died: '/audio/sad-trombone.mp3',
+  died: '/audio/womp-womp-loud.mp3',
   coin: '/audio/ding.mp3',
 };
 

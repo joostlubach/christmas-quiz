@@ -1,6 +1,6 @@
 import { RoomStatus } from './types';
 
-// Decides the music and whether players can react (not during the story).
+// Decides the music.
 export type GameMode = 'lobby' | 'story' | 'questions' | 'final';
 
 export function gameMode(status: RoomStatus): GameMode {

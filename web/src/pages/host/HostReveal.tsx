@@ -8,7 +8,6 @@ import { PinMap } from '../../components/PinMap';
 import { PodiumStand } from '../../components/PodiumStand';
 import { SketchMap } from '../../components/SketchMap';
 import { TallyList } from '../../components/TallyList';
-import { QuestionText } from '../../components/QuestionText';
 import { PhotoStrip } from '../../components/PhotoStrip';
 import { isCorrectOption } from '../../scoring';
 import { HostGradeBox } from './HostGradeBox';
@@ -68,7 +67,6 @@ export function HostReveal({
       {/* The runthrough's players are NPCs; nobody to single out. */}
       {!view.runthrough && <PlayerPicker players={view.players} selectedId={selectedId} onSelect={setSelectedId} />}
       <h1 className="title">{t('host.reveal.title')}</h1>
-      <h2 className="question-text"><QuestionText text={question.playerText ?? question.text} /></h2>
       {question.type === 'multiple_choice' && question.imageUrl && (
         <img className="question-image" src={question.imageUrl} alt="" />
       )}

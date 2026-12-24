@@ -21,7 +21,7 @@ Any other address shows a 404 page.
 
 ## How it works
 
-- Host creates a room from `/host`, which shows a QR code for `/play` on the TV.
+- Host opens `/host` and types the password (`server/src/game/host-password.ts`; there's no input box), which creates the room, or mirrors the one that's already there. Cmd+Shift+G starts a new one. The lobby shows a QR code for `/play` on the TV.
 - Players go to `/play` on their phones, pick who they are.
 - Host clicks through: Start → (question countdown, auto-reveals when time's up or host clicks early) → Reveal → Leaderboard → next question → ... → Final results/podium.
 - Sync between host and players is done by polling (every ~1–1.2s), not WebSockets — this keeps it fully compatible with Vercel serverless functions, at the cost of ~1s of latency, which is unnoticeable for this kind of game.
