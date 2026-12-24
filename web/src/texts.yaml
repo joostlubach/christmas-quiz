@@ -154,13 +154,19 @@ groupPhoto:
   host:
     waitingTitle: "📸 Group photo time!"
     waitingSubtitle: "Everybody squeeze in and smile!"
-    generating: "✨ Fairy Halsema is working her magic..."
+    generatingTitle: "✨ Hold on..."
+    generating: "Fairy Halsema is working her magic"
   phone:
     title: "📸 Group photo"
     take: "📷 Take the group photo"
-    retake: "📷 Take a new one"
-    retry: "✨ Do the magic again"
+    retake: "📷 Take photo again"
+    accept: "✅ Put it on the screen"
+    acceptOriginal: "🤷 Use the photo as it is"
+    retry: "✨ Try again"
+    # For a version made in Gemini's own site.
+    useFinished: "🖼️ Upload a finished photo"
     generating: "✨ Adding Penny, Cheeses and Fairy Halsema... This takes up to a minute."
+    review: "What do you think? It's not on the big screen yet."
     ready: "On the big screen now!"
     failed: "That didn't work: {error}"
 

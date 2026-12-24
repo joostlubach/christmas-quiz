@@ -1,13 +1,27 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import { aspectRatioOf } from './aspect-ratio';
 import { StoredImage } from './group-photo.store';
 
 // Puts Penny Wise, baby Cheeses and Fairy Halsema into the group photo.
 export async function addCharacters(photo: StoredImage): Promise<StoredImage> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY is not set');
-  const model = process.env.GEMINI_IMAGE_MODEL ?? DEFAULT_MODEL;
+  const models = [...new Set([process.env.GEMINI_IMAGE_MODEL ?? DEFAULT_MODEL, FALLBACK_MODEL])];
 
+  const errors: string[] = [];
+  for (const model of models) {
+    try {
+      return await generate(model, key, photo);
+    } catch (error) {
+      errors.push(`${model}: ${(error as Error).message}`);
+    }
+  }
+  throw new Error(errors.join(' | '));
+}
+
+async function generate(model: string, key: string, photo: StoredImage): Promise<StoredImage> {
+  const aspectRatio = aspectRatioOf(photo);
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
@@ -21,7 +35,7 @@ export async function addCharacters(photo: StoredImage): Promise<StoredImage> {
           ],
         },
       ],
-      generationConfig: { responseModalities: ['IMAGE'] },
+      generationConfig: { responseModalities: ['IMAGE'], ...(aspectRatio ? { imageConfig: { aspectRatio } } : {}) },
     }),
   });
   if (!res.ok) throw new Error(`Gemini answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
@@ -34,6 +48,8 @@ export async function addCharacters(photo: StoredImage): Promise<StoredImage> {
 
 // Model IDs: https://ai.google.dev/gemini-api/docs/models
 const DEFAULT_MODEL = 'gemini-nano-banana-3';
+// For when the first one fails, e.g. because it's overloaded.
+const FALLBACK_MODEL = 'gemini-3-pro-image';
 
 const REFERENCES = ['penny-wise.jpg', 'cheeses.jpg', 'fairy.jpg'];
 

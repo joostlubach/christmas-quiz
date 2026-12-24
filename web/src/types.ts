@@ -630,7 +630,8 @@ export interface Slide {
 }
 
 export interface GroupPhotoStatus {
-  state: 'none' | 'generating' | 'ready' | 'failed';
+  // `review`: made, but not accepted on the phone yet; `ready`: accepted, on the big screen.
+  state: 'none' | 'generating' | 'review' | 'failed' | 'ready';
   // Changes with every new image.
   version: number;
   error?: string;

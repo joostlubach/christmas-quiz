@@ -15,7 +15,7 @@ A Kahoot-style live quiz for Christmas (forked from the Perugia reunion quiz): o
 2. `/play`: players join here on their phones, through the QR code or by typing the address.
 3. `/runthrough/<slide>`: every slide on its own, as the big screen shows it, to check them. Browse with the arrow keys. Results and standings come from made-up NPC answers; there's no room and nothing is stored.
 4. `/questions`: try every question on your own phone, without a room.
-5. `/photo`: take the group photo with your phone. Gemini adds Penny Wise, baby Cheeses and Fairy Halsema, and the last photo slide shows the result. Needs `GEMINI_API_KEY` (locally in `.env` at the repo root, deployed in Vercel's environment variables); `GEMINI_IMAGE_MODEL` overrides the model.
+5. `/photo`: take the group photo with your phone. Gemini adds Penny Wise, baby Cheeses and Fairy Halsema, and the last photo slide shows the result once you accept it on your phone. Needs `GEMINI_API_KEY` (locally in `.env` at the repo root, deployed in Vercel's environment variables); `GEMINI_IMAGE_MODEL` overrides the model. If that one fails, `gemini-3-pro-image` takes over. Without a key, make the picture on gemini.google.com and add it with "Upload a finished photo".
 
 Any other address shows a 404 page.
 

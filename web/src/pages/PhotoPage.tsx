@@ -1,19 +1,23 @@
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { groupPhotoApi } from '../api';
+import { usePolling } from '../hooks/usePolling';
 import { t } from '../texts';
 import { GroupPhotoStatus } from '../types';
 
-// /photo: the host takes the group photo with their phone. Gemini adds
-// Penny, Cheeses and Fairy Halsema, and the group photo slide shows it.
+// /photo: the host takes the group photo with their phone, Gemini adds Penny,
+// Cheeses and Fairy Halsema, and once accepted here it's on the big screen.
 export function PhotoPage() {
   const [status, setStatus] = useState<GroupPhotoStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const finishedInput = useRef<HTMLInputElement>(null);
 
+  // Picks up the result even if the phone went to sleep during the upload.
+  const { data: polled } = usePolling(groupPhotoApi.getStatus, 2000, !busy);
   useEffect(() => {
-    groupPhotoApi.getStatus().then(setStatus, () => {});
-  }, []);
+    if (polled) setStatus(polled);
+  }, [polled]);
 
   const run = async (call: () => Promise<GroupPhotoStatus>) => {
     setBusy(true);
@@ -27,41 +31,52 @@ export function PhotoPage() {
     }
   };
 
-  const onPick = async (event: ChangeEvent<HTMLInputElement>) => {
+  const onPick = async (event: ChangeEvent<HTMLInputElement>, upload: (photo: Blob) => Promise<GroupPhotoStatus>) => {
     const file = event.target.files?.[0];
     event.target.value = '';
-    if (!file) return;
-    setStatus(null);
-    await run(async () => groupPhotoApi.upload(await shrink(file)));
+    if (file) await run(async () => upload(await shrink(file)));
   };
 
-  const hasPhoto = status && status.state !== 'none';
-  const failure = error ?? (status?.state === 'failed' ? status.error : null);
+  const state = status?.state ?? 'none';
+  const generating = busy || state === 'generating';
+  const failure = error ?? status?.error;
 
   return (
     <div className="page photo-page">
       <h1 className="title">{t('groupPhoto.phone.title')}</h1>
-      {busy ? (
+      {generating ? (
         <p className="subtitle">{t('groupPhoto.phone.generating')}</p>
       ) : (
-        hasPhoto && status.state === 'ready' && <p className="subtitle">{t('groupPhoto.phone.ready')}</p>
-      )}
-      {failure && <p className="photo-error">{t('groupPhoto.phone.failed', { error: failure })}</p>}
-      {hasPhoto && !busy && (
-        <img className="photo-result" src={groupPhotoApi.imageUrl(status.version)} alt="" />
+        <>
+          {failure && <p className="photo-error">{t('groupPhoto.phone.failed', { error: failure })}</p>}
+          {state === 'review' && <p className="subtitle">{t('groupPhoto.phone.review')}</p>}
+          {state === 'ready' && <p className="subtitle">{t('groupPhoto.phone.ready')}</p>}
+          {status && state !== 'none' && (
+            <img className="photo-result" src={groupPhotoApi.imageUrl(status.version)} alt="" />
+          )}
+          <div className="photo-buttons">
+            {(state === 'review' || state === 'failed') && (
+              <button className="btn btn-primary btn-lg" onClick={() => run(groupPhotoApi.accept)}>
+                {t(state === 'review' ? 'groupPhoto.phone.accept' : 'groupPhoto.phone.acceptOriginal')}
+              </button>
+            )}
+            {state !== 'none' && (
+              <button className="btn btn-gold btn-lg" onClick={() => run(groupPhotoApi.retry)}>
+                {t('groupPhoto.phone.retry')}
+              </button>
+            )}
+            <button className="btn btn-lg" onClick={() => input.current?.click()}>
+              {t(state === 'none' ? 'groupPhoto.phone.take' : 'groupPhoto.phone.retake')}
+            </button>
+            <button className="link-button" onClick={() => finishedInput.current?.click()}>
+              {t('groupPhoto.phone.useFinished')}
+            </button>
+          </div>
+        </>
       )}
 
-      <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={onPick} />
-      <div className="btn-row">
-        <button className="btn btn-primary btn-lg" disabled={busy} onClick={() => input.current?.click()}>
-          {hasPhoto ? t('groupPhoto.phone.retake') : t('groupPhoto.phone.take')}
-        </button>
-        {hasPhoto && (
-          <button className="btn btn-gold" disabled={busy} onClick={() => run(groupPhotoApi.retry)}>
-            {t('groupPhoto.phone.retry')}
-          </button>
-        )}
-      </div>
+      <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onPick(e, groupPhotoApi.upload)} />
+      <input ref={finishedInput} type="file" accept="image/*" hidden onChange={(e) => onPick(e, groupPhotoApi.uploadResult)} />
     </div>
   );
 }

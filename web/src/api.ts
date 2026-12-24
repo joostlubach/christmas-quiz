@@ -136,6 +136,20 @@ export const groupPhotoApi = {
     });
   },
 
+  // A version made in Gemini's own site.
+  uploadResult(photo: Blob) {
+    return request<GroupPhotoStatus>('/group-photo/result', {
+      method: 'POST',
+      body: photo,
+      headers: { 'Content-Type': photo.type },
+    });
+  },
+
+  // Puts it on the big screen.
+  accept() {
+    return request<GroupPhotoStatus>('/group-photo/accept', { method: 'POST' });
+  },
+
   retry() {
     return request<GroupPhotoStatus>('/group-photo/retry', { method: 'POST' });
   },

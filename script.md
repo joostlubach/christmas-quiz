@@ -77,7 +77,7 @@ As Joey and Mary had never learned to spell, and Claude is not the type of entit
 >
 > **Image:** ![Flixbus](web/public/images/coach.jpg)
 
-As the Flixbus with Joey (18, he had his birthday in November) and Mary (still 14, I will now stop with the ages) pulled into Sloterdijk Station, Mary's tummy was hurting. Maybe it was the fish & chips she'd brought onto the bus. It could definitely not be the baby, because she had not been pregnant for 12 months yet; it was only 8,5 months ago, there was still time.
+As the Flixbus with Joey (18, he had his birthday in November) and Mary (still 14, I will now stop with the ages) pulled into Sloterdijk Station, Mary's tummy was hurting. Maybe it was the fish & chips she'd brought onto the bus. It could definitely not be the baby, because she had not been pregnant for 12 months yet; it was only 8.5 months ago, there was still time.
 
 Arrived at Central Station, they quickly realized their mistake; this was no place to stay for the weekend. Disillusioned, Joey and Mary decided to rent a bicycle and head into town.
 
@@ -109,7 +109,7 @@ They decided to sit down. A bunch of bears at a table offered Joey a drink, flat
 
 After a while, Mary got bothered, and dragged Joey away from the terrace. They cycled on, past something called Spui, and along a canal. Mary saw a street sign: "Regular bar street" it seemed to say. She sighed in relief. A regular bar is all she wanted. "Hey look Joey, why don't we get a drink here and watch a football match?"
 
-They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary, annoyed, said: "I never want you to say that word again! It's forbidden from here on out!", so they went to Taboo. Instead of a football match, an episode of RuPaul's Drag Race was being displayed. A re-run from season 10. "Season 10?" Mary asked? If that's a re-run, then how many seasons have there been?
+They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary, annoyed, said: "I never want you to say that word again! It's forbidden from here on out!", so they went to Taboo. Instead of a football match, an episode of RuPaul's Drag Race was being displayed. A re-run from season 10. "Season 10?" Mary asked. "If that's a re-run, then how many seasons have there been?"
 
 > **❓ Question: 'T is which season?**
 >
@@ -146,7 +146,7 @@ She had a faint golden glow, and smelled of myrrh and frankincense. "Hey there h
 > **Scoring:** 500 if correct, 0 otherwise  
 > **Time limit:** 20 seconds
 
-"I was sitting at home when all of a sudden I noticed a star in the sky above the city center." What Penny had not realized that this was a kid from Osdorp setting off fireworks. Illegally, as The Netherlands had entered a fireworks ban.
+"I was sitting at home when all of a sudden I noticed a star in the sky above the city center." What Penny had not realized was that this was a kid from Osdorp setting off fireworks. Illegally, as The Netherlands had entered a fireworks ban.
 
 > **❓ Question: Cracker jacker**
 >
@@ -256,7 +256,7 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 >
 > **Image:** ![Herengracht](web/public/images/herengracht.jpg)
 
-Meanwhile, Mary sat down on a bench at the nearby Herengracht. "Gentleman's Canal" some nerdy meddling local told her it meant without her asking. Joey was nothing like a gentleman to her, she whispered to herself, as she started crying silently. Under her breath, she finally voiced what she had been holding in for 8,5 months: I wish I had never become pregnant at all. I don't want this baby!
+Meanwhile, Mary sat down on a bench at the nearby Herengracht. "Gentleman's Canal" some nerdy meddling local told her it meant without her asking. Joey was nothing like a gentleman to her, she whispered to herself, as she started crying silently. Under her breath, she finally voiced what she had been holding in for 8.5 months: I wish I had never become pregnant at all. I don't want this baby!
 
 Behind her, she heard a voice coming out of a window (Femke Halsema, audio met ondertitels in het Engels op het scherm).
 
@@ -264,9 +264,9 @@ Behind her, she heard a voice coming out of a window (Femke Halsema, audio met o
 >
 > **Image:** ![Christmas fairy](web/public/images/fairy.jpeg)
 
-"... de positie van vrouwen in Amsterd... wacht even hoor, ik hoor gehuil. Hee hallo jij daar, ik hoorde toevallig wat je tegen jezelf zei. Je bent in de steek gelaten door je man, terwijl je zwanger bent? Hoe durft ie. Het is ook eigenlijk maar ouderwets he, hoe vrouwen altijd de _burden_ van zwangerschap moeten dragen. Weet je wat? We doen het deze kerst eens anders." 
+"... de positie van vrouwen in Amsterd... wacht even hoor, ik hoor gehuil. Hé hallo jij daar, ik hoorde toevallig wat je tegen jezelf zei. Je bent in de steek gelaten door je man, terwijl je zwanger bent? Hoe durft-ie. Het is ook eigenlijk maar ouderwets hè, hoe vrouwen altijd de _burden_ van zwangerschap moeten dragen. Weet je wat? We doen het deze kerst eens anders." 
 
-The lady snaps her fingers. "Simsalabim!" Mary, who had not understood a single word of what this crazy lady had been saying to her, felt a strange sensation in her belly. The strain she felt went away, and she realized this lady had granted her her wish. She was free! Free of Joey, free of the imprisonment of bearing a child. With the clarity of having this weight lifted off her shoulder, she turned to the lady and said: "Thank you, thank you", and decided to go back to Manchester forthwith. There would always be another McDonald's assistant manager called Joey or whatever, she decided.
+The lady snaps her fingers. "Simsalabim!" Mary, who had not understood a single word of what this crazy lady had been saying to her, felt a strange sensation in her belly. The strain she felt went away, and she realized this lady had granted her her wish. She was free! Free of Joey, free of the imprisonment of bearing a child. With the clarity of having this weight lifted off her shoulders, she turned to the lady and said: "Thank you, thank you", and decided to go back to Manchester forthwith. There would always be another McDonald's assistant manager called Joey or whatever, she decided.
 
 ## Act 3 - Everything falls into place
 
@@ -318,29 +318,35 @@ He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon 
 >
 > It was quickly decided that the community would take in Joey and the baby. After all, there were already some who had put in their two (hundred million) cells. But: who's who?
 >
-> On your phone, drag the correct baby to the correct mothers, and connect the umbilical chord to the actual birth mother.
-
-
-Who   | Kid 1  | Kid 2   | Mother 1 | Mother 2 |
-------|--------|---------|----------|----------|
-Bas   | Otis   |         | Malou    | Suzanne  |
-Axel  | Lenny  | Moos    | Eva      |          |
-Guus  | Okkie  |         | Sven     | Sijben   |
-Joost | Nora   |         | Barbara  | Hotra    |
-Nico  | Elim   |         | Marloes  | Dyane    |
-
+> On your phone, drag the correct baby to the correct mothers, and connect the umbilical cord to the actual birth mother.
+>
+> **Short:** Drag each baby to the right mothers, then connect the umbilical cord to the birth mother.
+>
+> Who   | Child  | Parent 1 (birth) | Parent 2 |
+> ------|--------|------------------|----------|
+> Bas   | Otis   | Malou            | Suzanne  |
+> Guus  | Okkie  | Sijben           | Sven     |
+> Joost | Nora   | Barbara          | Hotra    |
+> Nico  | Elim   | Marloes          | Dyane    |
+> 
+> **Scoring:** 250 per correct family  
+> **Time limit:** 60 seconds
 
 ### Minigame - Ranking the stars
 
-Raising a baby is not a trivial task. Who should be Baby Cheeses' go to person for which life conundrum? Let's do RANKING OF THE STARS.
+Raising a baby is not a trivial task. Who should be Baby Cheeses' go-to person for which life conundrum? Let's do RANKING OF THE STARS.
 
 > **🖼️ Slide: Cheeses**
 >
-> **Image:** ![Cheeses](web/public/images/cheeses.jpg)
+> **Image:** ![Community](web/public/images/community.jpg)
 
-As it happened, everyone was gathered already for a random celebration dinner on December 27th. This had been a tradition, although there was not really anything to celebrate. As Joey entered the room, Penny noticed a stream of water emerging from between his legs. Damn, just in time baby, there's the baby! Joey was laid down on the board room table and Penny told him to start pushing.
+As it happened, everyone was gathered already for a random celebration dinner on December 27th. This had been a tradition, although there was not really anything to celebrate. As Joey entered the room, Penny noticed a stream of water emerging from between his legs. Damn, just in time baby, there's the baby! Joey was laid down on the boardroom table and Penny told him to start pushing.
 
 Meanwhile, dinner was nearing an end. There was a worry that the people who'd been tending to Joey and the baby would miss the cheese course. And it came to pass that exactly at the moment the baby emerged from Joey's womb, someone came into the room and asked: "Cheeses?". And thus, the baby was named Cheeses.
+
+> **🖼️ Slide: Cheeses**
+>
+> **Image:** ![Cheese platter](web/public/images/cheese-platter.jpg)
 
 From this day on, the community finally had something to celebrate on December 27th: the acceptance of Joey and baby Cheeses into their midst.
 

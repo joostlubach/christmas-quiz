@@ -14,7 +14,8 @@ export function newGroupPhotoStore(): GroupPhotoStore {
 }
 
 export interface GroupPhotoStatus {
-  state: 'generating' | 'ready' | 'failed';
+  // `review`: made, but not accepted on the phone yet; `ready`: accepted, on the big screen.
+  state: 'generating' | 'review' | 'failed' | 'ready';
   // Changes with every new image, so the big screen knows to reload it.
   version: number;
   startedAt: number;
