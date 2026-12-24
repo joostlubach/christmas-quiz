@@ -1,4 +1,5 @@
 import {
+  Avatar,
   HamLine,
   HostPlayerAnswer,
   HostRoomView,
@@ -51,18 +52,27 @@ export const api = {
   },
 
   getAvatars() {
-    return request<string[]>('/avatars');
+    return request<Avatar[]>('/avatars');
   },
 
-  // Only answered on localhost.
-  getJoinCode() {
-    return request<{ joinCode: string }>('/room/join-code');
+  addPlayer(hostToken: string, name: string, photo: Blob) {
+    return request<Avatar>(`/avatars?token=${encodeURIComponent(hostToken)}&name=${encodeURIComponent(name)}`, {
+      method: 'POST',
+      body: photo,
+      headers: { 'Content-Type': 'image/jpeg' },
+    });
   },
 
-  joinRoom(joinCode: string, name: string, avatar: string) {
+  removePlayer(hostToken: string, key: string) {
+    return request<void>(`/avatars/${encodeURIComponent(key)}?token=${encodeURIComponent(hostToken)}`, {
+      method: 'DELETE',
+    });
+  },
+
+  joinRoom(name: string, avatar: string) {
     return request<{ playerId: string; playerToken: string }>('/room/join', {
       method: 'POST',
-      body: JSON.stringify({ joinCode, name, avatar }),
+      body: JSON.stringify({ name, avatar }),
     });
   },
 

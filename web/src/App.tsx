@@ -14,7 +14,6 @@ export default function App() {
       <Route path="/host" element={<HostPage />} />
       <Route path="/runthrough/:slide?" element={<RunthroughPage />} />
       <Route path="/play" element={<PlayerPage />} />
-      <Route path="/play/:joinCode" element={<PlayerPage />} />
       <Route path="/questions" element={<QuestionsPage />} />
       <Route path="/photo" element={<PhotoPage />} />
       <Route path="*" element={<NotFoundPage />} />

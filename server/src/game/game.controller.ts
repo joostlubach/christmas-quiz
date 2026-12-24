@@ -1,6 +1,6 @@
-import { Body, Controller, ForbiddenException, Get, Post, Query, Req } from '@nestjs/common';
-import { Request } from 'express';
-import { isLocalHost } from './local-host';
+import { BadRequestException, Body, Controller, Get, Inject, Post, Query } from '@nestjs/common';
+import { AVATAR_KEYS } from './avatars';
+import { EXTRA_PLAYERS, ExtraPlayersStore } from './extra-players.store';
 import { HostRoutes } from './host-routes';
 import { GAME } from './game.tokens';
 import { JoinRoomDto } from './dto/join-room.dto';
@@ -11,22 +11,18 @@ import { ReactDto } from './dto/react.dto';
 // these routes take a room identifier.
 @Controller('room')
 export class GameController extends HostRoutes(GAME) {
+  @Inject(EXTRA_PLAYERS) private readonly extras!: ExtraPlayersStore;
+
   @Post()
   createRoom(@Query('runthrough') runthrough?: string) {
     return this.game.createRoom(runthrough === '1');
   }
 
-  // Lets a bare /play on localhost join the current room without scanning
-  // the QR code. Deployed, the Host header is never a local address.
-  @Get('join-code')
-  getJoinCode(@Req() req: Request) {
-    if (!isLocalHost(req.hostname)) throw new ForbiddenException();
-    return this.game.getJoinCode();
-  }
-
   @Post('join')
-  join(@Body() dto: JoinRoomDto) {
-    return this.game.joinRoom(dto.joinCode, dto.name, dto.avatar);
+  async join(@Body() dto: JoinRoomDto) {
+    const known = AVATAR_KEYS.includes(dto.avatar) || (await this.extras.list()).some(({ key }) => key === dto.avatar);
+    if (!known) throw new BadRequestException('Pick someone from the list');
+    return this.game.joinRoom(dto.name, dto.avatar);
   }
 
   @Get('state')

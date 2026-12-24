@@ -354,4 +354,5 @@ DECORATIONS_ABOVE = [
     ('star', 590, 640, 46, 20),
 ]
 
-main()
+if __name__ == '__main__':
+    main()

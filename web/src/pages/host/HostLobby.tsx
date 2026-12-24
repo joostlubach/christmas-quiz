@@ -1,15 +1,27 @@
 import { HostRoomView } from '../../types';
+import { Collage } from '../../components/Collage';
 import { JoinQrCode } from '../../components/JoinQrCode';
 import { avatarSrc } from '../../avatar';
 import { audio } from '../../audio';
+import { AddPlayer } from './AddPlayer';
 import { t } from '../../texts';
 
-export function HostLobby({ view, onStart }: { view: HostRoomView; onStart: () => void }) {
+export function HostLobby({
+  view,
+  hostToken,
+  onStart,
+}: {
+  view: HostRoomView;
+  hostToken: string;
+  onStart: () => void;
+}) {
   return (
-    <div className="page">
-      <h1 className="title">{t('host.lobby.title')}</h1>
-      <JoinQrCode joinCode={view.joinCode} />
-      <div className="card">
+    <div className="page lobby">
+      <Collage />
+      <div className="card lobby-join">
+        <JoinQrCode />
+      </div>
+      <div className="card lobby-guests">
         <h2>{t('host.lobby.playersJoined', { count: view.playerCount })}</h2>
         <div className="lobby-players">
           {view.players.map((p) => (
@@ -19,9 +31,10 @@ export function HostLobby({ view, onStart }: { view: HostRoomView; onStart: () =
             </div>
           ))}
         </div>
+        <AddPlayer hostToken={hostToken} />
       </div>
       <button
-        className="btn btn-primary btn-lg"
+        className="btn btn-gold btn-lg"
         disabled={view.playerCount === 0 && !view.runthrough}
         onClick={() => {
           audio.stop('background');

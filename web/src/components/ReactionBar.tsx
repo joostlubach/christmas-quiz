@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { api } from '../api';
 import { useTextInputFocused } from '../hooks/useTextInputFocused';
-import { ReactionPhase, REACTIONS } from '../reactions';
+import { GameMode } from '../gameMode';
+import { REACTIONS } from '../reactions';
 import { ReactionKind } from '../types';
 
 const COOLDOWN_MS = 1200;
@@ -10,17 +11,18 @@ const COOLDOWN_MS = 1200;
 export function ReactionBar({
   playerId,
   playerToken,
-  phase,
+  mode,
 }: {
   playerId: string;
   playerToken: string;
-  phase: ReactionPhase;
+  mode: GameMode;
 }) {
   const [coolingDown, setCoolingDown] = useState(false);
+  const disabled = coolingDown || mode === 'story';
   const keyboardShown = useTextInputFocused();
 
   const react = (kind: ReactionKind) => {
-    if (coolingDown) return;
+    if (disabled) return;
     setCoolingDown(true);
     setTimeout(() => setCoolingDown(false), COOLDOWN_MS);
     api.react(playerId, playerToken, kind).catch(() => {});
@@ -30,8 +32,8 @@ export function ReactionBar({
 
   return (
     <div className="reaction-bar">
-      {REACTIONS.filter((r) => !r.phases || r.phases.includes(phase)).map((r) => (
-        <button key={r.kind} className="reaction-btn" disabled={coolingDown} onClick={() => react(r.kind)}>
+      {REACTIONS.filter((r) => !r.modes || r.modes.includes(mode)).map((r) => (
+        <button key={r.kind} className="reaction-btn" disabled={disabled} onClick={() => react(r.kind)}>
           <span className="reaction-emoji">{r.emoji}</span>
           {r.label}
         </button>

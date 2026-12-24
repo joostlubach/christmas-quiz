@@ -1,4 +1,4 @@
-import { AVATAR_KEYS } from './avatars';
+import { AVATAR_KEYS, avatarName } from './avatars';
 import { countCorrectFloors, isCorrectOption, newToken, rankOptions, scoreCount, scoreDistance, scoreEstimate, scoreForAnswer, scoreRank } from './room.util';
 import { AnswerEntry } from '../storage/room-parts';
 import { countCorrectPrices, priceOptions } from './price-map';
@@ -17,7 +17,7 @@ export function addNpcs(room: Room): Player[] {
     const npc: Player = {
       id,
       token: newToken(),
-      name: avatar.charAt(0).toUpperCase() + avatar.slice(1),
+      name: avatarName(avatar),
       avatar,
       score: 0,
       joinedAt: Date.now(),

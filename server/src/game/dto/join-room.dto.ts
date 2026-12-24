@@ -1,14 +1,11 @@
-import { IsIn, IsString, Length } from 'class-validator';
-import { AVATAR_KEYS } from '../avatars';
+import { IsString, Length } from 'class-validator';
 
 export class JoinRoomDto {
-  @IsString()
-  joinCode!: string;
-
   @IsString()
   @Length(1, 24)
   name!: string;
 
-  @IsIn(AVATAR_KEYS)
+  // Checked against the list in GameController.
+  @IsString()
   avatar!: string;
 }

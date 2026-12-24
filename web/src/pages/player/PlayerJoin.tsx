@@ -1,33 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { api } from '../../api';
-import { avatarName, avatarSrc } from '../../avatar';
+import { avatarSrc } from '../../avatar';
+import { usePolling } from '../../hooks/usePolling';
 import { t } from '../../texts';
 
 export function PlayerJoin({
-  joinCode,
   onJoined,
 }: {
-  joinCode: string;
   onJoined: (playerId: string, playerToken: string) => void;
 }) {
-  const [avatars, setAvatars] = useState<string[] | null>(null);
+  // Polled, for players the host adds in the meantime.
+  const { data: avatars, error: loadError } = usePolling(api.getAvatars, 3000, true);
   const [selected, setSelected] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    api.getAvatars().then(setAvatars, (err) => setError((err as Error).message));
-  }, []);
-
   const join = async () => {
-    if (!selected) {
+    const avatar = avatars?.find(({ key }) => key === selected);
+    if (!avatar) {
       setError(t('player.join.pickAvatarFirst'));
       return;
     }
     setLoading(true);
     setError(null);
     try {
-      const { playerId, playerToken } = await api.joinRoom(joinCode, avatarName(selected), selected);
+      const { playerId, playerToken } = await api.joinRoom(avatar.name, avatar.key);
       onJoined(playerId, playerToken);
     } catch (err) {
       setError((err as Error).message);
@@ -44,21 +41,22 @@ export function PlayerJoin({
           <p className="hint">{t('common.loading')}</p>
         ) : (
           <div className="avatar-grid">
-            {avatars.map((key) => (
+            {avatars.map(({ key, name }) => (
               <button
                 key={key}
                 className={`avatar-option ${selected === key ? 'selected' : ''}`}
                 onClick={() => setSelected(key)}
               >
                 <img src={avatarSrc(key)} alt="" className="avatar-img" />
-                <span>{avatarName(key)}</span>
+                <span>{name}</span>
               </button>
             ))}
           </div>
         )}
-        <button className="btn btn-primary btn-lg" disabled={loading || !selected} onClick={join}>
+        <button className="btn btn-gold btn-lg" disabled={loading || !selected} onClick={join}>
           {t('player.join.join')}
         </button>
+        {!avatars && loadError && <p className="error-text">{loadError.message}</p>}
         {error && <p className="error-text">{error}</p>}
       </div>
     </div>

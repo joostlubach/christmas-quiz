@@ -405,7 +405,7 @@ export interface Player {
   npc?: boolean;
 }
 
-export const REACTION_KINDS = ['hohoho', 'sleigh', 'jingle', 'snow', 'humbug', 'elf', 'merry'] as const;
+export const REACTION_KINDS = ['hohoho', 'jingle', 'bells', 'organ', 'merry'] as const;
 export type ReactionKind = (typeof REACTION_KINDS)[number];
 
 // A player's reaction, shown and heard on the big screen for a moment.
@@ -428,8 +428,6 @@ export interface LeaderboardEntry {
 // Only one of these ever exists at a time -- a single reunion, played once.
 export interface Room {
   hostToken: string;
-  // Part of the join URL behind the lobby's QR code; nobody can join without it.
-  joinCode: string;
   status: RoomStatus;
   questions: Question[];
   currentQuestionIndex: number;
@@ -488,7 +486,6 @@ export type AfterReveal = 'story' | 'leaderboard' | 'intro' | 'finale';
 
 export interface HostRoomView {
   status: RoomStatus;
-  joinCode: string;
   currentQuestionIndex: number;
   totalQuestions: number;
   questionStartedAt: number | null;
@@ -550,6 +547,8 @@ export interface PlayerRoomView {
   totalQuestions: number;
   questionStartedAt: number | null;
   question: PlayerQuestionView | null;
+  // Only at the question's results: the question with its right answer.
+  revealedQuestion: HostQuestionView | null;
   hasAnswered: boolean;
   // An open_answer question that the host hasn't given the right answer for yet.
   awaitingGrading: boolean;

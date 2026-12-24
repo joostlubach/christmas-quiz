@@ -1,23 +1,20 @@
 import { audio } from './audio';
+import { GameMode } from './gameMode';
 import { ReactionKind } from './types';
 import { t } from './texts';
 
-export type ReactionPhase = 'lobby' | 'game' | 'final';
-
-// `phases` limits where a reaction is offered; without it, it's always there.
+// `modes` limits where a reaction is offered; without it, it's always there.
 export const REACTIONS: {
   kind: ReactionKind;
   emoji: string;
   label: string;
   callout: string;
-  phases?: ReactionPhase[];
+  modes?: GameMode[];
 }[] = [
-  reaction('sleigh', '🛷', ['lobby']),
   reaction('hohoho', '🎅'),
-  reaction('jingle', '🔔', ['lobby']),
-  reaction('snow', '❄️', ['game', 'final']),
-  reaction('humbug', '😤', ['game', 'final']),
-  reaction('elf', '🧝'),
+  reaction('jingle', '🛷'),
+  reaction('bells', '🔔'),
+  reaction('organ', '⛪'),
   reaction('merry', '🎄', ['final']),
 ];
 
@@ -26,24 +23,17 @@ export function reactionInfo(kind: ReactionKind) {
 }
 
 // Label and callout wording lives in texts.yaml under `reactions`.
-function reaction(kind: ReactionKind, emoji: string, phases?: ReactionPhase[]) {
-  return { kind, emoji, label: t(`reactions.${kind}.label`), callout: t(`reactions.${kind}.callout`), phases };
+function reaction(kind: ReactionKind, emoji: string, modes?: GameMode[]) {
+  return { kind, emoji, label: t(`reactions.${kind}.label`), callout: t(`reactions.${kind}.callout`), modes };
 }
 
-// Each reaction is spoken by the big screen's voice, unless it has sound files
-// here: drop an mp3 in web/public/audio/ and list it to use that instead.
 // Several files are taken in turn, so the same one never plays twice in a row.
-const SOUND_URLS: Partial<Record<ReactionKind, string[]>> = {};
-
-// What the voice says, and how: pitch 0-2 (1 is normal), rate 0.1-10 (1 is normal).
-const VOICES: Record<ReactionKind, { say: string[]; pitch: number; rate: number }> = {
-  hohoho: { say: ['Ho ho ho!', 'Ho! Ho! Ho! Merry Christmas!'], pitch: 0.1, rate: 0.7 },
-  sleigh: { say: ['On Dasher! On Dancer! Let\'s go!'], pitch: 1, rate: 1.2 },
-  jingle: { say: ['Jingle bells, jingle bells, jingle all the way!'], pitch: 1.4, rate: 1.1 },
-  snow: { say: ['Let it snow! Let it snow! Let it snow!'], pitch: 1.2, rate: 1 },
-  humbug: { say: ['Bah! Humbug!', 'Oh, humbug!'], pitch: 0.4, rate: 0.8 },
-  elf: { say: ['Hee hee hee!', 'Tinkle tinkle, toys toys toys!'], pitch: 2, rate: 1.6 },
-  merry: { say: ['Merry Christmas, everyone!'], pitch: 1, rate: 1 },
+const SOUND_URLS: Record<ReactionKind, string[]> = {
+  hohoho: ['/audio/hohoho-1.mp3', '/audio/hohoho-2.mp3', '/audio/hohoho-3.mp3'],
+  jingle: ['/audio/sleigh-bells.mp3'],
+  bells: ['/audio/church-bell-1.mp3', '/audio/church-bell-2.mp3', '/audio/church-bell-3.mp3', '/audio/church-bell-4.mp3'],
+  organ: ['/audio/organ-deck-the-halls.mp3', '/audio/organ-o-tannenbaum.mp3'],
+  merry: ['/audio/merry-christmas.mp3'],
 };
 
 export function playReaction(kind: ReactionKind) {
@@ -52,29 +42,16 @@ export function playReaction(kind: ReactionKind) {
   turns.set(kind, turn + 1);
 
   const urls = SOUND_URLS[kind];
-  if (urls?.length) {
-    const el = soundElement(urls[turn % urls.length]);
-    // Still playing for an earlier reaction: overlap with a copy rather than cut it off.
-    const player = el.paused || el.ended ? el : (el.cloneNode() as HTMLAudioElement);
-    player.currentTime = 0;
-    player.play().catch(() => {});
-    return;
-  }
-
-  if (!('speechSynthesis' in window)) return;
-  const voice = VOICES[kind];
-  const utterance = new SpeechSynthesisUtterance(voice.say[turn % voice.say.length]);
-  utterance.pitch = voice.pitch;
-  utterance.rate = voice.rate;
-  utterance.lang = 'en-US';
-  window.speechSynthesis.speak(utterance);
+  const el = soundElement(urls[turn % urls.length]);
+  // Still playing for an earlier reaction: overlap with a copy rather than cut it off.
+  const player = el.paused || el.ended ? el : (el.cloneNode() as HTMLAudioElement);
+  player.currentTime = 0;
+  player.play().catch(() => {});
 }
 
 // Called when the big screen opens, so reactions sound the moment they come in.
 export function preloadReactionSounds() {
   Object.values(SOUND_URLS).flat().forEach(soundElement);
-  // Some browsers load their voices lazily.
-  if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
 }
 
 const turns = new Map<ReactionKind, number>();

@@ -13,34 +13,51 @@ hotels:
       caption: Joey (17) and Mary (14)
     - /images/internet-cafe.jpg # Looking for a hotel on booking.com
 
+genAi:
+  before:
+    - /images/claude.jpg # They turn to Claude for alternatives
+
 bikeParking:
   before:
     - /images/bike-parking.jpg # Claude suggests the fietsenstalling
+  after:
+    - /images/bike-parking.jpg # Bike parking (repeated)
 
 bikeRental:
   before:
     - /images/coach.jpg # The Flixbus pulls into Sloterdijk
-    - /images/bike-parking.jpg # No place to stay; they rent a bike
 
 dragRace:
   before:
     - /images/prik.jpeg # PRIK, the bears and the cosmopolitan
     - /images/reguliers.jpeg # Reguliersdwarsstraat: Exit, Taboo and Drag Race
+  after:
+    - /images/reguliers.jpeg # Reguliersdwarsstraat (repeated)
 
 postalCode:
   before:
     - /images/penny-wise.jpeg # Penny Wise from East
+  after:
+    - /images/penny-wise.jpeg # Penny Wise (repeated)
+
+fireworks:
+  after:
+    - /images/penny-wise.jpeg # Penny Wise (repeated)
+
+whoDied:
+  after:
+    - /images/penny-wise.jpeg # Penny Wise (repeated)
 
 directions:
   after:
     - /images/herengracht.jpg # Mary on the bench at the Herengracht
     - /images/fairy.jpeg # Fairy Halsema: "Simsalabim!"
-    - /images/herengracht.jpg # Mary is free, back to Manchester
 
 church:
   before:
     - /images/church.jpg # Joey enters Church
   after:
+    - /images/church.jpg # Church (repeated)
     - /images/hammock.jpg # The hammock, "Simsalabim!", the baby
     - /images/penny-wise.jpeg # Penny and the chosen family
     - /images/cheeses.jpg # The birth of Cheeses (and Mary klysma)

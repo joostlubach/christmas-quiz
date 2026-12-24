@@ -572,7 +572,7 @@ export interface HostGuess {
   pointsAwarded: number;
 }
 
-export type ReactionKind = 'hohoho' | 'sleigh' | 'jingle' | 'snow' | 'humbug' | 'elf' | 'merry';
+export type ReactionKind = 'hohoho' | 'jingle' | 'bells' | 'organ' | 'merry';
 
 export interface Reaction {
   id: string;
@@ -619,7 +619,6 @@ export type RulingPick = 'answerFrom' | 'rival' | 'nobody';
 
 export interface HostRoomView {
   status: RoomStatus;
-  joinCode: string;
   currentQuestionIndex: number;
   totalQuestions: number;
   questionStartedAt: number | null;
@@ -859,26 +858,27 @@ export interface HostAnswer {
   };
 }
 
-export interface PlayerLastResult {
-  value: number;
-  answeredAtMs: number;
-  correct: boolean;
-  pointsAwarded: number;
-}
-
 export interface PlayerRoomView {
   status: RoomStatus;
   currentQuestionIndex: number;
   totalQuestions: number;
   questionStartedAt: number | null;
   question: PlayerQuestionView | null;
+  // Only at the question's results: the question with its right answer.
+  revealedQuestion: HostQuestionView | null;
   hasAnswered: boolean;
   awaitingGrading: boolean;
-  lastResult: PlayerLastResult | null;
+  lastResult: HostAnswer | null;
   // The player's own avatar key.
   avatar: string;
   correctValue: number | null;
   score: number;
   rank: number;
   playerCount: number;
+}
+
+// Someone players can join as.
+export interface Avatar {
+  key: string;
+  name: string;
 }

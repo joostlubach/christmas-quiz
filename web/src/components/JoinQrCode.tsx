@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
+import { joinUrl } from '../joinUrl';
 import { t } from '../texts';
-
-function joinUrl(joinCode: string) {
-  return `${window.location.origin}/play/${joinCode}`;
-}
 
 function useQrDataUrl(url: string): string | null {
   const [qr, setQr] = useState<string | null>(null);
@@ -16,8 +13,8 @@ function useQrDataUrl(url: string): string | null {
   return qr;
 }
 
-export function JoinQrCode({ joinCode }: { joinCode: string }) {
-  const url = joinUrl(joinCode);
+export function JoinQrCode() {
+  const url = joinUrl();
   const qr = useQrDataUrl(url);
 
   return (
@@ -38,13 +35,12 @@ export function JoinQrCode({ joinCode }: { joinCode: string }) {
 
 // Small corner version for during the game, so latecomers can still join
 // (they just start at zero points).
-export function JoinQrCorner({ joinCode }: { joinCode: string }) {
-  const qr = useQrDataUrl(joinUrl(joinCode));
+export function JoinQrCorner() {
+  const qr = useQrDataUrl(joinUrl());
   if (!qr) return null;
   return (
     <div className="join-qr-corner">
       <img src={qr} alt={t('host.lobby.scanToJoin')} width={96} height={96} />
-      <div className="join-qr-corner-code">{joinCode}</div>
     </div>
   );
 }

@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { api, isStaleSession } from '../api';
-import { isLocalHost } from '../localHost';
 import { keepAudioUnlocked } from '../audioSequencer';
 import { preloadDragSounds } from '../components/DragCanvas';
 import { HamLine, MultiSelectAnswer, SketchAnswer, TextAnswer, TextsAnswer, PinAnswer, TraceAnswer, FloorsAnswer } from '../types';
 import { usePolling } from '../hooks/usePolling';
 import { audio } from '../audio';
+import { gameMode } from '../gameMode';
 import { MuteToggle } from '../components/MuteToggle';
 import { ReactionBar } from '../components/ReactionBar';
 import { PlayerJoin } from './player/PlayerJoin';
 import { PlayerLobby } from './player/PlayerLobby';
 import { PlayerLookUp } from './player/PlayerLookUp';
+import { PlayerReveal } from './player/PlayerReveal';
 import { PlayerQuestion } from './player/PlayerQuestion';
 import { t } from '../texts';
 
@@ -21,12 +21,8 @@ interface Session {
 }
 
 const STORAGE_KEY = 'xmas_player';
-const JOIN_CODE_POLL_MS = 2000;
 
 export function PlayerPage() {
-  const { joinCode: urlJoinCode } = useParams();
-  const [localJoinCode, setLocalJoinCode] = useState<string | null>(null);
-  const joinCode = urlJoinCode ?? localJoinCode;
   const [session, setSession] = useState<Session | null>(() => {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? JSON.parse(raw) : null;
@@ -51,15 +47,6 @@ export function PlayerPage() {
     audio.preloadMusic('fidatidime', 'died');
     audio.preload('coin');
   }, []);
-
-  // Keeps checking, so it picks up a room created (or restarted) after this page opened.
-  useEffect(() => {
-    if (urlJoinCode || session || !isLocalHost(window.location.hostname)) return;
-    const check = () => api.getJoinCode().then(({ joinCode }) => setLocalJoinCode(joinCode), () => setLocalJoinCode(null));
-    check();
-    const id = setInterval(check, JOIN_CODE_POLL_MS);
-    return () => clearInterval(id);
-  }, [urlJoinCode, session]);
 
   useEffect(() => {
     if (isStaleSession(error)) {
@@ -90,27 +77,22 @@ export function PlayerPage() {
       {session && !view ? (
         <div className="page">{t('common.loading')}</div>
       ) : !session || !view ? (
-        joinCode ? (
-          <PlayerJoin joinCode={joinCode} onJoined={handleJoined} />
-        ) : (
-          <div className="page">
-            <h1 className="title">{t('player.scan.title')}</h1>
-            <p className="subtitle">{t('player.scan.subtitle')}</p>
-          </div>
-        )
+        <PlayerJoin onJoined={handleJoined} />
       ) : (
         <div className="with-reaction-bar">
           {view.status === 'lobby' ? (
             <PlayerLobby view={view} />
           ) : view.status === 'question' ? (
             <PlayerQuestion view={view} onAnswer={answer} />
+          ) : view.status === 'reveal' && view.revealedQuestion && !view.awaitingGrading ? (
+            <PlayerReveal view={view} question={view.revealedQuestion} />
           ) : (
             <PlayerLookUp />
           )}
           <ReactionBar
             playerId={session.playerId}
             playerToken={session.playerToken}
-            phase={view.status === 'lobby' ? 'lobby' : view.status === 'ended' ? 'final' : 'game'}
+            mode={gameMode(view.status)}
           />
         </div>
       )}

@@ -9,9 +9,9 @@
 
 I'd like to introduce you to Joey (17) and Mary (14) from Manchester.
 
-And it came to pass in those days that Joey (17) had gotten knocked u... oh wait no, now I'm accidentally skipping to the end. That Mary had gotten knocked up. And as was tradition in Manchester (and, by the way, in _lots_ of other places in the world too), they then had to get married.
+And it came to pass in those days that Joey (17) had gotten knocked u... oh wait, that _Mary_ (14) had gotten knocked up in a drunken stupor in some stable or another. And as was tradition in the city of Manchester, this then meant that they had to get married.
 
-And as was also customary in Manchester, especially among the chavs, which is what Joey (17) and Mary (14) were, they would hold their stag & doe party in Amsterdam. What did the people of Amsterdam think of that? Nobody knew. And nobody cared either.
+And as was also customary in the city of Manchester, especially among the chavs, of which Joey (17) and Mary (14) hailed, they would have a Stag & Doe party in Amsterdam. What did the people of Amsterdam think of that? Nobody knew. And nobody cared either.
 
 > **🖼️ Slide: Internet cafe**
 >
@@ -36,6 +36,10 @@ To prepare for their Stag & Doe Party, Joey (17) and Mary (14) decided to head o
 >
 > **Scoring:** 200 points for a correct match  
 > **Time limit:** 45 seconds
+
+> **🖼️ Slide: Claude**
+>
+> **Image:** ![Claude](web/public/images/claude.jpg)
 
 This was all too expensive for them. Sure, Joey (17) had just been promoted to assistant manager at McDonald's, but even with his grandiose salary, they could not afford any of these hotels in Amsterdam. So they turned to Claude for alternatives.
 
@@ -103,7 +107,7 @@ Arrived at Central Station, they quickly realized their mistake; this was no pla
 
 As they cycled through Spuistraat, Mary noticed a pinkly lit terrace: hey, look "PRIK", she remarked. Joey was offended: "why are you calling me a prick?" The first cracks in their relationship started to appear. 
 
-They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. One bear said: "Beer? No beer!" And gave him an cosmopolitan instead. It was the best drink he'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
+They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. One bear said: "Beer? No beer!" And gave him a cosmopolitan instead. It was the best drink he'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
 
 > **🖼️ Slide: Reguliersdwarsstraat**
 >
@@ -111,7 +115,7 @@ They decided to sit down. A bunch of bears at a table offered Joey a drink, flat
 
 After a while, Mary got bothered, and dragged Joey away from the terrace. They cycled on, past something called Spui, and along a canal. Mary saw a street sign: "Regular bar street" it seemed to say. She sighed in relief. A regular bar is all she wanted. "Hey look Joey, why don't we get a drink here and watch a football match?"
 
-They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary, annoyed, said: "I never want you to say that word again! It's forbidden from here on out!", so they went to Taboo. Instead of a football match, an episode of RuPaul's Drag Race was being displayed. A re-run from season 10. "Season 10?" Mary asked? If that's a re-run, then how many seasons have their been?
+They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary, annoyed, said: "I never want you to say that word again! It's forbidden from here on out!", so they went to Taboo. Instead of a football match, an episode of RuPaul's Drag Race was being displayed. A re-run from season 10. "Season 10?" Mary asked? If that's a re-run, then how many seasons have there been?
 
 > **❓ Question: Lipsync for your life**
 >
@@ -132,7 +136,7 @@ Next to Joey, a drag queen suddenly emerged.
 >
 > **Image:** ![Penny Wise](web/public/images/penny-wise.jpeg)
 
-She had a faint golden glow, and smelled of mhyrr and frankincense. "Hey there handsome, my name is Penelope the Wise, but you may call me Penny Wise. I'm from East." Joey was confused. "East what?". "Just East. You know: Tropical Museum, Brave Market, Indonesian Neighborhood, Water Grave's Lake. East!"
+She had a faint golden glow, and smelled of myrrh and frankincense. "Hey there handsome, my name is Penelope the Wise, but you may call me Penny Wise. I'm from East." Joey was confused. "East what?". "Just East. You know: Tropical Museum, Brave Market, Indonesian Neighborhood, Water Grave's Lake. East!"
 
 > **❓ Question: Just East**
 >
@@ -166,7 +170,7 @@ She had a faint golden glow, and smelled of mhyrr and frankincense. "Hey there h
 > **Scoring:** 200 for each correct answer  
 > **Time limit:** 40 seconds
 
-"The star signalled me to come here. To meet you!", Penny continued. "I just heard your row. That doesnt't sound all too good, you okay hun? Who died?"
+"The star signalled me to come here. To meet you!", Penny continued. "I just heard your row. That doesn't sound all too good, you okay hun? Who died?"
 
 > **❓ Question: Who died?**
 >

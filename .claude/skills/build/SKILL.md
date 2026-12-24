@@ -9,7 +9,7 @@ description: Update the quiz app to match script.md (questions, wording, scoring
 
 ## Script format
 
-1. `## Act N - Title`: an act. It maps to a category in `server/src/game/categories.ts` (`actN`, title `Act N · Title`).
+1. `## Act N - Title`: an act. It maps to a category in `server/src/game/categories.ts` (`actN`, title just `Act N`; the rest of the heading is only for the script PDF).
 2. A slide is a blockquote starting with `> **🖼️ Slide: <name>**`, followed by `> **Image:** ![<name>](web/public/images/<file>)`.
 3. A question is a blockquote starting with `> **❓ Question: <title>**`, containing, in order:
    1. The long prompt: the opening paragraphs, read aloud and shown on the big screen.
@@ -31,7 +31,8 @@ description: Update the quiz app to match script.md (questions, wording, scoring
    2. Slides after the last question of an act, before the next `##` act heading, go under `after` of that question.
    3. Paths are `/images/<file>`, with the slide name as a comment. A slide with a `**Caption:**` becomes `- image: /images/<file>` with `caption: <caption>`.
    4. Slides that come after a question that isn't specced out go to the next specced-out question.
-4. `server/src/game/categories.ts`: act titles.
+   5. Every question is followed by a slide. If the script has no slide directly after a question (before any spoken text), repeat the last slide before that question as the first item of its `after`, with `(repeated)` in the comment. Do this only in `story.yaml`, never in `script.md`. Drop the repeat once the script has a slide of its own there.
+4. `server/src/game/categories.ts`: act titles (`Act N` only).
 
 ## Steps
 

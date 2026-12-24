@@ -12,7 +12,7 @@ A Kahoot-style live quiz for Christmas (forked from the Perugia reunion quiz): o
 ## Pages
 
 1. `/host`: the big screen (TV) that drives the game.
-2. `/play`: players join here on their phones, through the QR code.
+2. `/play`: players join here on their phones, through the QR code or by typing the address.
 3. `/runthrough/<slide>`: every slide on its own, as the big screen shows it, to check them. Browse with the arrow keys. Results and standings come from made-up NPC answers; there's no room and nothing is stored.
 4. `/questions`: try every question on your own phone, without a room.
 5. `/photo`: take the group photo with your phone. Gemini adds Penny Wise, baby Cheeses and Fairy Halsema, and the last photo slide shows the result. Needs `GEMINI_API_KEY` (locally in `.env` at the repo root, deployed in Vercel's environment variables); `GEMINI_IMAGE_MODEL` overrides the model.
@@ -21,8 +21,8 @@ Any other address shows a 404 page.
 
 ## How it works
 
-- Host creates a room from `/host`, gets a 5-letter code + QR code, shows it on the TV.
-- Players go to `/play` on their phones, enter the code + their name.
+- Host creates a room from `/host`, which shows a QR code for `/play` on the TV.
+- Players go to `/play` on their phones, pick who they are.
 - Host clicks through: Start → (question countdown, auto-reveals when time's up or host clicks early) → Reveal → Leaderboard → next question → ... → Final results/podium.
 - Sync between host and players is done by polling (every ~1–1.2s), not WebSockets — this keeps it fully compatible with Vercel serverless functions, at the cost of ~1s of latency, which is unnoticeable for this kind of game.
 - Only "multiple choice / single correct answer" questions are supported for now, matching what you asked for. The types (`server/src/game/types.ts`) are structured so more question types can be added later.

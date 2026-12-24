@@ -36,6 +36,17 @@ host:
     playersJoined: "{count} players joined"
     playersJoined_one: "{count} player joined"
     start: "🛷 Let's go!"
+    # For guests who aren't on the list yet.
+    addPlayer:
+      open: "➕ Add a player"
+      hint: "They can then pick themselves on their phone."
+      name: "Name"
+      pickPhoto: "📷 Choose photo"
+      changePhoto: "📷 Other photo"
+      badPhoto: "That photo couldn't be read. Try a JPG or PNG."
+      add: "Add"
+      close: "Close"
+      remove: "Remove {name}"
 
   category:
     next: "Let's go! ▶"
@@ -157,10 +168,6 @@ runthrough:
   missing: "There's no slide with that number."
 
 player:
-  scan:
-    title: "Scan to join 📷"
-    subtitle: "Scan the QR code on the big screen to join the quiz."
-
   join:
     title: "Who are you? 🎊"
     join: "🛷 Let's go!"
@@ -179,6 +186,22 @@ player:
   question:
     answeredTitle: "Answer sent! ✅"
     answeredSubtitle: "Waiting for everyone else..."
+
+  # The results of a question.
+  reveal:
+    correct: "Correct! 🎉"
+    # Not entirely right, but good for some points.
+    almost: "Almost! 👌"
+    wrong: "Wrong! 🙈"
+    noAnswer: "No answer! ⏰"
+    # For whoever's own answer is the right one (or its rival).
+    ownAnswer: "This one was up to you 😏"
+    points: "+{points} points"
+    penalty: "{points} points 😈"
+    noPoints: "No points"
+    totalScore: "Your score: {score}"
+    yourAnswer: "Your answer"
+    rightAnswer: "The right answer"
 
 # The answer controls on phones (also used on the /questions page).
 boards:
@@ -246,24 +269,18 @@ boards:
 
 # Soundboard: `label` is the button on phones, `callout` the speech bubble on the big screen.
 reactions:
-  sleigh:
-    label: "Let's go!"
-    callout: "On Dasher, on Dancer!"
   hohoho:
     label: "Ho ho ho!"
     callout: "Ho ho ho!"
   jingle:
     label: "Jingle!"
     callout: "Jingle bells, jingle bells!"
-  snow:
-    label: "Let it snow"
-    callout: "Let it snow!"
-  humbug:
-    label: "Humbug!"
-    callout: "Bah, humbug!"
-  elf:
-    label: "Hee hee"
-    callout: "Hee hee hee!"
+  bells:
+    label: "Ding dong"
+    callout: "Ding dong 🔔"
+  organ:
+    label: "Organ"
+    callout: "Organ 🎶"
   merry:
     label: "Merry Xmas!"
     callout: "Merry Christmas!"

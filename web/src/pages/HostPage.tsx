@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, isStaleSession } from '../api'
 import { audio } from '../audio'
+import { gameMode } from '../gameMode'
 import { preloadReactionSounds } from '../reactions'
 import { MuteToggle } from '../components/MuteToggle'
 import { JoinQrCorner } from '../components/JoinQrCode'
@@ -29,12 +30,18 @@ const RESTART_KEY = 'xmas_host_restart';
 const RUNTHROUGH = 'runthrough';
 // The final-lap music announces the start of this many closing questions.
 const FINAL_LAP_QUESTIONS = 1;
-// Kept well under the lobby tarantella so it stays in the background.
+const LOBBY_MUSIC_VOLUME = 0.6;
+// Kept well under the lobby music so it stays in the background.
 const QUIZ_MUSIC_VOLUME = 0.2;
 // The screens that belong to the current question's category (for its backdrop).
 const IN_CATEGORY: string[] = ['category', 'story', 'intro', 'question', 'reveal'];
 
 export function HostPage() {
+  const [round, setRound] = useState(0);
+  return <HostRoom key={round} onRestart={() => setRound((r) => r + 1)} />;
+}
+
+function HostRoom({ onRestart }: { onRestart: () => void }) {
   const host = api;
   const [restarting, setRestarting] = useState(() => sessionStorage.getItem(RESTART_KEY) !== null);
   const [session, setSession] = useState<Session | null>(() => {
@@ -46,7 +53,7 @@ export function HostPage() {
   const [jumping, setJumping] = useState(false);
 
   useEffect(() => {
-    audio.preloadMusic('background', 'quizMusic', 'finalLap', 'standings');
+    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'finalLap', 'standings');
     preloadReactionSounds();
   }, []);
 
@@ -76,11 +83,14 @@ export function HostPage() {
   useEffect(() => {
     if (!view || view.status === lastStatus.current) return;
     lastStatus.current = view.status;
-    if (view.status === 'lobby') audio.loop('background', 1);
+    const mode = gameMode(view.status);
+    if (mode === 'lobby') audio.loop('background', LOBBY_MUSIC_VOLUME);
     else audio.stop('background');
-    if (view.status !== 'lobby' && view.status !== 'ended') audio.loop('quizMusic', QUIZ_MUSIC_VOLUME);
+    if (mode === 'story') audio.loop('storyMusic', QUIZ_MUSIC_VOLUME);
+    else audio.stop('storyMusic');
+    if (mode === 'questions') audio.loop('quizMusic', QUIZ_MUSIC_VOLUME);
     else audio.stop('quizMusic');
-    if (view.status === 'ended') audio.play('standings');
+    if (mode === 'final') audio.play('standings');
     else audio.stop('standings');
   }, [view]);
 
@@ -103,11 +113,12 @@ export function HostPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Reloads into a fresh room; the flag tells the reloaded page to create it.
+  // Starts over with a fresh room, which the flag says to create. Not by
+  // reloading the page: the browser would block the music until a click.
   const newRoom = (withNpcs: boolean) => {
     sessionStorage.setItem(RESTART_KEY, withNpcs ? RUNTHROUGH : '1');
     localStorage.removeItem(STORAGE_KEY);
-    window.location.reload();
+    onRestart();
   };
 
   // Cmd+Shift+G opens the Go To box: a slide, a new room or the final standings.
@@ -163,7 +174,7 @@ export function HostPage() {
         <>
           {view.category?.backdrop === 'music' && IN_CATEGORY.includes(view.status) && <MusicNotes />}
           {view.runthrough && <div className="runthrough-badge">{t('host.runthrough')}</div>}
-          {view.status === 'lobby' && <HostLobby view={view} onStart={start} />}
+          {view.status === 'lobby' && <HostLobby view={view} hostToken={session.hostToken} onStart={start} />}
           {view.status === 'category' && <HostCategory view={view} onNext={advance} />}
           {view.status === 'story' && <HostStory view={view} onNext={advance} />}
           {view.status === 'intro' && <HostIntro view={view} onStart={advance} />}
@@ -181,9 +192,7 @@ export function HostPage() {
           {view.status === 'leaderboard' && <HostLeaderboard view={view} onNext={advance} />}
           {view.status === 'ended' && <HostFinal view={view} />}
           <ReactionCallouts reactions={view.reactions ?? []} />
-          {view.status !== 'lobby' && view.status !== 'ended' && (
-            <JoinQrCorner joinCode={view.joinCode} />
-          )}
+          {view.status !== 'lobby' && view.status !== 'ended' && <JoinQrCorner />}
           {jumping && session && (
             <HostJumpBox
               totalSlides={view.deck.length}
