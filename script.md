@@ -63,7 +63,7 @@ This was all too expensive for them. Sure, Joey (17) had just been promoted to a
 
 As Joey (17) and Mary (14) had never learned to spell, and Claude is not the type of entity to say things like "wtf do you mean?", Claude had mistaken their query as one for a place to store their bikes, and suggested to them the underground fietsenstalling at Centraal Station. They read "the first 24 hours are free" and they immediately decided that this is where they'd be staying.
 
-> **❓ Question: Place in the stalling**
+> **❓ Question: There's always place in the stalling**
 >
 > Hoeveel fietsen kunnen er in de stalling?
 >
@@ -225,13 +225,13 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 > 3. Cross the bridge
 > 4. First right
 > 5. Cross the bridge
-> 5. First left
-> 6. Cross the bridge
-> 7. First left
-> 8. Cross the bridge
-> 9. First left
-> 10. First right
-> 10. It's on your right
+> 6. First left
+> 7. Cross the bridge
+> 8. First left
+> 9. Cross the bridge
+> 10. First left
+> 11. First right
+> 12. It's on your right
 >
 > Route 2:
 >
@@ -333,7 +333,7 @@ Bas   | ???    |         |          |          |
 Axel  | Lenny  | Moos    | Eva      |          |
 Guus  | Okkie  |         | Sven     | Sijben   |
 Joost | Nora   |         | Barbara  | Hotra    |
-Nico  | Elin   |         |          |          |
+Nico  | Elim   |         | Marloes  | Dyane    |
 
 
 ### Minigame - Ranking the stars

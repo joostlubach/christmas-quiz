@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only --watch src/game/question-texts.yaml,src/game/story.yaml src/main.ts",
+    "dev": "ts-node-dev --respawn --transpile-only --watch ../.env,src/game/question-texts.yaml,src/game/story.yaml src/main.ts",
     "build": "tsc -p tsconfig.json && cp src/game/question-texts.yaml src/game/story.yaml dist/game/ && cp -R src/group-photo/references dist/group-photo/",
     "start": "node dist/main.js"
   },

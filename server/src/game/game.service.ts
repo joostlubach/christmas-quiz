@@ -22,7 +22,7 @@ import {
   scoreRank,
 } from './room.util';
 import { sampleQuestions } from './questions.sample';
-import { HOST_PASSWORD } from './host-password';
+import { isHostPassword } from './host-password';
 import { CATEGORIES } from './categories';
 import { POINT_FACTORS } from './point-factors';
 import { countCorrectPrices, priceOptions } from './price-map';
@@ -64,7 +64,7 @@ export class GameService {
 
   // With a room already there, this browser mirrors it. Only replaceRoom wipes it.
   async claimHost(password: string): Promise<{ hostToken: string }> {
-    if (password !== HOST_PASSWORD) throw new ForbiddenException('Wrong password');
+    if (!isHostPassword(password)) throw new ForbiddenException('Wrong password');
     const room = await this.store.get();
     if (room) return { hostToken: room.hostToken };
     return this.createRoom(false);
