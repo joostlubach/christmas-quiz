@@ -346,8 +346,6 @@ He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon 
 >
 > **Image:** ![Water breaking](web/public/images/water-breaking.jpg)
 
-
-
 As it happened, everyone was gathered already for a random celebration dinner on December 27th. This had been a tradition, although there was not really anything to celebrate. As Joey entered the room, Penny noticed a stream of water emerging from between his legs. Damn, just in time baby, there's the baby! Joey was laid down on the boardroom table and Penny told him to start pushing.
 
 > **❓ Minigame: Ranking the stars**
@@ -356,12 +354,17 @@ As it happened, everyone was gathered already for a random celebration dinner on
 
 > **🖼️ Slide: Cheeses**
 >
+> **Image:** ![Cheeses](web/public/images/cheeses.jpg)
+
+Meanwhile, dinner was nearing an end. There was a worry that the people who'd been tending to Joey and the baby would miss the cheese course. And it came to pass that exactly at the moment the baby emerged from Joey's womb, Bas came into the room and asked: "Cheeses?".
+
+> **🖼️ Slide: Cheese platter**
+>
 > **Image:** ![Cheese platter](web/public/images/cheese-platter.jpg)
 
-Meanwhile, dinner was nearing an end. There was a worry that the people who'd been tending to Joey and the baby would miss the cheese course. And it came to pass that exactly at the moment the baby emerged from Joey's womb, someone came into the room and asked: "Cheeses?". And thus, the baby was named Cheeses.
+And thus it came to pass that the baby was named Cheeses.
 
 From this day on, the community finally had something to celebrate on December 27th: the acceptance of Joey and baby Cheeses into their midst.
-
 
 And what of Mary? Her baby had been weighing on her mind, and on her belly. And now that the baby was gone, she felt cleansed. Cleansed of everything in her belly. In a way, this Christmas Miracle was no less than Mary's Klysma.
 

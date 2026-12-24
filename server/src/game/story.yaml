@@ -65,5 +65,6 @@ whosWho:
     - /images/community.jpg # The community takes Joey in
   after:
     - /images/water-breaking.jpg # Joey's waters break
-    - /images/cheese-platter.jpg # Someone in the doorway: "Cheeses?"
+    - /images/cheeses.jpg # Baby Cheeses
+    - /images/cheese-platter.jpg # Bas in the doorway: "Cheeses?"
     - groupPhoto: true # The group photo, with Penny, Cheeses and Fairy Halsema
