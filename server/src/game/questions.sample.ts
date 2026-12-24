@@ -174,7 +174,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
       { father: 'Bas', mothers: ['Malou', 'Suzanne'], kids: [{ name: 'Otis', birthMother: 0 }] },
       { father: 'Guus', mothers: ['Sven', 'Sijben'], kids: [{ name: 'Okkie', birthMother: 1 }] },
       { father: 'Joost', mothers: ['Hotra', 'Barbara'], kids: [{ name: 'Nora', birthMother: 1 }] },
-      { father: 'Nico', mothers: ['Marloes', 'Dyane'], kids: [{ name: 'Elim', birthMother: 0 }] },
+      { father: 'Nico', mothers: ['Dyane', 'Marloes'], kids: [{ name: 'Elim', birthMother: 0 }] },
     ],
     timeLimitSec: 60,
     points: 1000,

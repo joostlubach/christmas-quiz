@@ -247,8 +247,8 @@ boards:
     clear: "🗑️ Clear"
     done: "🚲 Lock in the route"
   familyTree:
-    cords: "Now drag each cord (the pink dot) to the birth mother"
-    allDone: "Every baby has a mother"
+    cords: "Now drag each cord (the pink dot) to the birth parent"
+    allDone: "Every baby has a family"
     done: "✂️ Cut the cord"
   priceMap:
     allPlaced: "Every price is on the map"
