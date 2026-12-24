@@ -137,8 +137,6 @@ export class GameService {
 
     if (room.status === 'lobby' || room.status === 'ended') return;
     if (room.status === 'intro') {
-      room.status = 'prompt';
-    } else if (room.status === 'prompt') {
       room.status = 'question';
       room.questionStartedAt = Date.now();
       room.npcAnswers = planNpcAnswers(room, room.questions[room.currentQuestionIndex]);

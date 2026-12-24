@@ -11,11 +11,10 @@ hotels:
   before:
     - image: /images/joey-mary.jpeg
       caption: Joey (17) and Mary (14)
-    - /images/internet-cafe.jpg # Looking for a hotel on booking.com
 
 genAi:
   before:
-    - /images/claude.jpg # They turn to Claude for alternatives
+    - /images/internet-cafe.jpg # They turn to Claude for alternatives
 
 bikeParking:
   before:

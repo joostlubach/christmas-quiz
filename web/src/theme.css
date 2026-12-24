@@ -563,10 +563,6 @@ input[type='text'] {
   color: var(--ink);
 }
 
-.question-text.prompt {
-  font-size: clamp(1.6rem, 4.4vw, 3.2rem);
-}
-
 .question-text.player {
   font-size: clamp(1.15rem, 3.4vw, 1.9rem);
 }

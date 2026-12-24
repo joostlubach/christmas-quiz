@@ -57,12 +57,7 @@ host:
 
   intro:
     header: "Question {number}"
-    start: "The question ▶"
-
-  # The question on its own, while it's read out. Phones can't answer yet.
-  prompt:
-    header: "Question {number} · {title}"
-    start: "Start answering ⏱️"
+    start: "Go!"
 
   question:
     answered: "answered"

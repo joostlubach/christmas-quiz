@@ -3,5 +3,5 @@
 export function isHostPassword(password: string): boolean {
   const expected = process.env.HOST_PASSWORD;
   if (!expected) console.error('HOST_PASSWORD is not set, so nobody can host');
-  return Boolean(expected) && password === expected;
+  return Boolean(expected) && password.toLowerCase() === expected!.trim().toLowerCase();
 }

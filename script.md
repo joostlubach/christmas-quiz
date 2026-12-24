@@ -7,15 +7,9 @@
 > **Image:** ![Joey & Mary](web/public/images/joey-mary.jpeg)  
 > **Caption:** Joey (17) and Mary (14)
 
-I'd like to introduce you to Joey (17) and Mary (14) from Manchester.
+And it came to pass in those days that Mary (14) had gotten knocked up by her cousin Joey (17) in a drunken stupor in some bar or another. And the mother of Joey (17), who was also the aunt of Mary (14) spoke unto them and said that they had to get married.
 
-And it came to pass in those days that Joey (17) had gotten knocked u... oh wait, that _Mary_ (14) had gotten knocked up in a drunken stupor in some stable or another. And as was tradition in the city of Manchester, this then meant that they had to get married.
-
-And as was also customary in the city of Manchester, especially among the chavs, of which Joey (17) and Mary (14) hailed, they would have a Stag & Doe party in Amsterdam. What did the people of Amsterdam think of that? Nobody knew. And nobody cared either.
-
-> **🖼️ Slide: Internet cafe**
->
-> **Image:** ![Internet cafe](web/public/images/internet-cafe.jpg)
+And as was customary in the city of Manchester, from where Joey (17) and Mary (14) hailed, especially among the chavs, which they were, they would have a Stag & Doe party in Amsterdam. What did the people of Amsterdam think of that? Nobody knew. And nobody cared either.
 
 To prepare for their Stag & Doe Party, Joey (17) and Mary (14) decided to head over to Amsterdam the weekend of December 26-27 to check out the place. They went over to their local internet cafe and headed to booking.com to look for a hotel in Amsterdam. Alas, there were hardly any hotels left! Only six.
 
@@ -37,15 +31,15 @@ To prepare for their Stag & Doe Party, Joey (17) and Mary (14) decided to head o
 > **Scoring:** 200 points for a correct match  
 > **Time limit:** 45 seconds
 
-> **🖼️ Slide: Claude**
+> **🖼️ Slide: Internet cafe**
 >
-> **Image:** ![Claude](web/public/images/claude.jpg)
+> **Image:** ![Internet cafe](web/public/images/internet-cafe.jpg)
 
-This was all too expensive for them. Sure, Joey (17) had just been promoted to assistant manager at McDonald's, but even with his grandiose salary, they could not afford any of these hotels in Amsterdam. So they turned to Claude for alternatives.
+This was all way too expensive for Joey and Mary. Sure, Joey had just been promoted to assistant manager at McDonald's, but even with his grandiose salary, he could not afford any of these hotels in Amsterdam. Not even the citizenM South hotel. So they did what anybody in 2026 would do. They turned to Claude for alternatives.
 
 > **❓ Question: Claude will know**
 >
-> Joey (17) and Mary (14) aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. In 2025, 19% of Dutch people of Mary's age (14) or older used some form of generative AI at least once a week. What was this figure in 2026?
+> Joey and Mary aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. In 2025, 19% of Dutch people of Mary's age or older used some form of generative AI at least once a week. What was this figure in 2026?
 >
 > **Short:** In 2025, 19% of Dutch people aged 14 or older used generative AI at least once a week. What was it in 2026?
 >
@@ -61,11 +55,11 @@ This was all too expensive for them. Sure, Joey (17) had just been promoted to a
 >
 > **Image:** ![Bike parking](web/public/images/bike-parking.jpg)
 
-As Joey (17) and Mary (14) had never learned to spell, and Claude is not the type of entity to say things like "wtf do you mean?", Claude had mistaken their query as one for a place to store their bikes, and suggested to them the underground fietsenstalling at Centraal Station. They read "the first 24 hours are free" and they immediately decided that this is where they'd be staying.
+As Joey and Mary had never learned to spell, and Claude is not the type of entity to say things like "wtf do you mean?", Claude had mistaken their query as one for a place to store their bikes, and suggested to them the underground fietsenstalling at Centraal Station. They read "the first 24 hours are free" and they immediately decided that this is where they'd be staying.
 
 > **❓ Question: There's always place in the stalling**
 >
-> Hoeveel fietsen kunnen er in de stalling?
+> How many bikes fit in the bike parking?
 >
 > **Short:** How many bikes fit in the bike parking at Centraal Station?
 >
@@ -83,7 +77,7 @@ As Joey (17) and Mary (14) had never learned to spell, and Claude is not the typ
 >
 > **Image:** ![Flixbus](web/public/images/coach.jpg)
 
-As the Flixbus with Joey (18, he had his birthday in November) and Mary (still 14) pulled into Sloterdijk Station, Mary's tummy was hurting. Maybe it was the fish & chips she'd brought onto the bus. It could definitely not be the baby, because she had not been pregnant for 12 months yet; it was only 8,5 months ago, there was still time.
+As the Flixbus with Joey (18, he had his birthday in November) and Mary (still 14, I will now stop with the ages) pulled into Sloterdijk Station, Mary's tummy was hurting. Maybe it was the fish & chips she'd brought onto the bus. It could definitely not be the baby, because she had not been pregnant for 12 months yet; it was only 8,5 months ago, there was still time.
 
 Arrived at Central Station, they quickly realized their mistake; this was no place to stay for the weekend. Disillusioned, Joey and Mary decided to rent a bicycle and head into town.
 
@@ -327,7 +321,7 @@ He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon 
 > **Status:** Not specced out yet
 
 
-Wie   | Kind 1 | Kind 2  | Moeder 1 | Moeder 2 |
+Who   | Kid 1  | Kid 2   | Mother 1 | Mother 2 |
 ------|--------|---------|----------|----------|
 Bas   | ???    |         |          |          |
 Axel  | Lenny  | Moos    | Eva      |          |
