@@ -318,6 +318,10 @@ As he emerged from the small cabin, he found his friend Penny had arrived. He fe
 
 "Penny indeed seems Wise", Joey thought. 
 
+> **🖼️ Slide: Community**
+>
+> **Image:** ![Community](web/public/images/community.jpg)
+
 He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon they'd arrive at 2e Schinkelstraat. Penny said: "Heya guys, this is Joey. He's preggie and I feel this kid's gonna be an important one. Can we keep him, please please please?"
 
 > **❓ Question: Who's who**
@@ -338,28 +342,38 @@ He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon 
 > **Scoring:** 250 per correct family  
 > **Time limit:** 60 seconds
 
-### Minigame - Ranking the stars
-
-Raising a baby is not a trivial task. Who should be Baby Cheeses' go-to person for which life conundrum? Let's do RANKING OF THE STARS.
-
-> **🖼️ Slide: Community**
+> **🖼️ Slide: Water breaking**
 >
-> **Image:** ![Community](web/public/images/community.jpg)
+> **Image:** ![Water breaking](web/public/images/water-breaking.jpg)
+
+
 
 As it happened, everyone was gathered already for a random celebration dinner on December 27th. This had been a tradition, although there was not really anything to celebrate. As Joey entered the room, Penny noticed a stream of water emerging from between his legs. Damn, just in time baby, there's the baby! Joey was laid down on the boardroom table and Penny told him to start pushing.
 
-Meanwhile, dinner was nearing an end. There was a worry that the people who'd been tending to Joey and the baby would miss the cheese course. And it came to pass that exactly at the moment the baby emerged from Joey's womb, someone came into the room and asked: "Cheeses?". And thus, the baby was named Cheeses.
+> **❓ Minigame: Ranking the stars**
+>
+> Raising a baby is not a trivial task. Who should be Baby Cheeses' go-to person for which life conundrum? Let's do RANKING OF THE STARS.
 
 > **🖼️ Slide: Cheeses**
 >
 > **Image:** ![Cheese platter](web/public/images/cheese-platter.jpg)
 
+Meanwhile, dinner was nearing an end. There was a worry that the people who'd been tending to Joey and the baby would miss the cheese course. And it came to pass that exactly at the moment the baby emerged from Joey's womb, someone came into the room and asked: "Cheeses?". And thus, the baby was named Cheeses.
+
 From this day on, the community finally had something to celebrate on December 27th: the acceptance of Joey and baby Cheeses into their midst.
 
-Meanwhile, back in Manchester, Mary had a klysma. MARY KLYSMA EVERYBODY!!!
 
-### Group photo
+And what of Mary? Her baby had been weighing on her mind, and on her belly. And now that the baby was gone, she felt cleansed. Cleansed of everything in her belly. In a way, this Christmas Miracle was no less than Mary's Klysma.
 
-We now take a group picture.
+Let's all raise our glass toast to the wonder of Christmas, and to Mary's Klysma.
 
-**Idea:** I upload the picture, and the app runs it through Gemini to place baby Cheeses and Penny Wise in the photo, which is then shown as the last photo slide on the screen. Fairy Halsema is seen peeking in from a window with the ring flash behind her.
+MARY'S KLYSMA!!!!!
+
+
+We will now take a group picture, after which we eat dessert and get even more drunk than we already are.
+
+
+
+> **Group photo**
+> 
+> **Idea:** I upload the picture, and the app runs it through Gemini to place baby Cheeses and Penny Wise in the photo, which is then shown as the last photo slide on the screen. Fairy Halsema is seen peeking in from a window with the ring flash behind her.
