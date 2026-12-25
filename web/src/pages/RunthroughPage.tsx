@@ -5,6 +5,7 @@ import { t } from '../texts';
 import { HostRoomView } from '../types';
 import { HostCategory } from './host/HostCategory';
 import { HostFinal } from './host/HostFinal';
+import { HostJumpBox } from './host/HostJumpBox';
 import { HostLeaderboard } from './host/HostLeaderboard';
 import { HostQuestion } from './host/HostQuestion';
 import { HostReveal } from './host/HostReveal';
@@ -18,11 +19,23 @@ export function RunthroughPage() {
   const navigate = useNavigate();
   const [view, setView] = useState<HostRoomView | null>(null);
   const [missing, setMissing] = useState(false);
+  const [jumping, setJumping] = useState(false);
 
   useEffect(() => {
     setMissing(false);
     runthroughApi.getSlide(number).then(setView, () => setMissing(true));
   }, [number]);
+
+  // Cmd+Shift+G opens the Go To box, as on /host.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!e.metaKey || !e.shiftKey || e.code !== 'KeyG') return;
+      e.preventDefault();
+      setJumping(true);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const go = (to: number) => {
     if (view && to >= 1 && to <= view.deck.length) navigate(`/runthrough/${to}`);
@@ -41,6 +54,13 @@ export function RunthroughPage() {
         <div className="page">{t('common.loading')}</div>
       ) : (
         <Slide key={number} view={view} />
+      )}
+      {jumping && view && (
+        <HostJumpBox
+          totalSlides={view.deck.length}
+          onJump={(index) => go(index + 1)}
+          onClose={() => setJumping(false)}
+        />
       )}
     </>
   );

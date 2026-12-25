@@ -9,6 +9,7 @@ import { MusicNotes } from '../components/MusicNotes'
 import { ReactionCallouts } from '../components/ReactionCallouts'
 import { usePolling } from '../hooks/usePolling'
 import { t } from '../texts'
+import { FAIRY_PHOTO } from './host/FairyPhoto'
 import { HostCategory } from './host/HostCategory'
 import { HostFinal } from './host/HostFinal'
 import { HostIntro } from './host/HostIntro'
@@ -53,7 +54,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   const [jumping, setJumping] = useState(false);
 
   useEffect(() => {
-    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'finalLap', 'standings');
+    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'finalLap', 'standings', 'angels');
     preloadReactionSounds();
   }, []);
 
@@ -78,6 +79,8 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     const slide = view.deck[view.deckIndex];
     const last = view.totalQuestions - FINAL_LAP_QUESTIONS;
     if (slide?.question === last && view.deck[view.deckIndex - 1]?.question !== last) audio.play('finalLap');
+    if (view.slide?.imageUrl === FAIRY_PHOTO) audio.play('angels');
+    else audio.stop('angels');
   }, [view]);
 
   useEffect(() => {

@@ -2755,6 +2755,22 @@ textarea.json-editor {
   animation: story-slide-in 500ms ease-out;
 }
 
+.fairy-photo {
+  flex: none;
+  height: 100vh;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.fairy-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 51% 50%; /* her face */
+  animation: fairy-zoom 30s ease-in-out 2s forwards;
+}
+
 .story-caption {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 3vw, 2.2rem);
@@ -2768,6 +2784,12 @@ textarea.json-editor {
 
 
 
+
+@keyframes fairy-zoom {
+  to {
+    transform: scale(2.4);
+  }
+}
 
 @keyframes story-slide-in {
   from {

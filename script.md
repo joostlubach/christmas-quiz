@@ -103,17 +103,19 @@ Arrived at Central Station, they quickly realized their mistake; this was no pla
 
 As they cycled through Spuistraat, Mary noticed a pinkly lit terrace: hey, look "PRIK", she remarked. Joey was offended: "why are you calling me a prick?" The first cracks in their relationship started to appear. 
 
-They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. One bear said: "Beer? No beer!" And gave him a cosmopolitan instead. It was the best drink he'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
+They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. "Beer!?" a bear said. "Not beer, have a cosmopolitan." It was the best drink Joey'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
 
 > **🖼️ Slide: Reguliersdwarsstraat**
 >
 > **Image:** ![Reguliers](web/public/images/reguliers.jpeg)
 
-After a while, Mary got bothered, and dragged Joey away from the terrace. They cycled on, past something called Spui, and along a canal. Mary saw a street sign: "Regular bar street" it seemed to say. She sighed in relief. A regular bar is all she wanted. "Hey look Joey, why don't we get a drink here and watch a football match?"
+After a while, Mary got bothered, and dragged Joey away from the terrace. They cycled on, across Spui and stopped briefly at Koningsplein. Mary saw a street sign: "Regular bar street" it seemed to say (remember that Joey & Mary were not all too good at spelling). She sighed in relief. A regular bar is all she wanted. "Hey look Joey, why don't we get a drink here and watch a football match?"
 
-They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary, annoyed, said: "I never want you to say that word again! It's forbidden from here on out!", so they went to Taboo. Instead of a football match, an episode of RuPaul's Drag Race was being displayed. A re-run from season 10. "Season 10?" Mary asked. "If that's a re-run, then how many seasons have there been?"
+They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary responded angrily: "I never want you to say that word again! It's forbidden from here on out!", so they went to Taboo.
 
-> **❓ Question: 'T is which season?**
+In Taboo, instead of a football match, an episode of RuPaul's Drag Race was being displayed. A re-run from season 10. "Season 10?" Mary asked. "If that's a re-run, then how many seasons have there been?"
+
+> **❓ Question: 'T is the seasons**
 >
 > Well, how many? And here we count _all_ seasons, including all international seasons and all star seasons. No 'untucked'.
 >

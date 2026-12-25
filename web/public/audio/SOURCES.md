@@ -42,6 +42,7 @@ From Freesound (freesound.org, preview quality), trimmed and normalised:
   "Hard Swing 1" by magnuswaker, "Throwing / Whip Effect" by denao270, "JM_IMPACT_01a/b - Snow on cement" by
   Julien_Matthey, "Oof (original)" by unfa, "oof.wav" by fotoshop and "man_hurt_2.wav" by cdakak
 - `womp-womp-loud.mp3` -- "wah wah sad trombone.wav" by kirbydx, CC0: `died` (every phone except the winner's, at the end)
+- `angel-choir.mp3` -- "AHHHH" by random_intruder, CC0: `angels` (when Fairy Halsema appears)
 - `organ-1.mp3` -- "Church Pipe Organ Chord" by TheWAVLab: spare
 - `organ-2.mp3` -- "choir_organ_chord_i.wav" by uair01: spare
 - `organ-3.mp3` -- "Cathedral Organ" by Beetlemuse: spare

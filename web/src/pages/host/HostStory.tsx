@@ -1,5 +1,6 @@
 import { HostRoomView } from '../../types';
 import { t } from '../../texts';
+import { FAIRY_PHOTO, FairyPhoto } from './FairyPhoto';
 import { HostGroupPhoto } from './HostGroupPhoto';
 
 // One photo of the story; the host does the talking.
@@ -14,7 +15,11 @@ export function HostStory({ view, onNext }: { view: HostRoomView; onNext?: () =>
         <HostGroupPhoto caption={slide.caption} />
       ) : (
         <>
-          <img key={view.deckIndex} className="story-photo" src={slide.imageUrl} alt="" />
+          {slide.imageUrl === FAIRY_PHOTO ? (
+            <FairyPhoto key={view.deckIndex} />
+          ) : (
+            <img key={view.deckIndex} className="story-photo" src={slide.imageUrl} alt="" />
+          )}
           {slide.caption && <p className="story-caption">{slide.caption}</p>}
         </>
       )}

@@ -1,5 +1,5 @@
 // Put an mp3 in web/public/audio/ and fill in its path; `null` plays nothing.
-const SOUND_FILES: Record<'background' | 'quizMusic' | 'storyMusic' | 'standings' | 'fidatidime' | 'finalLap' | 'died' | 'coin', string | null> = {
+const SOUND_FILES: Record<'background' | 'quizMusic' | 'storyMusic' | 'standings' | 'fidatidime' | 'finalLap' | 'died' | 'coin' | 'angels', string | null> = {
   background: '/audio/driving-home.mp3', // lobby, loops
   quizMusic: '/audio/jingle-bells-instrumental.mp3', // quietly during the quiz, loops
   storyMusic: '/audio/silent-night.mp3', // quietly during the act titles and story photos, loops
@@ -8,6 +8,7 @@ const SOUND_FILES: Record<'background' | 'quizMusic' | 'storyMusic' | 'standings
   finalLap: '/audio/sleigh-bells.mp3', // when the last three questions start
   died: '/audio/womp-womp-loud.mp3',
   coin: '/audio/ding.mp3',
+  angels: '/audio/angel-choir.mp3', // when Fairy Halsema appears
 };
 
 export type SoundKey = keyof typeof SOUND_FILES;

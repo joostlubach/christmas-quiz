@@ -3,10 +3,10 @@ import { t } from '../../texts';
 
 // The Go To box: jump to a slide by its 1-based number, resume at the first
 // unanswered question, start a new room (a runthrough while Alt is held), or
-// skip to the final standings.
+// skip to the final standings. The actions without a handler are left out.
 export function HostJumpBox({
   totalSlides,
-  inProgress,
+  inProgress = false,
   onJump,
   onNewRoom,
   onResume,
@@ -15,11 +15,11 @@ export function HostJumpBox({
 }: {
   totalSlides: number;
   // Starting a new room then asks for confirmation first.
-  inProgress: boolean;
+  inProgress?: boolean;
   onJump: (index: number) => void;
-  onNewRoom: (runthrough: boolean) => void;
-  onResume: () => void;
-  onFinish: () => void;
+  onNewRoom?: (runthrough: boolean) => void;
+  onResume?: () => void;
+  onFinish?: () => void;
   onClose: () => void;
 }) {
   const [value, setValue] = useState('');
@@ -58,24 +58,32 @@ export function HostJumpBox({
         <button className="btn btn-primary" disabled={!valid}>
           {t('host.jump.go')}
         </button>
-        <div className="jump-box-actions">
-          <button type="button" className="btn" onClick={then(onResume)}>
-            {t('host.jump.resume')}
-          </button>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => {
-              if (inProgress && !window.confirm(t('host.jump.confirmNewRoom'))) return;
-              then(() => onNewRoom(altHeld))();
-            }}
-          >
-            {altHeld ? t('host.jump.newRunthrough') : t('host.jump.newRoom')}
-          </button>
-          <button type="button" className="btn" onClick={then(onFinish)}>
-            {t('host.jump.finale')}
-          </button>
-        </div>
+        {(onResume || onNewRoom || onFinish) && (
+          <div className="jump-box-actions">
+            {onResume && (
+              <button type="button" className="btn" onClick={then(onResume)}>
+                {t('host.jump.resume')}
+              </button>
+            )}
+            {onNewRoom && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  if (inProgress && !window.confirm(t('host.jump.confirmNewRoom'))) return;
+                  then(() => onNewRoom(altHeld))();
+                }}
+              >
+                {altHeld ? t('host.jump.newRunthrough') : t('host.jump.newRoom')}
+              </button>
+            )}
+            {onFinish && (
+              <button type="button" className="btn" onClick={then(onFinish)}>
+                {t('host.jump.finale')}
+              </button>
+            )}
+          </div>
+        )}
       </form>
     </div>
   );
