@@ -20,6 +20,7 @@ import { HostQuestion } from './host/HostQuestion'
 import { HostReveal } from './host/HostReveal'
 import { HostSetup } from './host/HostSetup'
 import { HostStory } from './host/HostStory'
+import { SlideNumber } from './host/SlideNumber'
 
 interface Session {
   hostToken: string;
@@ -29,8 +30,6 @@ interface Session {
 const STORAGE_KEY = 'xmas_host';
 const RESTART_KEY = 'xmas_host_restart';
 const RUNTHROUGH = 'runthrough';
-// The final-lap music announces the start of this many closing questions.
-const FINAL_LAP_QUESTIONS = 1;
 const LOBBY_MUSIC_VOLUME = 0.6;
 // Kept well under the lobby music so it stays in the background.
 const QUIZ_MUSIC_VOLUME = 0.2;
@@ -54,7 +53,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   const [jumping, setJumping] = useState(false);
 
   useEffect(() => {
-    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'finalLap', 'standings', 'angels');
+    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'standings', 'angels');
     preloadReactionSounds();
   }, []);
 
@@ -76,9 +75,6 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   useEffect(() => {
     if (!view || view.deckIndex === lastDeckIndex.current) return;
     lastDeckIndex.current = view.deckIndex;
-    const slide = view.deck[view.deckIndex];
-    const last = view.totalQuestions - FINAL_LAP_QUESTIONS;
-    if (slide?.question === last && view.deck[view.deckIndex - 1]?.question !== last) audio.play('finalLap');
     if (view.slide?.imageUrl === FAIRY_PHOTO) audio.play('angels');
     else audio.stop('angels');
   }, [view]);
@@ -196,6 +192,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
           {view.status === 'leaderboard' && <HostLeaderboard view={view} onNext={advance} />}
           {view.status === 'ended' && <HostFinal view={view} />}
           <ReactionCallouts reactions={view.reactions ?? []} />
+          {view.status !== 'lobby' && <SlideNumber index={view.deckIndex} />}
           {view.status !== 'lobby' && view.status !== 'ended' && <JoinQrCorner />}
           {jumping && session && (
             <HostJumpBox

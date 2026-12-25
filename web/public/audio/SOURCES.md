@@ -24,7 +24,7 @@ From YouTube (via y2-mate.sc), license unknown; trimmed and levelled:
 
 From Wikimedia Commons; trimmed and normalised.
 
-- `sleigh-bells.mp3` -- "Sleigh bells.wav" by The Midnite Wolf, CC0: `finalLap`, `jingle` reaction
+- `sleigh-bells.mp3` -- "Sleigh bells.wav" by The Midnite Wolf, CC0: `jingle` reaction
 - `church-bell-1.mp3` -- "Glocke.ogg" by Georg Hajdu, CC BY-SA 2.5: `bells` reaction
 - `church-bells.mp3` -- "Esempio del suono distesa delle campane.ogg" by Bele92, CC BY-SA 3.0: spare
 - `salve-regina.mp3` -- "Salve Regina.ogg" by Andreasdziewior, public domain: spare, solemn
