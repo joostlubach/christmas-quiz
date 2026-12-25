@@ -1,6 +1,7 @@
 # The credits that roll after the group photo, in this order. A section has:
 #   cast:   role and name, side by side
 #   lines:  one line each
+#   logo:   a picture above the lines
 title: "Joey & Mary"
 subtitle: "A Queer Christmas Miracle"
 sections:
@@ -47,6 +48,10 @@ sections:
   - heading: Hotel prices
     lines:
       - Booking.com
+  - heading: Special thanks to
+    logo: /images/klup-logo.png # from klup.space
+    lines:
+      - Klup
 # Pinned left and right of the credits, next to the group photo. There's room for five.
 bloopers:
   - /images/blooper-bikes.jpg

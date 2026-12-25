@@ -326,7 +326,7 @@ As he emerged from the small cabin, he found his friend Penny had arrived. He fe
 
 He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon they'd arrive at 2e Schinkelstraat. Penny said: "Heya guys, this is Joey. He's preggie and I feel this kid's gonna be an important one. Can we keep him, please please please?"
 
-> **❓ Question: Who's who**
+> **❓ Question: Who's whose**
 >
 > It was quickly decided that the community would take in Joey and the baby. After all, there were already some who had put in their two (hundred million) cells. But: who's who?
 >
@@ -405,7 +405,7 @@ Blooper photos:
 - `web/public/images/blooper-hose.jpg`: A hose was visible for Joey's water breaking
 - `web/public/images/blooper-cheese.jpg`: Bas accidentally says "who wants some cheese" instead of "cheeses", a text balloon from the side says "No, it's 'Cheeses?'!!"
 
-Thanks to Klup for hoseting
+Thanks to Klup for hosting
 
 
 ## Group photo

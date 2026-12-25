@@ -34,6 +34,7 @@ export function CreditsRoll({ onDone }: { onDone: () => void }) {
                 <span>{name}</span>
               </div>
             ))}
+            {section.logo && <img className="credits-logo" src={section.logo} alt="" />}
             {section.lines?.map((line) => <p key={line}>{line}</p>)}
           </section>
         ))}

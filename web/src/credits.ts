@@ -10,6 +10,7 @@ interface Credits {
     heading: string;
     cast?: { role: string; name: string }[];
     lines?: string[];
+    logo?: string;
   }[];
   bloopers: string[];
 }
