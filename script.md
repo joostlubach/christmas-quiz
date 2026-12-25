@@ -354,12 +354,15 @@ As it happened, everyone was gathered already for a random celebration dinner on
 >
 > Raising a child is not a trivial task. Soon, Baby Cheeses will be Teenage Cheeses. Who should be Baby Cheeses' go-to chosen parent for which typical teenage conundrum? Let's do RANKING OF THE PARENTS.
 >
-> On your phone, for each of the following connundrum, make a top 5 of who of us is best suited to help Teenage Cheeses.
+> On your phone, for each of the following conundrum, make a top 5 of who of us is best suited to help Teenage Cheeses.
 >
 > **Conundrum 1:** Cheeses just got dumped, oww baby, and needs a soothing word.
 > **Conundrum 2:** Cheeses has a very hard time with maths in school. Which parent should help him out with this homework?
 > **Conundrum 3:** Cheeses has finished high school. He's in doubt what to study. Should he stay in Amsterdam, or go abroad?
 > **Conundrum 4:** Cheeses is invited to a halloween party, and needs a killer costume.
+>
+> **Scoring:** These count as 4 questions. Scoring is dependent on how aligned you are with the average outcome of all players. Full alignment per conundrum: 1000 points.
+> **Time limit:** 60 seconds
 
 > **🖼️ Slide: Joey & Baby**
 >
