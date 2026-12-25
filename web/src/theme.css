@@ -651,8 +651,8 @@ input[type='text'] {
   position: fixed;
   top: 14px;
   right: 14px;
-  /* Above the sticky header of the questions page. */
-  z-index: 2;
+  /* Above the sticky header of the questions page and the credits' lights. */
+  z-index: 900;
   background: rgba(255, 255, 255, 0.85);
   border: none;
   border-radius: 50%;

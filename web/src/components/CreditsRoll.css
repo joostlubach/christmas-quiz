@@ -21,7 +21,7 @@
 
 /* The credits roll behind the string of lights. */
 body:has(.credits)::before {
-  z-index: 2;
+  z-index: 3;
 }
 
 .credits-roll h1 {

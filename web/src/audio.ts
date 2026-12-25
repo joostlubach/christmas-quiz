@@ -1,11 +1,10 @@
 // Put an mp3 in web/public/audio/ and fill in its path; `null` plays nothing.
-const SOUND_FILES: Record<'background' | 'quizMusic' | 'storyMusic' | 'standings' | 'credits' | 'died' | 'angels', string | null> = {
+const SOUND_FILES: Record<'background' | 'quizMusic' | 'storyMusic' | 'ending' | 'credits' | 'angels', string | null> = {
   background: '/audio/driving-home.mp3', // lobby, loops
-  quizMusic: '/audio/jingle-bells-instrumental.mp3', // quietly during the quiz, loops
+  quizMusic: '/audio/deck-the-halls-instrumental.mp3', // quietly during the questions, loops
   storyMusic: '/audio/silent-night.mp3', // quietly during the act titles and story photos, loops
-  standings: '/audio/we-wish-you.mp3', // final results, once
-  credits: '/audio/jingle-bells-instrumental.mp3', // from the group photo on, loops
-  died: '/audio/womp-womp-loud.mp3',
+  ending: '/audio/jingle-bells-instrumental.mp3', // final results and waiting for the group photo, loops
+  credits: '/audio/all-i-want.mp3', // from the group photo on, loops
   angels: '/audio/angel-choir.mp3', // when Fairy Halsema appears
 };
 
@@ -80,6 +79,18 @@ export const audio = {
     });
   },
 
+  // Calls back when the music plays past that point. Returns a cancel function.
+  onReach(key: SoundKey, seconds: number, callback: () => void) {
+    const el = getElement(key);
+    let last = el.currentTime;
+    const timer = window.setInterval(() => {
+      const now = el.currentTime;
+      if (last < seconds && now >= seconds) callback();
+      last = now;
+    }, REACH_CHECK_MS);
+    return () => window.clearInterval(timer);
+  },
+
   isMuted() {
     return muted;
   },
@@ -100,6 +111,7 @@ export const audio = {
   },
 };
 
+const REACH_CHECK_MS = 40;
 const FADE_MS = 2000;
 const FADE_STEP_MS = 40;
 const fades = new Map<SoundKey, { to: number; timer: number }>();

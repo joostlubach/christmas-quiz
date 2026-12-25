@@ -10,14 +10,16 @@ Attribution 4.0, http://creativecommons.org/licenses/by/4.0/. Needs a credit.
 
 - `deck-the-halls.mp3` -- "Deck the Halls B": spare
 - `jingle-bells-calm.mp3` -- "Jingle Bells (Calm)": spare
-- `we-wish-you.mp3` -- "We Wish You a Merry Christmas": `standings` (final results)
+- `we-wish-you.mp3` -- "We Wish You a Merry Christmas": spare
 - `christmas-rap.mp3` -- "Christmas Rap": spare
 - `jesu-joy.mp3` -- "Jesu, Joy of Man's Desiring": spare, solemn
 
 From YouTube (via y2-mate.sc), license unknown; trimmed and levelled:
 
 - `driving-home.mp3` -- "Driving Home For Christmas" by Chris Rea (1986), commercial recording, video DDt3u2Ev1cI: `background` (lobby, loops)
-- `jingle-bells-instrumental.mp3` -- "Jingle Bells (Instrumental)", video R1gskElaLNo: sped up 1.2x: `credits` (group photo and credits roll, loops), and `quizMusic` until there is a replacement
+- `jingle-bells-instrumental.mp3` -- "Jingle Bells (Instrumental)", video R1gskElaLNo: sped up 1.2x: `ending` (final results and waiting for the group photo, loops)
+- `deck-the-halls-instrumental.mp3` -- "Deck the Halls - Instrumental": `quizMusic` (quietly during the questions, loops)
+- `all-i-want.mp3` -- "All I Want for Christmas Is You (Make My Wish Come True Edition)" by Mariah Carey, commercial recording: `credits` (from the group photo on, loops)
 - `silent-night.mp3` -- "Silent Night - Christmas piano instrumental with lyrics", video 8ndEYC8j6c4: `storyMusic` (quietly during act titles and story photos, loops)
 
 ## Sound effects
@@ -41,7 +43,7 @@ From Freesound (freesound.org, preview quality), trimmed and normalised:
 - `snowball-1.mp3` to `snowball-3.mp3` -- a throw, a splat and an "oof", all CC0: `snowball` reaction. Mixed from
   "Hard Swing 1" by magnuswaker, "Throwing / Whip Effect" by denao270, "JM_IMPACT_01a/b - Snow on cement" by
   Julien_Matthey, "Oof (original)" by unfa, "oof.wav" by fotoshop and "man_hurt_2.wav" by cdakak
-- `womp-womp-loud.mp3` -- "wah wah sad trombone.wav" by kirbydx, CC0: `died` (every phone except the winner's, at the end)
+- `womp-womp-loud.mp3` -- "wah wah sad trombone.wav" by kirbydx, CC0: spare
 - `angel-choir.mp3` -- "AHHHH" by random_intruder, CC0: `angels` (when Fairy Halsema appears)
 - `organ-1.mp3` -- "Church Pipe Organ Chord" by TheWAVLab: spare
 - `organ-2.mp3` -- "choir_organ_chord_i.wav" by uair01: spare

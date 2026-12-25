@@ -145,6 +145,22 @@ export class GameService {
     await this.store.set(room);
   }
 
+  // Host shortcut: a slide back or forward. Unlike goTo, no answers are wiped:
+  // questions that were already answered are skipped.
+  async step(hostToken: string, by: 1 | -1): Promise<void> {
+    const room = await this.requireHost(hostToken);
+    if (room.status === 'lobby' || room.status === 'question') return;
+    const players = Object.values(room.players);
+    const answered = (slide: DeckSlide) =>
+      slide.kind === 'question' && players.some((p) => p.answers[room.questions[slide.question].id]);
+    const deck = buildDeck(room.questions);
+    let index = room.deckIndex + by;
+    while (deck[index] && answered(deck[index])) index += by;
+    if (!deck[index]) return;
+    this.enterSlide(room, index);
+    await this.store.set(room);
+  }
+
   // Host shortcut: back to the first question nobody has answered yet, or the
   // final standings if they all have. Unlike goTo, no answers are wiped.
   async resume(hostToken: string): Promise<void> {

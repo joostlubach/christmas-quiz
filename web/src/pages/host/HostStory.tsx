@@ -5,7 +5,7 @@ import { HostGroupPhoto } from './HostGroupPhoto';
 import { HostGroupPhotoWaiting } from './HostGroupPhotoWaiting';
 
 // One photo of the story; the host does the talking.
-export function HostStory({ view, onNext }: { view: HostRoomView; onNext?: () => void }) {
+export function HostStory({ view, creditsCued, onNext }: { view: HostRoomView; creditsCued?: boolean; onNext?: () => void }) {
   const slide = view.slide;
   if (!slide) return null;
   const next = view.deck[view.deckIndex + 1];
@@ -17,7 +17,7 @@ export function HostStory({ view, onNext }: { view: HostRoomView; onNext?: () =>
       {slide.groupPhoto === 'waiting' ? (
         <HostGroupPhotoWaiting />
       ) : slide.groupPhoto ? (
-        <HostGroupPhoto step={slide.groupPhoto} caption={slide.caption} />
+        <HostGroupPhoto step={creditsCued ? 'credits' : slide.groupPhoto} caption={slide.caption} />
       ) : (
         <>
           {slide.imageUrl === FAIRY_PHOTO ? (

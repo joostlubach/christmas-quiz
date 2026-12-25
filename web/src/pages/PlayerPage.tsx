@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { api, isStaleSession } from '../api';
 import { keepAudioUnlocked } from '../audioUnlock';
 import { usePolling } from '../hooks/usePolling';
-import { audio } from '../audio';
 import { canReact } from '../reactions';
 import { MuteToggle } from '../components/MuteToggle';
 import { ReactionBar } from '../components/ReactionBar';
@@ -25,7 +24,6 @@ export function PlayerPage() {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? JSON.parse(raw) : null;
   });
-  const lastStatus = useRef<string | null>(null);
 
   const fetchView = useCallback(() => {
     if (!session) return Promise.reject(new Error('no session'));
@@ -41,7 +39,6 @@ export function PlayerPage() {
 
   useEffect(() => {
     keepAudioUnlocked();
-    audio.preloadMusic('died');
   }, []);
 
   useEffect(() => {
@@ -50,12 +47,6 @@ export function PlayerPage() {
       setSession(null);
     }
   }, [error]);
-
-  useEffect(() => {
-    if (!view || view.status === lastStatus.current) return;
-    lastStatus.current = view.status;
-    if (view.status === 'ended' && view.rank !== 1) audio.play('died');
-  }, [view]);
 
   const handleJoined = (playerId: string, playerToken: string) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ playerId, playerToken }));

@@ -101,9 +101,9 @@ host:
     toNextQuestion: "➡️ Next Question"
 
 
+  # The title above it comes from credits.yaml.
   final:
-    title: "🎄 Merry Christmas! 🎄"
-    subtitle: "Thanks for playing, and happy holidays!"
+    subtitle: "Final results"
     toPhoto: "📸 Group photo"
 
   jump:
@@ -120,11 +120,11 @@ host:
 groupPhoto:
   host:
     waitingTitle: "📸 Group photo time!"
-    readyTitle: "📸 The photo is ready!"
-    readySubtitle: "Ready for the big reveal?"
     waitingSubtitle: "Everybody squeeze in and smile!"
     generatingTitle: "✨ Hold on..."
     generating: "Fairy Halsema is working her magic"
+    readyTitle: "📸 The photo is ready!"
+    readySubtitle: "Ready for the big reveal?"
   phone:
     title: "📸 Group photo"
     take: "📷 Take the group photo"

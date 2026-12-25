@@ -178,6 +178,11 @@ function hostApi(base: '/room') {
       return request<void>(`${base}/goto?token=${encodeURIComponent(token)}&index=${index}`, { method: 'POST' });
     },
 
+    // A slide back or forward, skipping questions that were already answered.
+    step(token: string, by: 1 | -1) {
+      return request<void>(`${base}/step?token=${encodeURIComponent(token)}&by=${by}`, { method: 'POST' });
+    },
+
     // Back to the first question nobody has answered yet.
     resume(token: string) {
       return request<void>(`${base}/resume?token=${encodeURIComponent(token)}`, { method: 'POST' });

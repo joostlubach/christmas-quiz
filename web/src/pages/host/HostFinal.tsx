@@ -1,5 +1,6 @@
 import { HostRoomView } from '../../types';
 import { Podium } from '../../components/Podium';
+import { QuizTitle } from '../../components/QuizTitle';
 import { Celebration } from '../../components/Celebration';
 import { t } from '../../texts';
 
@@ -7,7 +8,7 @@ export function HostFinal({ view, onNext }: { view: HostRoomView; onNext?: () =>
   const hasNext = view.deckIndex < view.deck.length - 1;
   return (
     <div className="page">
-      <h1 className="title">{t('host.final.title')}</h1>
+      <QuizTitle />
       <p className="subtitle">{t('host.final.subtitle')}</p>
       <Podium top={view.leaderboard.slice(0, 3)} />
       <ol className="leaderboard-list">

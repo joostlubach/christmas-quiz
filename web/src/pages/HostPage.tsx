@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, isStaleSession } from '../api'
 import { audio } from '../audio'
 import { GameMode, gameMode } from '../gameMode'
+import { useCreditsCue } from '../hooks/useCreditsCue'
 import { preloadReactionSounds } from '../reactions'
 import { MuteToggle } from '../components/MuteToggle'
 import { JoinQrCorner } from '../components/JoinQrCode'
@@ -53,7 +54,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   const [jumping, setJumping] = useState(false);
 
   useEffect(() => {
-    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'standings', 'credits', 'angels');
+    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'ending', 'credits', 'angels');
     preloadReactionSounds();
   }, []);
 
@@ -90,8 +91,8 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     else audio.stop('storyMusic');
     if (mode === 'questions') audio.loop('quizMusic', QUIZ_MUSIC_VOLUME);
     else audio.stop('quizMusic');
-    if (mode === 'final') audio.play('standings');
-    else audio.stop('standings');
+    if (mode === 'ending') audio.loop('ending', 1);
+    else audio.stop('ending');
     if (mode === 'credits') audio.loop('credits', 1);
     else audio.stop('credits');
   }, [view]);
@@ -126,6 +127,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
 
   // Cmd+Shift+G opens the Go To box: a slide, a new room or the final standings.
   // Cmd+Shift+\ calls time on the question; whoever hasn't answered gets no points.
+  // Cmd+Shift+Left and Right go a slide back or forward, except during a question.
   const onShortcut = useRef<(e: KeyboardEvent) => void>(() => {});
   onShortcut.current = (e) => {
     if (!e.metaKey || !e.shiftKey) return;
@@ -135,6 +137,9 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     } else if (e.code === 'Backslash' && view?.status === 'question') {
       e.preventDefault();
       advance();
+    } else if ((e.code === 'ArrowLeft' || e.code === 'ArrowRight') && session && !(e.target instanceof HTMLInputElement)) {
+      e.preventDefault();
+      host.step(session.hostToken, e.code === 'ArrowLeft' ? -1 : 1);
     }
   };
   useEffect(() => {
@@ -142,6 +147,10 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  const creditsCued = useCreditsCue(view, (index) => {
+    if (session) host.goTo(session.hostToken, index).catch(() => {});
+  });
 
   const start = () => session && host.startGame(session.hostToken);
   const advance = () => session && view && host.advance(session.hostToken, view.status);
@@ -182,7 +191,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
           {view.runthrough && <div className="runthrough-badge">{t('host.runthrough')}</div>}
           {view.status === 'lobby' && <HostLobby view={view} hostToken={session.hostToken} onStart={start} />}
           {view.status === 'category' && <HostCategory view={view} onNext={advance} />}
-          {view.status === 'story' && <HostStory view={view} onNext={advance} />}
+          {view.status === 'story' && <HostStory view={view} creditsCued={creditsCued} onNext={advance} />}
           {view.status === 'intro' && <HostIntro view={view} onStart={advance} />}
           {view.status === 'question' && <HostQuestion view={view} />}
           {view.status === 'reveal' && (

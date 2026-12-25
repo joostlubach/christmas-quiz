@@ -32,6 +32,11 @@ export function HostRoutes(gameToken: symbol) {
       return this.game.goTo(token, index);
     }
 
+    @Post('step')
+    step(@Query('token') token: string, @Query('by', ParseIntPipe) by: number) {
+      return this.game.step(token, by < 0 ? -1 : 1);
+    }
+
     @Post('resume')
     resume(@Query('token') token: string) {
       return this.game.resume(token);

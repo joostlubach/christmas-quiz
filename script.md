@@ -403,8 +403,9 @@ Blooper photos:
 - `web/public/images/blooper-bird.jpg`: A bird lands on fairy Halsema's face as she leans out the window
 - `web/public/images/blooper-frankincense.jpg`: Penny's frankincense box catches fire
 - `web/public/images/blooper-hose.jpg`: A hose was visible for Joey's water breaking
-- `web/public/images/blooper-cheese.jpg`: Bas accidentally says "who wants some cheese" instead of "cheeses", a text balloon from the side says "no it's 'cheeses!'"
-- ...: The hammock collapses  and Joey falls on the ground.
+- `web/public/images/blooper-cheese.jpg`: Bas accidentally says "who wants some cheese" instead of "cheeses", a text balloon from the side says "No, it's 'Cheeses?'!!"
+
+Thanks to Klup for hoseting
 
 
 ## Group photo

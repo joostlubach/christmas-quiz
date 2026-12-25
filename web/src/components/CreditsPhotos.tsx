@@ -2,7 +2,7 @@ import { CREDITS } from '../credits';
 import './CreditsPhotos.css';
 
 // The bloopers on the cork board, left and right of the credits, fading in one by
-// one. The top right is for the group photo (see HostGroupPhoto).
+// one. The top left is for the group photo (see HostGroupPhoto).
 export function CreditsPhotos() {
   return (
     <div className="credits-photos">

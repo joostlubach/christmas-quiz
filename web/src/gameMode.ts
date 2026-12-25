@@ -1,10 +1,11 @@
 import { GroupPhotoStep, RoomStatus } from './types';
 
 // Decides the music.
-export type GameMode = 'lobby' | 'story' | 'questions' | 'final' | 'credits';
+export type GameMode = 'lobby' | 'story' | 'questions' | 'ending' | 'credits';
 
 export function gameMode(status: RoomStatus, groupPhoto?: GroupPhotoStep): GameMode {
-  if (groupPhoto === 'credits' || groupPhoto === 'end') return 'credits';
+  if (groupPhoto === 'waiting') return 'ending';
+  if (groupPhoto) return 'credits';
   switch (status) {
     case 'lobby':
       return 'lobby';
@@ -12,7 +13,7 @@ export function gameMode(status: RoomStatus, groupPhoto?: GroupPhotoStep): GameM
     case 'story':
       return 'story';
     case 'ended':
-      return 'final';
+      return 'ending';
     default:
       return 'questions';
   }

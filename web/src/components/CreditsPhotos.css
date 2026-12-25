@@ -1,6 +1,7 @@
 /* Three on each side, the first of them the group photo. Below the lights. */
 .credits-photos {
   position: fixed;
+  z-index: 2;
   inset: 90px 2vw 2vh;
   display: grid;
   grid-template: repeat(3, minmax(0, 1fr)) / 1fr 1fr;
@@ -14,18 +15,27 @@
   min-height: 0;
   border: 10px solid var(--paper);
   box-shadow: var(--paper-shadow);
-  animation: blooper-in 1.5s ease-out both;
+  /* Moving from the first moment: a standstill at the start looks like a separate step. */
+  animation: blooper-drop 3s cubic-bezier(0.4, 0.15, 0.3, 1) both, blooper-fade 0.8s linear both;
 }
 
-.credits-photos img:nth-child(1) { rotate: -3deg; translate: -1vw 0; }
-.credits-photos img:nth-child(2) { grid-area: 2 / 2; rotate: -2.5deg; translate: -1.5vw 0; }
-.credits-photos img:nth-child(3) { grid-area: 2 / 1; rotate: 3deg; translate: 1.5vw 0; }
-.credits-photos img:nth-child(4) { rotate: 3deg; translate: 1vw 0; }
-.credits-photos img:nth-child(5) { rotate: -2deg; translate: -0.5vw 0; }
+.credits-photos img:nth-child(1) { grid-column: 2; rotate: 3deg; translate: 1vw 0; --from: -20vw 12vh; }
+.credits-photos img:nth-child(2) { rotate: 2.5deg; translate: 1.5vw 0; --from: 20vw 0; }
+.credits-photos img:nth-child(3) { rotate: -3deg; translate: -1.5vw 0; --from: -20vw 0; }
+.credits-photos img:nth-child(4) { rotate: -3deg; translate: -1vw 0; --from: 20vw -12vh; }
+.credits-photos img:nth-child(5) { rotate: 2deg; translate: 0.5vw 0; --from: -20vw -12vh; }
 
-@keyframes blooper-in {
+/* From large near the middle, over the credits, into its slot. */
+@keyframes blooper-drop {
+  from {
+    scale: 1.8;
+    rotate: 0deg;
+    translate: var(--from);
+  }
+}
+
+@keyframes blooper-fade {
   from {
     opacity: 0;
-    scale: 1.08;
   }
 }
