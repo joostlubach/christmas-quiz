@@ -23,7 +23,7 @@ Any other address shows a 404 page.
 
 - Host opens `/host` and types the password (there's no input box: it's checked once you stop typing; the password is `HOST_PASSWORD`, locally in `.env` at the repo root, deployed in Vercel's environment variables), which creates the room, or mirrors the one that's already there. Cmd+Shift+G starts a new one. Cmd+Shift+Left and Right go a slide back or forward: not during a question, and questions that were already answered are skipped, so no answers get lost. The lobby shows a QR code for `/play` on the TV.
 - Players go to `/play` on their phones, pick who they are.
-- Host clicks through: Start → (question countdown, auto-reveals when time's up or host clicks early) → Reveal → next question → ... → Ranking the parents (a minigame without points: everyone's top 5, added up) → Final results/podium → Group photo → Credits.
+- Host clicks through: Start → (question countdown, auto-reveals when time's up or host clicks early) → Reveal → next question → ... → Ranking the parents (a minigame: the closer your top 5 is to everyone's together, the more points) → Final results/podium → Group photo → Credits.
 - Sync between host and players is done by polling (every ~1–1.2s), not WebSockets — this keeps it fully compatible with Vercel serverless functions, at the cost of ~1s of latency, which is unnoticeable for this kind of game.
 - Only "multiple choice / single correct answer" questions are supported for now, matching what you asked for. The types (`server/src/game/types.ts`) are structured so more question types can be added later.
 

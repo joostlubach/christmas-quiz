@@ -283,6 +283,8 @@ export interface HostRoomView {
   optionCounts: number[];
   // Who can be picked, in a top five; `optionCounts` has their points.
   candidates: Candidate[];
+  // Everyone's top five together, as indexes into `candidates`; only once revealed.
+  topFive: number[];
   guesses: HostGuess[];
   afterReveal: 'story' | 'intro' | 'finale';
   playerCount: number;
@@ -392,6 +394,8 @@ export interface PlayerRoomView {
   revealedQuestion: HostQuestionView | null;
   // Who can be picked, in a top five.
   candidates: Candidate[];
+  // Everyone's top five together, as indexes into `candidates`; only once revealed.
+  topFive: number[];
   hasAnswered: boolean;
   lastResult: HostAnswer | null;
   // The player's own avatar key.
@@ -402,7 +406,7 @@ export interface PlayerRoomView {
   playerCount: number;
 }
 
-// The minigame without a right answer: everyone ranks their five favourite candidates.
+// The minigame: everyone ranks their five favourite candidates.
 export interface TopFiveView {
   id: string;
   type: 'top_five';

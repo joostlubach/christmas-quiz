@@ -8,3 +8,18 @@
   width: 40px;
   height: 40px;
 }
+
+.own-top-five-mark {
+  margin-left: auto;
+}
+
+/* Not before the big screen has got to its number one (see HostTopFive). */
+.after-reveal {
+  animation: after-reveal 0.5s ease-out 9.5s both;
+}
+
+@keyframes after-reveal {
+  from {
+    opacity: 0;
+  }
+}

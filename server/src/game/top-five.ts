@@ -1,4 +1,6 @@
-import { Candidate, Room } from './types';
+import { POINT_FACTORS } from './point-factors';
+import { scoreForAnswer } from './room.util';
+import { Candidate, Question, Room } from './types';
 
 // Who can be picked in a top_five: the host, then everyone in the room.
 // Answers are indexes into this, so whoever joins late has to come last.
@@ -21,6 +23,44 @@ export function tallyTopFive(room: Room, questionId: string): number[] {
     });
   }
   return totals;
+}
+
+// The group's own top five, best one first, as indexes into the candidates.
+export function groupTopFive(room: Room, questionId: string): number[] {
+  const candidates = topFiveCandidates(room);
+  const totals = tallyTopFive(room, questionId);
+  return candidates
+    .map((_, i) => i)
+    .filter((i) => totals[i] > 0)
+    .sort((a, b) => totals[b] - totals[a] || candidates[a].name.localeCompare(candidates[b].name))
+    .slice(0, TOP_SIZE);
+}
+
+// Share of credit (0-1) for a top five: per pick, 1 in the same place as the
+// group has them, 0.5 elsewhere in the group's top five.
+export function alignment(picks: number[], group: number[]): number {
+  if (group.length === 0) return 0;
+  const credit = picks.map((pick, place) => (group[place] === pick ? 1 : group.includes(pick) ? 0.5 : 0));
+  return credit.reduce<number>((sum, share) => sum + share, 0) / group.length;
+}
+
+// Points depend on everyone's answers, so they're worked out whenever the room
+// is shown rather than stored with the answer.
+export function scoreTopFives(room: Room): void {
+  for (const question of room.questions) if (question.type === 'top_five') scoreTopFive(room, question);
+}
+
+function scoreTopFive(room: Room, question: Question): void {
+  const group = groupTopFive(room, question.id);
+  for (const player of Object.values(room.players)) {
+    const answer = player.answers[question.id];
+    if (!answer) continue;
+    const share = alignment(answer.selection ?? [], group);
+    const points = scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, answer.answeredAtMs);
+    const pointsAwarded = Math.round(points * (POINT_FACTORS[player.avatar] ?? 1));
+    player.score += pointsAwarded - answer.pointsAwarded;
+    player.answers[question.id] = { ...answer, pointsAwarded, correct: share === 1 };
+  }
 }
 
 // Leans towards the first few candidates, so that a runthrough has clear winners.

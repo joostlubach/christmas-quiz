@@ -144,8 +144,8 @@ export interface Family {
   kids: { name: string; birthMother: number }[];
 }
 
-// A minigame without a right answer or points: players rank their five
-// favourite candidates (see top-five.ts), and the results add them all up.
+// The minigame: players rank their five favourite candidates (see
+// top-five.ts), and score by how close they are to everyone's together.
 export interface TopFiveQuestion extends QuestionBase {
   type: 'top_five';
   // Which one it is, out of how many in a row.
@@ -269,7 +269,6 @@ export type AfterReveal = 'story' | 'intro' | 'finale';
 export interface HostRoomView {
   status: RoomStatus;
   currentQuestionIndex: number;
-  // Without the minigames.
   totalQuestions: number;
   questionStartedAt: number | null;
   question: HostQuestionView | null;
@@ -285,6 +284,8 @@ export interface HostRoomView {
   optionCounts: number[];
   // Who can be picked, in a top five.
   candidates: Candidate[];
+  // Everyone's top five together, as indexes into `candidates`; only once revealed.
+  topFive: number[];
   // Only once revealed.
   guesses: HostGuess[];
   // Where advancing from the reveal goes.
@@ -313,7 +314,6 @@ export type PlayerQuestionView = DistributiveOmit<
 export interface PlayerRoomView {
   status: RoomStatus;
   currentQuestionIndex: number;
-  // Without the minigames.
   totalQuestions: number;
   questionStartedAt: number | null;
   question: PlayerQuestionView | null;
@@ -321,6 +321,8 @@ export interface PlayerRoomView {
   revealedQuestion: HostQuestionView | null;
   // Who can be picked, in a top five.
   candidates: Candidate[];
+  // Everyone's top five together, as indexes into `candidates`; only once revealed.
+  topFive: number[];
   hasAnswered: boolean;
   lastResult: PlayerAnswer | null;
   // The player's own avatar key.

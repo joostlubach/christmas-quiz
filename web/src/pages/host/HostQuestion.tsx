@@ -8,6 +8,7 @@ import { PriceMap } from '../../components/PriceMap';
 import { RouteStepIcon } from '../../components/RouteStepIcon';
 import { formatPrice } from '../../priceMap';
 import { t } from '../../texts';
+import { topFiveHeader } from './topFiveHeader';
 
 // Answering is open; the server moves on to the reveal once time is up or everyone has answered.
 // On /runthrough the question isn't running: no clock, no tally.
@@ -19,7 +20,7 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
     <div className="page">
       <div className="hint">
         {question.type === 'top_five'
-          ? t('host.topFive.header', { round: question.round, rounds: question.rounds })
+          ? topFiveHeader(view, question)
           : t('host.questionHeader', {
               number: view.currentQuestionIndex + 1,
               total: view.totalQuestions,

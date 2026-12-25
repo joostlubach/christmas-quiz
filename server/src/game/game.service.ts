@@ -14,7 +14,7 @@ import { POINT_FACTORS } from './point-factors';
 import { countCorrectPrices, priceOptions } from './price-map';
 import { addNpcs, answerForNpcs, planNpcAnswers } from './npc';
 import { buildDeck, DeckSlide } from './deck';
-import { cleanTopFive, tallyTopFive, topFiveCandidates } from './top-five';
+import { cleanTopFive, groupTopFive, scoreTopFives, tallyTopFive, topFiveCandidates } from './top-five';
 import { multiSelectTotal, scoreMultiSelect } from './multi-select';
 import { scoreNumberGuess } from './number-guess';
 import { babyNames, correctTies, countRightTies } from './family-tree';
@@ -309,6 +309,7 @@ export class GameService {
       }
       selection = cleanTopFive(answer, topFiveCandidates(room).length);
       value = selection.length;
+      // Depends on everyone's answers: see scoreTopFives.
       correct = false;
       pointsAwarded = 0;
     } else {
@@ -387,6 +388,7 @@ export class GameService {
   }
 
   private toHostView(room: Room): HostRoomView {
+    scoreTopFives(room);
     const deck = buildDeck(room.questions);
     const question = room.questions[room.currentQuestionIndex] ?? null;
     const revealed = room.status === 'reveal' || room.status === 'ended';
@@ -453,7 +455,7 @@ export class GameService {
     return {
       status: room.status,
       currentQuestionIndex: room.currentQuestionIndex,
-      totalQuestions: room.questions.filter((q) => q.type !== 'top_five').length,
+      totalQuestions: room.questions.length,
       questionStartedAt: room.questionStartedAt,
       question: hostQuestionView(question, revealed),
       category: categoryView(room),
@@ -464,6 +466,7 @@ export class GameService {
       answeredCount,
       optionCounts,
       candidates: question?.type === 'top_five' ? topFiveCandidates(room) : [],
+      topFive: question?.type === 'top_five' && revealed ? groupTopFive(room, question.id) : [],
       guesses,
       afterReveal: afterReveal(deck[room.deckIndex + 1]),
       playerCount: Object.keys(room.players).length,
@@ -474,6 +477,7 @@ export class GameService {
   }
 
   private toPlayerView(room: Room, player: Player): PlayerRoomView {
+    scoreTopFives(room);
     const question = room.questions[room.currentQuestionIndex] ?? null;
     const revealed = room.status === 'reveal' || room.status === 'ended';
     const board = this.leaderboard(room);
@@ -590,11 +594,12 @@ export class GameService {
     return {
       status: room.status,
       currentQuestionIndex: room.currentQuestionIndex,
-      totalQuestions: room.questions.filter((q) => q.type !== 'top_five').length,
+      totalQuestions: room.questions.length,
       questionStartedAt: room.questionStartedAt,
       question: playerQuestion,
       revealedQuestion: room.status === 'reveal' ? hostQuestionView(question, true) : null,
       candidates: question?.type === 'top_five' ? topFiveCandidates(room) : [],
+      topFive: question?.type === 'top_five' && revealed ? groupTopFive(room, question.id) : [],
       hasAnswered: question ? Boolean(player.answers[question.id]) : false,
       lastResult: question ? player.answers[question.id] ?? null : null,
       avatar: player.avatar,

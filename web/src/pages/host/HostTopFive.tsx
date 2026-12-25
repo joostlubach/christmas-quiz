@@ -7,11 +7,7 @@ import './HostTopFive.css';
 // A conundrum's results: everyone's top fives added up, from number five to the winner.
 export function HostTopFive({ view, onNext }: { view: HostRoomView; onNext?: () => void }) {
   const question = view.question!;
-  const top = view.candidates
-    .map((candidate, i) => ({ ...candidate, points: view.optionCounts[i] ?? 0 }))
-    .filter(({ points }) => points > 0)
-    .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
-    .slice(0, 5);
+  const top = view.topFive.map((i) => ({ ...view.candidates[i], points: view.optionCounts[i] ?? 0 }));
   const most = top[0]?.points ?? 1;
 
   return (
@@ -26,7 +22,7 @@ export function HostTopFive({ view, onNext }: { view: HostRoomView; onNext?: () 
             <img src={avatarSrc(avatar)} alt="" className="avatar-img" />
             <div className="top-five-bar" style={{ width: `${(points / most) * 100}%` }}>
               <b>{name}</b>
-              <span>{t('host.topFive.points', { points })}</span>
+              <span>{t('host.topFive.votes', { points })}</span>
             </div>
           </li>
         ))}

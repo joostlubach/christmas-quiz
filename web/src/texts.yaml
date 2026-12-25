@@ -72,10 +72,10 @@ host:
 
   # The minigame, once per conundrum.
   topFive:
-    header: "Minigame · Conundrum {round} of {rounds}"
+    header: "Question {number} / {total} · Conundrum {round} of {rounds}"
     instruction: "Make your top 5 on your phone!"
     revealTitle: "Our top 5"
-    points: "{points} points"
+    votes: "❤️ {points}"
     noAnswers: "Nobody picked anyone. Poor Cheeses!"
     next: "➡️ Next conundrum"
 
@@ -180,6 +180,8 @@ player:
   topFive:
     yours: "Your top 5"
     none: "You didn't pick anyone! ⏰"
+    # ✅ same place as on the big screen, 👌 in there but in another place.
+    legend: "✅ same place · 👌 in our top 5"
 
   # During the final results.
   final:
