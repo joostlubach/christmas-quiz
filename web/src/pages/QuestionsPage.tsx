@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
-import { keepAudioUnlocked } from '../audioSequencer';
+import { keepAudioUnlocked } from '../audioUnlock';
 import { QuestionInput } from '../types';
 import { MuteToggle } from '../components/MuteToggle';
 import { QuestionNavigator } from './questions/QuestionNavigator';

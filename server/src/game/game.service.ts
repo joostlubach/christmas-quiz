@@ -1,23 +1,9 @@
 import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { RoomStore } from '../storage/store.interface';
-import { AnswerEntry } from '../storage/room-parts';
 import {
-  countCorrectFloors,
-  countCorrectGroupings,
-  countCorrectMenuPicks,
-  countCorrectPlacements,
-  HamLine,
   isCorrectOption,
-  mapDistanceKm,
   newToken,
-  scoreCount,
-  scoreDistance,
   scoreForAnswer,
-  scoreEstimate,
-  scoreHamCut,
-  scoreSketch,
-  scoreTraceMarks,
-  totalPlacements,
   rankOptions,
   scoreRank,
 } from './room.util';
@@ -28,35 +14,25 @@ import { POINT_FACTORS } from './point-factors';
 import { countCorrectPrices, priceOptions } from './price-map';
 import { addNpcs, answerForNpcs, planNpcAnswers } from './npc';
 import { buildDeck, DeckSlide } from './deck';
-import { isRealAnswer, matchAnswers, matchesOpenAnswer, scoreHitList } from './open-answer';
 import { multiSelectTotal, scoreMultiSelect } from './multi-select';
 import { scoreNumberGuess } from './number-guess';
 import { babyNames, correctTies, countRightTies } from './family-tree';
 import { scoreRoute } from './route-build';
-import { hostQuestionView, sortedGroups, sortedPeople } from './host-question';
+import { hostQuestionView } from './host-question';
 import {
   AfterReveal,
-  AnswerDetail,
   CategoryView,
   HostGuess,
   HostPlayerAnswer,
   HostRoomView,
   LeaderboardEntry,
   Player,
-  PlayerAnswer,
   PlayerQuestionView,
   PlayerRoomView,
-  Point,
-  Question,
   ReactionKind,
-  OpenAnswerQuestion,
   Room,
   RoomStatus,
   SlideKind,
-  RulingPick,
-  SituationSketchQuestion,
-  SketchPlacement,
-  Slide,
 } from './types';
 
 // One per room: the real one and the runthrough one (see game.module.ts).
@@ -136,7 +112,7 @@ export class GameService {
     const room = await this.requireHost(hostToken);
     if (from && room.status !== from) return;
 
-    if (room.status === 'lobby' || room.status === 'ended') return;
+    if (room.status === 'lobby') return;
     if (room.status === 'intro') {
       room.status = 'question';
       room.questionStartedAt = Date.now();
@@ -144,80 +120,9 @@ export class GameService {
     } else if (room.status === 'question') {
       await this.reveal(room);
     } else {
-      const question = room.questions[room.currentQuestionIndex];
-      if (room.status === 'reveal' && question.type === 'open_answer' && question.rivalAnswerFrom) {
-        if (!room.rivalRevealed) {
-          room.rivalRevealed = true;
-          await this.store.set(room);
-          return;
-        }
-        // The host has to rule first (see rule).
-        if (question.correctAnswer === undefined) return;
-      }
       if (room.deckIndex + 1 < buildDeck(room.questions).length) this.enterSlide(room, room.deckIndex + 1);
     }
     await this.store.set(room);
-  }
-
-  // The host types the right answer to an open question at its reveal; every
-  // typed answer is (re)scored against it. Can be redone to fix a typo.
-  async grade(hostToken: string, correctAnswer: string): Promise<void> {
-    const room = await this.requireHost(hostToken);
-    const question = room.questions[room.currentQuestionIndex];
-    if (!question || question.type !== 'open_answer') throw new BadRequestException('Not an open question');
-    if (room.status !== 'reveal') throw new BadRequestException('Answers can only be checked at the reveal');
-    const keeper = playerWithAvatar(room, question.answerFrom);
-    await this.store.setAnswers(this.gradeOpenAnswers(room, question, correctAnswer, keeper ? [keeper.id] : []));
-    await this.store.set(room);
-  }
-
-  // At the reveal of an open question with a rival, once the rival's answer
-  // is shown: the host picks whose answer counts, or that nobody scores.
-  // Can be redone.
-  async rule(hostToken: string, pick: RulingPick): Promise<void> {
-    const room = await this.requireHost(hostToken);
-    const question = room.questions[room.currentQuestionIndex];
-    if (question?.type !== 'open_answer' || !question.rivalAnswerFrom) throw new BadRequestException('Nothing to rule on');
-    if (room.status !== 'reveal' || !room.rivalRevealed) throw new BadRequestException('Reveal both answers first');
-    const keeper = playerWithAvatar(room, question.answerFrom);
-    const rival = playerWithAvatar(room, question.rivalAnswerFrom);
-    const source = pick === 'answerFrom' ? keeper : pick === 'rival' ? rival : undefined;
-    const text = source?.answers[question.id]?.text;
-    if (pick !== 'nobody' && !isRealAnswer(text)) throw new BadRequestException('They did not answer');
-    const sourceIds = [keeper, rival].flatMap((p) => (p ? [p.id] : []));
-    await this.store.setAnswers(this.gradeOpenAnswers(room, question, pick === 'nobody' ? null : text!, sourceIds));
-    await this.store.set(room);
-  }
-
-  // (Re)scores every typed answer against `correctAnswer`, or none of them
-  // when it's null. The players who supplied an answer keep what they had
-  // (nothing, or a penalty for not answering) -- they knew it.
-  // Returns the rescored answers, to be saved.
-  private gradeOpenAnswers(
-    room: Room,
-    question: OpenAnswerQuestion,
-    correctAnswer: string | null,
-    sourceIds: string[],
-  ): AnswerEntry[] {
-    question.correctAnswer = correctAnswer?.trim() ?? null;
-    const entries: AnswerEntry[] = [];
-    for (const player of Object.values(room.players)) {
-      const answer = player.answers[question.id];
-      // NPCs' made-up scores stand; they never typed anything to check.
-      if (!answer || player.npc) continue;
-      player.score -= answer.pointsAwarded;
-      answer.correct = question.correctAnswer !== null && matchesOpenAnswer(answer.text ?? '', question.correctAnswer);
-      answer.value = answer.correct ? 1 : 0;
-      if (!sourceIds.includes(player.id)) {
-        answer.pointsAwarded = scaledPoints(
-          player,
-          answer.correct ? scoreForAnswer(question.points, question.timeLimitSec, answer.answeredAtMs) : 0,
-        );
-      }
-      player.score += answer.pointsAwarded;
-      entries.push({ playerId: player.id, questionId: question.id, answer });
-    }
-    return entries;
   }
 
   // Host shortcut: straight to a slide (zero-based). A question starts over,
@@ -229,7 +134,6 @@ export class GameService {
     if (!target) throw new BadRequestException('No such slide');
     if (target.kind === 'question') {
       const question = room.questions[target.question];
-      if (question.type === 'open_answer') question.correctAnswer = undefined;
       const answered = Object.values(room.players).filter((p) => p.answers[question.id]);
       await this.store.deleteAnswers(question.id, answered.map((p) => p.id));
       for (const player of answered) {
@@ -248,14 +152,14 @@ export class GameService {
     const players = Object.values(room.players);
     const index = room.questions.findIndex((q) => !players.some((p) => p.answers[q.id]));
     const deck = buildDeck(room.questions);
-    this.enterSlide(room, index === -1 ? deck.length - 1 : deck.findIndex((s) => s.kind === 'question' && s.question === index));
+    this.enterSlide(room, deck.findIndex((s) => (index === -1 ? s.final : s.kind === 'question' && s.question === index)));
     await this.store.set(room);
   }
 
   // Host shortcut: straight to the final standings, from wherever the game is.
   async finish(hostToken: string): Promise<void> {
     const room = await this.requireHost(hostToken);
-    this.enterSlide(room, buildDeck(room.questions).length - 1);
+    this.enterSlide(room, buildDeck(room.questions).findIndex((s) => s.final));
     await this.store.set(room);
   }
 
@@ -266,7 +170,6 @@ export class GameService {
     if (slide.kind === 'question') {
       room.questionStartedAt = null;
       delete room.npcAnswers;
-      delete room.rivalRevealed;
     }
     room.status = STATUS_OF[slide.kind];
     if (slide.final) room.status = 'ended';
@@ -294,42 +197,13 @@ export class GameService {
     room.status = 'reveal';
     room.deckIndex += 1;
     const question = room.questions[room.currentQuestionIndex];
-    if (question.type === 'open_answer') {
-      await this.store.setAnswers([
-        ...this.penalizeNoAnswer(room, question),
-        // With a rival, the host rules on the answer instead (see rule).
-        ...(question.rivalAnswerFrom ? [] : this.gradeByAnswerKey(room, question)),
-      ]);
-    }
     await Promise.all(answerForNpcs(room, question).map((entry) => this.store.addAnswer(entry)));
-  }
-
-  // An open question with `answerFrom` is scored against that player's own
-  // answer. If they didn't answer, the host types the answer in instead.
-  private gradeByAnswerKey(room: Room, question: OpenAnswerQuestion): AnswerEntry[] {
-    const keeper = playerWithAvatar(room, question.answerFrom);
-    const text = keeper?.answers[question.id]?.text;
-    return keeper && isRealAnswer(text) ? this.gradeOpenAnswers(room, question, text!, [keeper.id]) : [];
-  }
-
-  // The answer key player loses `noAnswerPenalty` points if they're playing
-  // but didn't really answer. Kept on their answer, so replaying the question undoes it.
-  private penalizeNoAnswer(room: Room, question: OpenAnswerQuestion): AnswerEntry[] {
-    const keeper = playerWithAvatar(room, question.answerFrom);
-    if (!keeper || !question.noAnswerPenalty || isRealAnswer(keeper.answers[question.id]?.text)) return [];
-    const answer: PlayerAnswer = {
-      ...(keeper.answers[question.id] ?? { answeredAtMs: question.timeLimitSec * 1000, value: 0, correct: false }),
-      pointsAwarded: -question.noAnswerPenalty,
-    };
-    keeper.score += answer.pointsAwarded - (keeper.answers[question.id]?.pointsAwarded ?? 0);
-    keeper.answers[question.id] = answer;
-    return [{ playerId: keeper.id, questionId: question.id, answer }];
   }
 
   async submitAnswer(
     playerId: string,
     playerToken: string,
-    answer: number | string | string[] | string[][] | SketchPlacement[] | HamLine | number[] | Point[][] | Point,
+    answer: number | number[],
   ): Promise<void> {
     const room = await this.requireRoom();
     const player = room.players[playerId];
@@ -349,143 +223,35 @@ export class GameService {
     let correct: boolean;
     let pointsAwarded: number;
     let selection: number[] | undefined;
-    let text: string | undefined;
-    let point: Point | undefined;
-    let detail: AnswerDetail | undefined;
 
-    if (question.type === 'podium_order') {
-      if (!Array.isArray(answer) || answer.some((group) => !Array.isArray(group))) {
+    if (question.type === 'price_map') {
+      if (!Array.isArray(answer)) {
         throw new ForbiddenException('Wrong answer shape for this question');
       }
-      // Partial credit per correctly placed driver; `correct` only when all are right.
-      const total = totalPlacements(question.correctOrder);
-      value = countCorrectPlacements(answer as string[][], question.correctOrder);
-      detail = { order: answer as string[][] };
-      correct = value === total;
-      pointsAwarded =
-        value > 0 ? scoreForAnswer(Math.round((question.points * value) / total), question.timeLimitSec, elapsedMs) : 0;
-    } else if (question.type === 'travel_map') {
-      if (!Array.isArray(answer) || answer.some((group) => !Array.isArray(group))) {
-        throw new ForbiddenException('Wrong answer shape for this question');
-      }
-      // Partial credit per person placed at the right stop.
-      const total = totalPlacements(question.correctGroups);
-      value = countCorrectGroupings(answer as string[][], question.correctGroups);
-      detail = { order: answer as string[][] };
-      correct = value === total;
-      pointsAwarded =
-        value > 0 ? scoreForAnswer(Math.round((question.points * value) / total), question.timeLimitSec, elapsedMs) : 0;
-    } else if (question.type === 'situation_sketch') {
-      if (!isPlacements(answer)) throw new ForbiddenException('Wrong answer shape for this question');
-      // Partial credit for how close each piece is to where it really was.
-      value = scoreSketch(answer, question.correctPlacements, zoomedAspectRatio(question));
-      detail = { placements: answer };
-      correct = value >= SITUATION_SKETCH_CORRECT;
-      pointsAwarded = value > 0 ? scoreForAnswer(Math.round((question.points * value) / 100), question.timeLimitSec, elapsedMs) : 0;
-    } else if (question.type === 'ham_cut') {
-      if (Array.isArray(answer) || typeof answer !== 'object' || !('p1' in answer) || !('p2' in answer)) {
-        throw new ForbiddenException('Wrong answer shape for this question');
-      }
-      // Partial credit for how close to a perfect 50/50 split the cut is.
-      value = scoreHamCut(answer, question.rows);
-      detail = { line: { p1: answer.p1, p2: answer.p2 } };
-      correct = value >= 95;
-      pointsAwarded = value > 0 ? scoreForAnswer(Math.round((question.points * value) / 100), question.timeLimitSec, elapsedMs) : 0;
-    } else if (question.type === 'money_vase') {
-      if (typeof answer !== 'number') throw new ForbiddenException('Wrong answer shape for this question');
-      // Partial credit for how close the estimate is; within 1% counts as correct.
-      value = answer;
-      const closeness = scoreEstimate(value, question.correctCents);
-      correct = closeness >= MONEY_VASE_CORRECT;
-      pointsAwarded =
-        closeness > 0 ? scoreForAnswer(Math.round((question.points * closeness) / 100), question.timeLimitSec, elapsedMs) : 0;
-    } else if (question.type === 'map_pin') {
-      if (!isPoint(answer)) throw new ForbiddenException('Wrong answer shape for this question');
-      // Partial credit for how close to the right spot it was dropped.
-      point = { x: answer.x, y: answer.y };
-      const km = mapDistanceKm(point, question.answer, question.aspectRatio, question.mapWidthKm);
-      const share = scoreDistance(km, question.fullPointsKm, question.zeroPointsKm);
-      value = Math.round(km);
-      correct = km <= question.fullPointsKm;
-      pointsAwarded =
-        share > 0 ? scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, elapsedMs) : 0;
-    } else if (question.type === 'trace_marks') {
-      if (!isStrokes(answer)) throw new ForbiddenException('Wrong answer shape for this question');
-      // Partial credit for how closely the drawing matches the real marks.
-      value = scoreTraceMarks(answer, question.marks, question.aspectRatio);
-      detail = { strokes: answer };
-      correct = value >= TRACE_MARKS_CORRECT;
-      pointsAwarded = value > 0 ? scoreForAnswer(Math.round((question.points * value) / 100), question.timeLimitSec, elapsedMs) : 0;
-    } else if (question.type === 'open_answer') {
-      if (typeof answer !== 'string') throw new ForbiddenException('Wrong answer shape for this question');
-      // Scored later, once the host types in the right answer (see grade).
-      text = answer.trim().slice(0, OPEN_ANSWER_MAX_LENGTH);
-      value = 0;
-      correct = false;
-      pointsAwarded = 0;
-    } else if (question.type === 'multi_text') {
-      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'string')) {
-        throw new ForbiddenException('Wrong answer shape for this question');
-      }
-      // Partial credit per right answer typed, more for ones higher up the list.
-      const texts = (answer as string[]).map((t) => t.trim().slice(0, OPEN_ANSWER_MAX_LENGTH));
-      text = texts.filter(Boolean).join(' / ');
-      const matched = matchAnswers(texts.slice(0, question.boxes), question.correctAnswers);
-      const share = scoreHitList(matched, question.correctAnswers.length, question.boxes);
-      selection = matched;
-      value = matched.length;
-      correct = value === question.boxes;
-      pointsAwarded =
-        share > 0 ? scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, elapsedMs) : 0;
-    } else if (question.type === 'menu_order') {
-      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
-        throw new ForbiddenException('Wrong answer shape for this question');
-      }
-      // Partial credit per course ordered right.
-      selection = answer as number[];
-      const total = question.menu.length;
-      value = countCorrectMenuPicks(selection, question.menu, question.correctIndexes);
-      correct = value === total;
-      pointsAwarded =
-        value > 0 ? scoreForAnswer(Math.round((question.points * value) / total), question.timeLimitSec, elapsedMs) : 0;
-    } else if (question.type === 'photo_floors') {
-      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
-        throw new ForbiddenException('Wrong answer shape for this question');
-      }
-      // Partial credit per photo. No speed bonus: the photos set the pace.
-      selection = (answer as number[]).slice(0, question.photos.length);
-      const total = question.photos.length;
-      value = countCorrectFloors(selection, question.photos);
-      correct = value === total;
-      pointsAwarded = Math.round((question.points * value) / total);
-    } else if (question.type === 'price_map') {
-      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
-        throw new ForbiddenException('Wrong answer shape for this question');
-      }
-      selection = (answer as number[]).slice(0, question.hotels.length);
+      selection = answer.slice(0, question.hotels.length);
       const total = question.hotels.length;
       value = countCorrectPrices(selection, question.hotels);
       correct = value === total;
       pointsAwarded =
         value > 0 ? scoreForAnswer(Math.round((question.points * value) / total), question.timeLimitSec, elapsedMs) : 0;
     } else if (question.type === 'rank_order') {
-      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
+      if (!Array.isArray(answer)) {
         throw new ForbiddenException('Wrong answer shape for this question');
       }
       // Partial credit per item in (or next to) its right place.
-      selection = (answer as number[]).slice(0, question.items.length);
+      selection = answer.slice(0, question.items.length);
       const { share, exact } = scoreRank(selection, question.items);
       value = exact;
       correct = exact === question.items.length;
       pointsAwarded =
         share > 0 ? scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, elapsedMs) : 0;
     } else if (question.type === 'multi_select') {
-      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
+      if (!Array.isArray(answer)) {
         throw new ForbiddenException('Wrong answer shape for this question');
       }
       // Partial credit per correctly-set checkbox (leaving a wrong one unchecked
       // counts too), or with `perHit`, per right one ticked.
-      selection = answer as number[];
+      selection = answer;
       const scored = scoreMultiSelect(question, selection);
       value = scored.value;
       correct = scored.correct;
@@ -501,34 +267,26 @@ export class GameService {
       pointsAwarded =
         share > 0 ? scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, elapsedMs) : 0;
     } else if (question.type === 'route_build') {
-      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
+      if (!Array.isArray(answer)) {
         throw new ForbiddenException('Wrong answer shape for this question');
       }
       // Partial credit per step in its right place, on the closest right route.
-      selection = (answer as number[]).slice(0, ROUTE_MAX_STEPS);
+      selection = answer.slice(0, ROUTE_MAX_STEPS);
       const { share, exact } = scoreRoute(selection, question.routes);
       value = exact;
       correct = share === 1;
       pointsAwarded =
         share > 0 ? scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, elapsedMs) : 0;
     } else if (question.type === 'family_tree') {
-      if (!Array.isArray(answer) || answer.some((v) => typeof v !== 'number')) {
+      if (!Array.isArray(answer)) {
         throw new ForbiddenException('Wrong answer shape for this question');
       }
       const total = correctTies(question.families).length;
-      selection = (answer as number[]).slice(0, total);
+      selection = answer.slice(0, total);
       value = countRightTies(selection, question.families);
       correct = value === total * 2;
       pointsAwarded =
         value > 0 ? scoreForAnswer(Math.round((question.points * value) / (total * 2)), question.timeLimitSec, elapsedMs) : 0;
-    } else if (question.type === 'drag_count') {
-      if (typeof answer !== 'number') throw new ForbiddenException('Wrong answer shape for this question');
-      // Full points when exact; close guesses can earn a share (see nearMisses).
-      value = answer;
-      const share = scoreCount(value, question.correctCount, question.nearMisses);
-      correct = share === 1;
-      pointsAwarded =
-        share > 0 ? scoreForAnswer(Math.round(question.points * share), question.timeLimitSec, elapsedMs) : 0;
     } else {
       if (typeof answer !== 'number') throw new ForbiddenException('Wrong answer shape for this question');
       value = answer;
@@ -546,9 +304,6 @@ export class GameService {
       correct,
       pointsAwarded,
       ...(selection ? { selection } : {}),
-      ...(text !== undefined ? { text } : {}),
-      ...(point ? { point } : {}),
-      ...(detail ? { detail } : {}),
     };
     // Only the answer itself is written, so answers arriving at the same time can't overwrite each other.
     await this.store.addAnswer({ playerId, questionId: question.id, answer: saved });
@@ -622,11 +377,6 @@ export class GameService {
         ? question.options.map(
             (_, i) => Object.values(room.players).filter((p) => p.answers[question.id]?.value === i).length,
           )
-        : question.type === 'multi_text'
-        ? question.correctAnswers.map(
-            (_, i) =>
-              Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.includes(i)).length,
-          )
         : question.type === 'price_map'
         ? question.hotels.map((hotel, h) => {
             const options = priceOptions(question.hotels);
@@ -646,11 +396,6 @@ export class GameService {
             (_, i) =>
               Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.includes(i)).length,
           )
-        : question.type === 'photo_floors'
-        ? question.photos.map(
-            (photo, i) =>
-              Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.[i] === photo.floor).length,
-          )
         : question.type === 'route_build'
         ? question.routes.map(
             (route) =>
@@ -664,13 +409,6 @@ export class GameService {
             (right, b) =>
               Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.[b] === right).length,
           )
-        : question.type === 'menu_order'
-        ? question.menu
-            .flatMap((course) => course.dishes)
-            .map(
-              (_, i) =>
-                Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.includes(i)).length,
-            )
         : [];
     const guesses: HostGuess[] =
       question && revealed
@@ -682,8 +420,6 @@ export class GameService {
               avatar: p.avatar,
               value: p.answers[question.id].value,
               correct: p.answers[question.id].correct,
-              text: p.answers[question.id].text,
-              point: p.answers[question.id].point,
               pointsAwarded: p.answers[question.id].pointsAwarded,
             }))
         : [];
@@ -703,7 +439,6 @@ export class GameService {
       optionCounts,
       guesses,
       afterReveal: afterReveal(deck[room.deckIndex + 1]),
-      rivalRevealed: Boolean(room.rivalRevealed),
       playerCount: Object.keys(room.players).length,
       players: Object.values(room.players).map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score })),
       leaderboard: this.leaderboard(room),
@@ -720,18 +455,7 @@ export class GameService {
 
     let playerQuestion: PlayerQuestionView | null = null;
     if (question && room.status === 'question') {
-      if (question.type === 'podium_order') {
-        playerQuestion = {
-          id: question.id,
-          type: 'podium_order',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          groups: sortedGroups(question.correctOrder),
-          groupLabels: question.groupLabels,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'multiple_choice') {
+      if (question.type === 'multiple_choice') {
         playerQuestion = {
           id: question.id,
           type: 'multiple_choice',
@@ -739,119 +463,6 @@ export class GameService {
           text: question.playerText ?? question.text,
           options: question.options,
           imageUrl: question.imageUrl,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'open_answer') {
-        playerQuestion = {
-          id: question.id,
-          type: 'open_answer',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'multi_text') {
-        playerQuestion = {
-          id: question.id,
-          type: 'multi_text',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          boxes: question.boxes,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'menu_order') {
-        playerQuestion = {
-          id: question.id,
-          type: 'menu_order',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          menu: question.menu,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'situation_sketch') {
-        playerQuestion = {
-          id: question.id,
-          type: 'situation_sketch',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          mapUrl: question.mapUrl,
-          aspectRatio: question.aspectRatio,
-          zoom: question.zoom,
-          pieces: question.pieces,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'ham_cut') {
-        playerQuestion = {
-          id: question.id,
-          type: 'ham_cut',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          imageUrl: question.imageUrl,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'trace_marks') {
-        playerQuestion = {
-          id: question.id,
-          type: 'trace_marks',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          imageUrl: question.imageUrl,
-          aspectRatio: question.aspectRatio,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'travel_map') {
-        playerQuestion = {
-          id: question.id,
-          type: 'travel_map',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          mapUrl: question.mapUrl,
-          aspectRatio: question.aspectRatio,
-          landmarks: question.landmarks,
-          stops: question.stops,
-          people: sortedPeople(question.correctGroups),
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'money_vase') {
-        playerQuestion = {
-          id: question.id,
-          type: 'money_vase',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          denominations: question.denominations,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'map_pin') {
-        playerQuestion = {
-          id: question.id,
-          type: 'map_pin',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          mapUrl: question.mapUrl,
-          aspectRatio: question.aspectRatio,
-          mapWidthKm: question.mapWidthKm,
-          fullPointsKm: question.fullPointsKm,
-          zeroPointsKm: question.zeroPointsKm,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
-      } else if (question.type === 'photo_floors') {
-        playerQuestion = {
-          id: question.id,
-          type: 'photo_floors',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          floors: question.floors,
-          photoUrls: question.photos.map((photo) => photo.imageUrl),
-          photoTimeSec: question.photoTimeSec,
           timeLimitSec: question.timeLimitSec,
           points: question.points,
         };
@@ -922,16 +533,6 @@ export class GameService {
           timeLimitSec: question.timeLimitSec,
           points: question.points,
         };
-      } else {
-        playerQuestion = {
-          id: question.id,
-          type: 'drag_count',
-          title: question.title,
-          text: question.playerText ?? question.text,
-          dragLabel: question.dragLabel,
-          timeLimitSec: question.timeLimitSec,
-          points: question.points,
-        };
       }
     }
 
@@ -940,23 +541,12 @@ export class GameService {
       if (question.type === 'multiple_choice') {
         correctValue = Array.isArray(question.correctIndex) ? question.correctIndex[0] : question.correctIndex;
       }
-      else if (question.type === 'drag_count') correctValue = question.correctCount;
-      else if (question.type === 'podium_order') correctValue = totalPlacements(question.correctOrder);
-      else if (question.type === 'travel_map') correctValue = totalPlacements(question.correctGroups);
-      else if (question.type === 'money_vase') correctValue = question.correctCents;
-      else if (question.type === 'map_pin') correctValue = 0;
-      else if (question.type === 'ham_cut' || question.type === 'trace_marks' || question.type === 'situation_sketch') {
-        correctValue = 100;
-      }
       else if (question.type === 'multi_select') correctValue = multiSelectTotal(question);
       else if (question.type === 'number_guess') correctValue = question.correctNumber;
       else if (question.type === 'route_build') correctValue = Math.max(...question.routes.map((r) => r.length));
       else if (question.type === 'family_tree') correctValue = correctTies(question.families).length * 2;
       else if (question.type === 'rank_order') correctValue = question.items.length;
       else if (question.type === 'price_map') correctValue = question.hotels.length;
-      else if (question.type === 'photo_floors') correctValue = question.photos.length;
-      else if (question.type === 'menu_order') correctValue = question.menu.length;
-      else if (question.type === 'multi_text') correctValue = question.boxes;
       else correctValue = 1;
     }
 
@@ -968,7 +558,6 @@ export class GameService {
       question: playerQuestion,
       revealedQuestion: room.status === 'reveal' ? hostQuestionView(question, true) : null,
       hasAnswered: question ? Boolean(player.answers[question.id]) : false,
-      awaitingGrading: question?.type === 'open_answer' && revealed && question.correctAnswer === undefined,
       lastResult: question ? player.answers[question.id] ?? null : null,
       avatar: player.avatar,
       correctValue,
@@ -1055,10 +644,6 @@ function scaledPoints(player: Player, points: number): number {
   return Math.round(points * (POINT_FACTORS[player.avatar] ?? 1));
 }
 
-function playerWithAvatar(room: Room, avatar: string | undefined): Player | undefined {
-  return avatar ? Object.values(room.players).find((p) => p.avatar === avatar) : undefined;
-}
-
 function categoryView(room: Room): CategoryView | null {
   const key = room.questions[room.currentQuestionIndex]?.category;
   return (key && CATEGORIES[key as keyof typeof CATEGORIES]) || null;
@@ -1085,51 +670,9 @@ const STATUS_OF: Record<SlideKind, RoomStatus> = {
   leaderboard: 'leaderboard',
 };
 const ROUTE_MAX_STEPS = 20;
-const OPEN_ANSWER_MAX_LENGTH = 100;
 // After everyone has answered, give the last one a moment to look up.
 const ALL_ANSWERED_DELAY_MS = 2000;
 // Answers auto-submitted by phones as their countdown hits zero still count.
 const LATE_ANSWER_GRACE_MS = 1500;
 // Reactions older than this aren't sent to the host anymore.
 const REACTION_WINDOW_MS = 10_000;
-const TRACE_MARKS_CORRECT = 80;
-const SITUATION_SKETCH_CORRECT = 80;
-const MONEY_VASE_CORRECT = 98;
-const TRACE_MARKS_MAX_POINTS = 5000;
-const SITUATION_SKETCH_MAX_PIECES = 50;
-
-function isPoint(answer: unknown): answer is Point {
-  if (!answer || typeof answer !== 'object' || Array.isArray(answer)) return false;
-  const { x, y } = answer as Point;
-  return Number.isFinite(x) && Number.isFinite(y);
-}
-
-function isStrokes(answer: unknown): answer is Point[][] {
-  if (!Array.isArray(answer)) return false;
-  let total = 0;
-  for (const stroke of answer) {
-    if (!Array.isArray(stroke)) return false;
-    total += stroke.length;
-    if (!stroke.every((p) => p && typeof p.x === 'number' && typeof p.y === 'number')) return false;
-  }
-  return total <= TRACE_MARKS_MAX_POINTS;
-}
-
-function zoomedAspectRatio(question: SituationSketchQuestion): number {
-  return (question.aspectRatio * question.zoom.width) / question.zoom.height;
-}
-
-function isPlacements(answer: unknown): answer is SketchPlacement[] {
-  return (
-    Array.isArray(answer) &&
-    answer.length <= SITUATION_SKETCH_MAX_PIECES &&
-    answer.every(
-      (p) =>
-        p &&
-        typeof p.id === 'string' &&
-        typeof p.x === 'number' &&
-        typeof p.y === 'number' &&
-        typeof p.rotation === 'number',
-    )
-  );
-}

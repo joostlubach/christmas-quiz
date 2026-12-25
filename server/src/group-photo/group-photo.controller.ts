@@ -3,7 +3,7 @@ import { Request, Response } from 'express';
 import { addCharacters } from './gemini';
 import { GroupPhotoStatus, GroupPhotoStore, ImageKind, StoredImage, newGroupPhotoStore } from './group-photo.store';
 
-// /photo uploads the group photo here, and the last photo slide shows what
+// /photo uploads the group photo here, and the last slide shows what
 // Gemini makes of it once that's accepted on the phone. Generating runs inside the upload request, so it also works
 // on Vercel, where nothing runs after the response.
 @Controller('group-photo')

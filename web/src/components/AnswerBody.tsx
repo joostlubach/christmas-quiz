@@ -2,15 +2,6 @@ import { HostAnswer, HostQuestionView } from '../types';
 import { AnswerOption } from './AnswerOption';
 import { BigNumber } from './BigNumber';
 import { FamilyTree } from './FamilyTree';
-import { HamCutView } from './HamCutView';
-import { MenuCard } from './MenuCard';
-import { formatEuro, Vase } from './MoneyVase';
-import { PinMap } from './PinMap';
-import { PodiumStand } from './PodiumStand';
-import { PhotoStrip } from './PhotoStrip';
-import { SketchMap } from './SketchMap';
-import { TraceMarksView } from './TraceMarksView';
-import { TravelMap } from './TravelMap';
 import { isCorrectOption } from '../scoring';
 import { PriceMap } from './PriceMap';
 import { PriceList } from './PriceList';
@@ -18,23 +9,18 @@ import { markTie, NO_TIE } from '../familyTree';
 import { formatPrice } from '../priceMap';
 import { RouteList } from './RouteList';
 import { scoreRoute } from '../routeBuild';
-import { t } from '../texts';
 
 // An answer drawn the way it was given, marked right or wrong where it can be.
 export function AnswerBody({
   question,
   answer,
-  avatar,
   large,
 }: {
   question: HostQuestionView;
   answer: HostAnswer;
-  avatar: string;
   // For the big screen.
   large?: boolean;
 }) {
-  const { detail } = answer;
-
   switch (question.type) {
     case 'multiple_choice':
       return (
@@ -112,27 +98,6 @@ export function AnswerBody({
           })}
         </ol>
       );
-    case 'photo_floors':
-      return (
-        <PhotoStrip
-          photoUrls={question.photoUrls}
-          captions={question.photoUrls.map((_, i) => question.floors[answer.selection?.[i] ?? -1] ?? t('host.reveal.noAnswer'))}
-          marks={question.photoUrls.map((_, i) =>
-            answer.selection?.[i] === question.correctFloors?.[i] ? 'correct' : 'wrong',
-          )}
-        />
-      );
-    case 'menu_order':
-      return <MenuCard menu={question.menu} selected={answer.selection} correctIndexes={question.correctIndexes} wide />;
-    case 'open_answer':
-    case 'multi_text':
-      return (
-        <div className="featured-answer small">
-          <div className="featured-answer-text">“{answer.text || t('host.reveal.noAnswer')}”</div>
-        </div>
-      );
-    case 'drag_count':
-      return <BigNumber value={answer.value} correct={question.correctCount} />;
     case 'number_guess':
       return <BigNumber value={answer.value} correct={question.correctNumber} />;
     case 'family_tree': {
@@ -152,80 +117,5 @@ export function AnswerBody({
       const routes = question.routes ?? [];
       return <RouteList steps={question.steps} route={route} rightRoute={routes[scoreRoute(route, routes).best]} />;
     }
-    case 'money_vase':
-      return (
-        <>
-          <Vase total={answer.value} large={large} />
-          {question.correctCents !== undefined && (
-            <p className="subtitle">{t('host.reveal.correctWas', { answer: formatEuro(question.correctCents) })}</p>
-          )}
-        </>
-      );
-    case 'map_pin':
-      return (
-        <>
-          <PinMap
-            mapUrl={question.mapUrl}
-            aspectRatio={question.aspectRatio}
-            pins={answer.point ? [{ key: 'player', avatar, ...answer.point }] : []}
-            answer={question.answer}
-            large={large}
-          />
-          <p className="subtitle">{t('host.reveal.kmOff', { km: answer.value })}</p>
-        </>
-      );
-    case 'travel_map':
-      return (
-        <TravelMap
-          mapUrl={question.mapUrl}
-          aspectRatio={question.aspectRatio}
-          landmarks={question.landmarks}
-          stops={question.stops}
-          groups={detail?.order ?? question.stops.map(() => [])}
-          large={large}
-        />
-      );
-    case 'podium_order':
-      return (
-        <div className="podium-order">
-          {question.groupLabels.map((label, g) => (
-            <div key={g} className="podium-order-group">
-              <div className="hint">{label}</div>
-              <PodiumStand order={detail?.order?.[g] ?? []} groupIndex={g} />
-            </div>
-          ))}
-        </div>
-      );
-    case 'situation_sketch':
-      return (
-        <SketchMap
-          mapUrl={question.mapUrl}
-          aspectRatio={question.aspectRatio}
-          zoom={question.zoom}
-          pieces={question.pieces}
-          placements={detail?.placements}
-          large={large}
-          showLabels
-        />
-      );
-    case 'ham_cut':
-      return (
-        <>
-          <HamCutView imageUrl={question.imageUrl} line={detail?.line} />
-          <p className="subtitle">{t('host.reveal.scorePercent', { score: answer.value })}</p>
-        </>
-      );
-    case 'trace_marks':
-      return (
-        <>
-          <div className="answer-side-by-side">
-            <TraceMarksView imageUrl={question.imageUrl} aspectRatio={question.aspectRatio} strokes={detail?.strokes} />
-            {question.revealImageUrl && (
-              <TraceMarksView imageUrl={question.revealImageUrl} aspectRatio={question.aspectRatio} />
-            )}
-          </div>
-          <p className="subtitle">{t('host.reveal.scorePercent', { score: answer.value })}</p>
-        </>
-      );
   }
 }

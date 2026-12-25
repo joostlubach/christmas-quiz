@@ -43,10 +43,6 @@ export class GameController extends HostRoutes(GAME) {
 
   @Post('answer')
   answer(@Body() dto: AnswerDto) {
-    return this.game.submitAnswer(
-      dto.playerId,
-      dto.playerToken,
-      dto.order ?? dto.placements ?? dto.line ?? dto.multiSelect ?? dto.strokes ?? dto.text ?? dto.texts ?? dto.pin ?? dto.floors ?? dto.value!,
-    );
+    return this.game.submitAnswer(dto.playerId, dto.playerToken, dto.multiSelect ?? dto.value!);
   }
 }

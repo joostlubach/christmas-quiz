@@ -18,7 +18,7 @@ export function PlayerAnswerView({ question, player }: { question: HostQuestionV
           {answer && <div className="hint">{t('host.reveal.pointsEarned', { points: answer.pointsAwarded })}</div>}
         </div>
       </div>
-      {answer && <AnswerBody question={question} answer={answer} avatar={player.avatar} large />}
+      {answer && <AnswerBody question={question} answer={answer} large />}
     </>
   );
 }

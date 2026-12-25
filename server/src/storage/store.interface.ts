@@ -13,8 +13,6 @@ export interface RoomStore {
   addPlayer(player: Player): Promise<boolean>;
   // False when the player had already answered this question.
   addAnswer(entry: AnswerEntry): Promise<boolean>;
-  // Overwrites, for rescoring.
-  setAnswers(entries: AnswerEntry[]): Promise<void>;
   deleteAnswers(questionId: string, playerIds: string[]): Promise<void>;
   // Reactions are kept apart from the room so a burst of them can't race
   // with (and overwrite) answers being saved at the same moment.

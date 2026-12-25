@@ -62,19 +62,9 @@ host:
   question:
     answered: "answered"
     # Shown under the question while players answer, per question type.
-    money_vase: "Drag the money into the vase. No refunds: bet money is bet!"
-    podium_order: "Drag everyone on the podium in finishing order."
-    situation_sketch: "Sketch the situation on your phone!"
-    ham_cut: "Find the line that cuts the ham exactly in half!"
-    trace_marks: "Draw the scratch marks!"
     multi_select: "Select all that apply -- more than one answer may be correct!"
     price_map: "Drag each price to the right hotel on your phone!"
     rank_order: "Put them in order on your phone: {top} first, {bottom} last!"
-    drag_count: "Drag as many \"{label}\" as you count, then lock it in!"
-    open_answer: "Type your answer on your phone!"
-    multi_text: "Type your answers on your phone!"
-    map_pin: "Drag yourself to the right spot on your phone!"
-    photo_floors: "⚡ Lightning round! Pick the floor on your phone, quick!"
     number_guess: "Type your guess on your phone!"
     route_build: "Put the directions in order on your phone!"
     family_tree: "Sort out the families on your phone!"
@@ -82,8 +72,6 @@ host:
 
   reveal:
     title: "The right answer"
-    hamGoal: "The goal was a perfect 50/50 split by area."
-    distanceKm: "{name}: {km} km"
     # Showing one player's answer (picked with the button in the top right).
     pickPlayer: "👤 Show one answer"
     showAll: "👥 Show all answers"
@@ -91,31 +79,9 @@ host:
     noAnswerFrom: "{name} didn't answer"
     pointsEarned: "+{points} points"
     correctWas: "Correct: {answer}"
-    kmOff: "{km} km off"
-    scorePercent: "Score: {score}%"
-    # Open question. The right answer is what {name} (Kyle) typed; the host only
-    # types it in when he didn't answer.
-    typeCorrectAnswer: "Type the correct answer"
-    checkAnswers: "✅ Check answers"
-    noAnswer: "(nothing)"
-    featuredAnswer: "{name} says it's..."
-    # Open question with a rival (Kyle's secret ingredient, with Ruben as the rival).
-    refusedToAnswer: "{name} refused to answer"
-    # Also when {name} typed something that isn't a word, as phones hand in whatever was typed.
-    penalty: "{name} didn't give a real answer, so that's {points} points 😈"
-    revealRival: "But {keeper} did tell {rival}, so what did {rival} answer?"
-    rivalAnswered: "{rival} answered"
-    whichCounts: "Which answer counts?"
-    pickAnswer: "✅ {name}'s answer"
-    pickNobody: "🚫 Nobody gets points"
-    nobodyScores: "Nobody gets points! 🤷"
-    # {keeper} is the player whose answer is the right one (Kyle), {name} the one shown (Ruben).
-    playerAnswer: "By the way, Kyle DID tell {name}, and {name} answered"
     correctCount: "{count} of {total} got it right"
     # Ranking question: the number behind each item is how many put it in exactly that place.
     rankHint: "From {top} down · how many had each one in the right place"
-    # Lightning round, under each photo.
-    gotItRight: "{count} got it right"
     # Questions with partial credit; "close" is what the phones call "Almost!".
     spotOnCount: "{count} of {total} spot on, {close} close"
     # Number guess: the guesses closest to the right number.
@@ -138,6 +104,7 @@ host:
   final:
     title: "🎄 Merry Christmas! 🎄"
     subtitle: "Thanks for playing, and happy holidays!"
+    toPhoto: "📸 Group photo"
 
   jump:
     label: "Go to slide (1–{total})"
@@ -149,10 +116,12 @@ host:
     confirmNewRoom: "A game is in progress. Start over in a new room? Everyone will have to join again."
     finale: "🏆 Final standings"
 
-# The group photo: taken with /photo, shown on the last photo slide.
+# The group photo: taken with /photo, shown after the final standings.
 groupPhoto:
   host:
     waitingTitle: "📸 Group photo time!"
+    readyTitle: "📸 The photo is ready!"
+    readySubtitle: "Ready for the big reveal?"
     waitingSubtitle: "Everybody squeeze in and smile!"
     generatingTitle: "✨ Hold on..."
     generating: "Fairy Halsema is working her magic"
@@ -200,10 +169,7 @@ player:
     almost: "Almost! 👌"
     wrong: "Wrong! 🙈"
     noAnswer: "No answer! ⏰"
-    # For whoever's own answer is the right one (or its rival).
-    ownAnswer: "This one was up to you 😏"
     points: "+{points} points"
-    penalty: "{points} points 😈"
     noPoints: "No points"
     totalScore: "Your score: {score}"
     yourAnswer: "Your answer"
@@ -211,26 +177,6 @@ player:
 
 # The answer controls on phones (also used on the /questions page).
 boards:
-  dragCount:
-    hint: "Drag {label} in here, once per guess"
-    done: "✅ Done dragging"
-  openAnswer:
-    placeholder: "Your answer..."
-    done: "✅ Send"
-  multiText:
-    placeholder: "Answer {number}..."
-    done: "✅ Send"
-  hamCut:
-    done: "🔪 Lock in the cut"
-  menu:
-    kicker: "~ Christmas ~"
-    name: "Santa's Kitchen"
-    subtitle: "Christmas menu"
-    glutenFree: "gluten free ✓"
-    order: "🍽️ Place order"
-  moneyVase:
-    noRefunds: "No refunds: bet money is bet! 🙅"
-    done: "🏺 Bet it"
   multiSelect:
     done: "✅ Lock in answers"
   coffin:
@@ -257,25 +203,6 @@ boards:
     top: "Drag them into order. 1 = {label}"
     bottom: "{place} = {label}"
     done: "✅ Lock in the order"
-  photoFloors:
-    progress: "⚡ Photo {number} / {total}"
-  podium:
-    allPlaced: "Everyone's on the podium"
-    done: "🏁 Lock it in"
-  mapPin:
-    moveHint: "Drag your pin around until it's spot on"
-    done: "📍 Lock it in"
-  travelMap:
-    allPlaced: "Everyone's on the map"
-    done: "🗺️ Lock it in"
-  sketch:
-    hint: "Tap a piece on the map to turn it with ↻. Drop it back here to remove it."
-    allPlaced: "Everything's on the map"
-    done: "🚨 Lock in the sketch"
-  traceMarks:
-    undo: "↩️ Undo"
-    clear: "🗑️ Clear"
-    done: "🖍️ Done drawing"
 
 # Soundboard: `label` is the button on phones, `callout` the speech bubble on the big screen.
 reactions:

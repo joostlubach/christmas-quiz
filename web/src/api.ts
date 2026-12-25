@@ -1,21 +1,12 @@
 import {
   Avatar,
-  HamLine,
   HostPlayerAnswer,
   HostRoomView,
-  MultiSelectAnswer,
-  PinAnswer,
-  FloorsAnswer,
   GroupPhotoStatus,
-  TextsAnswer,
   PlayerRoomView,
   QuestionInput,
   ReactionKind,
   RoomStatus,
-  RulingPick,
-  SketchAnswer,
-  TextAnswer,
-  TraceAnswer,
 } from './types';
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
@@ -92,19 +83,9 @@ export const api = {
   submitAnswer(
     playerId: string,
     playerToken: string,
-    answer: number | string[][] | SketchAnswer | HamLine | MultiSelectAnswer | TraceAnswer | TextAnswer | TextsAnswer | PinAnswer | FloorsAnswer,
+    answer: number | number[],
   ) {
-    let payload: object;
-    if (Array.isArray(answer)) payload = { order: answer };
-    else if (typeof answer !== 'object') payload = { value: answer };
-    else if ('p1' in answer) payload = { line: answer };
-    else if ('selected' in answer) payload = { multiSelect: answer.selected };
-    else if ('strokes' in answer) payload = { strokes: answer.strokes };
-    else if ('text' in answer) payload = { text: answer.text };
-    else if ('texts' in answer) payload = { texts: answer.texts };
-    else if ('pin' in answer) payload = { pin: answer.pin };
-    else if ('floors' in answer) payload = { floors: answer.floors };
-    else payload = { placements: answer.placements };
+    const payload = Array.isArray(answer) ? { multiSelect: answer } : { value: answer };
     return request<void>('/room/answer', {
       method: 'POST',
       body: JSON.stringify({ playerId, playerToken, ...payload }),
@@ -195,20 +176,6 @@ function hostApi(base: '/room') {
 
     goTo(token: string, index: number) {
       return request<void>(`${base}/goto?token=${encodeURIComponent(token)}&index=${index}`, { method: 'POST' });
-    },
-
-    grade(token: string, correctAnswer: string) {
-      return request<void>(`${base}/grade?token=${encodeURIComponent(token)}`, {
-        method: 'POST',
-        body: JSON.stringify({ correctAnswer }),
-      });
-    },
-
-    rule(token: string, pick: RulingPick) {
-      return request<void>(`${base}/rule?token=${encodeURIComponent(token)}`, {
-        method: 'POST',
-        body: JSON.stringify({ pick }),
-      });
     },
 
     // Back to the first question nobody has answered yet.

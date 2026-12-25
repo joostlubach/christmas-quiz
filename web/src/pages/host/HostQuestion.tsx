@@ -1,14 +1,7 @@
 import { HostRoomView } from '../../types';
 import { AnswerOption } from '../../components/AnswerOption';
 import { Countdown } from '../../components/Countdown';
-import { MenuCard } from '../../components/MenuCard';
-import { TravelMap } from '../../components/TravelMap';
-import { SketchMap } from '../../components/SketchMap';
-import { Vase } from '../../components/MoneyVase';
-import { PinMap } from '../../components/PinMap';
 import { QuestionText } from '../../components/QuestionText';
-import { PhotoStrip } from '../../components/PhotoStrip';
-import { usePhotoIndex } from '../../hooks/usePhotoIndex';
 import { FamilyTree } from '../../components/FamilyTree';
 import { NO_TIE } from '../../familyTree';
 import { PriceMap } from '../../components/PriceMap';
@@ -47,52 +40,12 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
           </div>
         </div>
       )}
-      {question.type === 'menu_order' ? (
-        <MenuCard menu={question.menu} wide />
-      ) : question.type === 'multiple_choice' ? (
+      {question.type === 'multiple_choice' ? (
         <div className="option-grid">
           {question.options.map((text, i) => (
             <AnswerOption key={i} index={i} text={text} />
           ))}
         </div>
-      ) : question.type === 'travel_map' ? (
-        <TravelMap
-          mapUrl={question.mapUrl}
-          aspectRatio={question.aspectRatio}
-          landmarks={question.landmarks}
-          stops={question.stops}
-          large
-        />
-      ) : question.type === 'map_pin' ? (
-        <>
-          <p className="subtitle">{t('host.question.map_pin')}</p>
-          <PinMap mapUrl={question.mapUrl} aspectRatio={question.aspectRatio} large />
-        </>
-      ) : question.type === 'money_vase' ? (
-        <>
-          <Vase total={null} large />
-          <p className="subtitle">{t('host.question.money_vase')}</p>
-        </>
-      ) : question.type === 'podium_order' ? (
-        <p className="subtitle">{t('host.question.podium_order')}</p>
-      ) : question.type === 'situation_sketch' ? (
-        <>
-          <p className="subtitle">{t('host.question.situation_sketch')}</p>
-          <SketchMap
-            mapUrl={question.mapUrl}
-            aspectRatio={question.aspectRatio}
-            zoom={question.zoom}
-            zoomIn
-            pieces={question.pieces}
-            large
-          />
-        </>
-      ) : question.type === 'ham_cut' ? (
-        <p className="subtitle">{t('host.question.ham_cut')}</p>
-      ) : question.type === 'trace_marks' ? (
-        <p className="subtitle">{t('host.question.trace_marks')}</p>
-      ) : question.type === 'open_answer' ? (
-        <p className="subtitle">{t('host.question.open_answer')}</p>
       ) : question.type === 'multi_select' ? (
         <p className="subtitle">{t(question.look === 'coffin' ? 'host.question.coffin' : 'host.question.multi_select')}</p>
       ) : question.type === 'number_guess' ? (
@@ -155,34 +108,7 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
             ))}
           </div>
         </>
-      ) : question.type === 'multi_text' ? (
-        <p className="subtitle">{t('host.question.multi_text')}</p>
-      ) : question.type === 'photo_floors' ? (
-        <>
-          <p className="subtitle">{t('host.question.photo_floors')}</p>
-          <LightningPhotos
-            photoUrls={question.photoUrls}
-            photoTimeSec={question.photoTimeSec}
-            startedAt={view.questionStartedAt}
-          />
-        </>
-      ) : (
-        <p className="subtitle">{t('host.question.drag_count', { label: question.dragLabel })}</p>
-      )}
+      ) : null}
     </div>
   );
-}
-
-// The photos appear next to each other, one at a time, in step with the phones.
-function LightningPhotos({
-  photoUrls,
-  photoTimeSec,
-  startedAt,
-}: {
-  photoUrls: string[];
-  photoTimeSec: number;
-  startedAt: number | null;
-}) {
-  const index = usePhotoIndex(startedAt, photoTimeSec, photoUrls.length);
-  return <PhotoStrip photoUrls={photoUrls} shown={index + 1} current={index} />;
 }

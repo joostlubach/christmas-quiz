@@ -1,9 +1,10 @@
-import { RoomStatus } from './types';
+import { GroupPhotoStep, RoomStatus } from './types';
 
 // Decides the music.
-export type GameMode = 'lobby' | 'story' | 'questions' | 'final';
+export type GameMode = 'lobby' | 'story' | 'questions' | 'final' | 'credits';
 
-export function gameMode(status: RoomStatus): GameMode {
+export function gameMode(status: RoomStatus, groupPhoto?: GroupPhotoStep): GameMode {
+  if (groupPhoto === 'credits' || groupPhoto === 'end') return 'credits';
   switch (status) {
     case 'lobby':
       return 'lobby';

@@ -78,9 +78,6 @@ function Slide({ view }: { view: HostRoomView }) {
       return (
         <HostReveal
           view={view}
-          onAdvance={() => {}}
-          onGrade={() => {}}
-          onRule={() => {}}
           loadAnswer={() => Promise.reject(new Error('Not in the runthrough'))}
         />
       );

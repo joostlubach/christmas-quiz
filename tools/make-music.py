@@ -120,9 +120,3 @@ save('we-wish-you.mp3', render([(ww, 'lead2', 0.5), ([(m and m + 12, d) for m, d
 
 jingle_bells('jingle-bells.mp3', 150, True)
 jingle_bells('jingle-bells-fast.mp3', 200, False)
-
-# Sad trombone for everyone but the winner
-save('sad-trombone.mp3', render([([(55,.75),(54,.75),(53,.75),(52,3)], 'wah', 0.6)], 6, 100), False)
-
-# Sleigh-bell ding for coins
-save('ding.mp3', render([([(88,.25),(95,.5)], 'bell', 0.5), ([(0,.5)], 'jingle', 0.5)], 1, 240), False)

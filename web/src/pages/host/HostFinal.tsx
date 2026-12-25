@@ -3,7 +3,8 @@ import { Podium } from '../../components/Podium';
 import { Celebration } from '../../components/Celebration';
 import { t } from '../../texts';
 
-export function HostFinal({ view }: { view: HostRoomView }) {
+export function HostFinal({ view, onNext }: { view: HostRoomView; onNext?: () => void }) {
+  const hasNext = view.deckIndex < view.deck.length - 1;
   return (
     <div className="page">
       <h1 className="title">{t('host.final.title')}</h1>
@@ -17,6 +18,11 @@ export function HostFinal({ view }: { view: HostRoomView }) {
           </li>
         ))}
       </ol>
+      {onNext && hasNext && (
+        <button className="btn btn-primary btn-lg" onClick={onNext}>
+          {t('host.final.toPhoto')}
+        </button>
+      )}
       <Celebration />
     </div>
   );

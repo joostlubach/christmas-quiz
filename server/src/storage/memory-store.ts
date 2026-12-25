@@ -42,12 +42,6 @@ export class MemoryRoomStore implements RoomStore {
     return true;
   }
 
-  async setAnswers(entries: AnswerEntry[]): Promise<void> {
-    for (const { playerId, questionId, answer } of entries) {
-      this.answers.set(answerField(playerId, questionId), structuredClone(answer));
-    }
-  }
-
   async deleteAnswers(questionId: string, playerIds: string[]): Promise<void> {
     for (const playerId of playerIds) this.answers.delete(answerField(playerId, questionId));
   }

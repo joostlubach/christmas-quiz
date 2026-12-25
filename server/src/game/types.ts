@@ -27,12 +27,15 @@ export interface Category {
 // The current question's category.
 export type CategoryView = Category;
 
+// Waiting for it, the photo, the credits (web/src/credits.yaml), and the photo with its caption.
+export type GroupPhotoStep = 'waiting' | 'photo' | 'credits' | 'end';
+
 // One photo of the story the host tells between the questions.
 export interface Slide {
   imageUrl: string;
   caption?: string;
-  // The group photo taken on the night, as Gemini made it (see /photo).
-  groupPhoto?: boolean;
+  // One of the closing slides around the group photo taken on the night (see /photo).
+  groupPhoto?: GroupPhotoStep;
 }
 
 interface QuestionBase {
@@ -57,122 +60,6 @@ export interface MultipleChoiceQuestion extends QuestionBase {
   correctIndex: number | number[];
   // Optional photo shown above the options.
   imageUrl?: string;
-}
-
-// Player orders one dish per course from a restaurant menu card. Dishes are
-// indexed across all courses in order; `correctIndexes` holds the right dish
-// of each course. Scored per course.
-export interface MenuOrderQuestion extends QuestionBase {
-  type: 'menu_order';
-  menu: MenuCourse[];
-  correctIndexes: number[];
-}
-
-// Player types a free answer. Nobody knows the right one beforehand: it's
-// whatever the `answerFrom` player typed, or else what the host types in at
-// the reveal. With a `rivalAnswerFrom`, the host instead picks between the
-// two players' answers. Answers are only scored then.
-export interface OpenAnswerQuestion extends QuestionBase {
-  type: 'open_answer';
-  // Set at the reveal; null when the host ruled that nobody gets points.
-  correctAnswer?: string | null;
-  // Avatar key of the player whose answer is the right one (e.g. the cook).
-  answerFrom?: string;
-  // Avatar key of a player who also claims to know the answer. Revealed after
-  // the `answerFrom` one, then the host picks which counts (see RulingPick).
-  rivalAnswerFrom?: string;
-  // Taken off the `answerFrom` player's score when they don't answer.
-  noAnswerPenalty?: number;
-  // Other players whose answers are shown on the big screen too. Everyone
-  // else's stays private.
-  showAnswersOf?: string[];
-}
-
-// Whose answer the host rules correct, for an open question with a rival.
-export const RULING_PICKS = ['answerFrom', 'rival', 'nobody'] as const;
-export type RulingPick = (typeof RULING_PICKS)[number];
-
-// Player types an answer in each of `boxes` boxes, scored right away against
-// a fixed list, which may hold more right answers than there are boxes. Each
-// right answer counts once.
-export interface MultiTextQuestion extends QuestionBase {
-  type: 'multi_text';
-  boxes: number;
-  correctAnswers: string[];
-}
-
-export interface MenuCourse {
-  course: string;
-  dishes: MenuDish[];
-}
-
-export interface MenuDish {
-  name: string;
-  description?: string;
-}
-
-// Player drags a token onto a canvas once per guessed occurrence; there's no
-// running counter shown to them, just the pile of tokens they've dropped.
-export interface DragCountQuestion extends QuestionBase {
-  type: 'drag_count';
-  dragLabel: string;
-  correctCount: number;
-  // Partial credit for guesses that are close: within `maxOff` of the right
-  // count earns `share` (0-1) of the points. Tightest band first.
-  nearMisses?: NearMiss[];
-}
-
-export interface NearMiss {
-  maxOff: number;
-  share: number;
-}
-
-// Player sorts the avatars of each group onto a podium in finishing order.
-export interface PodiumOrderQuestion extends QuestionBase {
-  type: 'podium_order';
-  // Avatar keys per group, first place first.
-  correctOrder: string[][];
-  groupLabels: string[];
-}
-
-// Player drags and rotates pieces (an avatar in a go-kart, or lying on the
-// ground) onto a map to sketch a situation. Scored per piece by how close it
-// is to where it really was; how it's turned doesn't count.
-export interface SituationSketchQuestion extends QuestionBase {
-  type: 'situation_sketch';
-  mapUrl: string;
-  // Map width / height.
-  aspectRatio: number;
-  // The part of the map that's sketched on, zoomed in on once answering opens.
-  zoom: MapArea;
-  pieces: SketchPiece[];
-  correctPlacements: SketchPlacement[];
-}
-
-export interface SketchPiece {
-  id: string;
-  kind: 'kart' | 'body';
-  // Whose face is on it, if anyone's.
-  avatar?: string;
-  // Shown in the tray instead of the avatar's name.
-  label?: string;
-}
-
-// In fractions of the map's width/height from the top left.
-export interface MapArea {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
-// Where a piece's center is, in fractions of the zoomed area's width/height
-// from its top left, and how far it's turned clockwise, in degrees (only for show).
-export interface SketchPlacement {
-  id: string;
-  x: number;
-  y: number;
-  rotation: number;
 }
 
 // Like multiple_choice, but any number of options can be correct. Scored
@@ -228,58 +115,6 @@ export interface RankItem {
   detail?: string;
 }
 
-// Lightning round: the photos show one after another, `photoTimeSec` each,
-// and the player picks a floor for each while it shows. Only revealed at the
-// end, all at once. Scored per photo.
-export interface PhotoFloorsQuestion extends QuestionBase {
-  type: 'photo_floors';
-  floors: string[];
-  photos: FloorPhoto[];
-  photoTimeSec: number;
-}
-
-export interface FloorPhoto {
-  imageUrl: string;
-  // Index into `floors`.
-  floor: number;
-}
-
-export interface Point {
-  x: number;
-  y: number;
-}
-
-// Player drags two control points to place a line that cuts the pictured
-// object exactly in half by area. `rows` is a precomputed silhouette mask
-// (see server/src/game/ham.ts) used only for server-side scoring -- never
-// sent to clients.
-export interface HamCutQuestion extends QuestionBase {
-  type: 'ham_cut';
-  imageUrl: string;
-  rows: ([number, number] | null)[];
-}
-
-// Player draws freehand strokes over `imageUrl` trying to reproduce the marks
-// visible in `revealImageUrl`. `marks` are the hand-traced true strokes (see
-// server/src/game/bowie.ts), used only for server-side scoring.
-export interface TraceMarksQuestion extends QuestionBase {
-  type: 'trace_marks';
-  imageUrl: string;
-  revealImageUrl: string;
-  aspectRatio: number;
-  marks: Point[][];
-}
-
-// A spot on a map image, in fractions of its width/height from the top left.
-export interface MapPin {
-  label: string;
-  icon: string;
-  x: number;
-  y: number;
-  // Which side of the pin its label (and, for stops, the dropped avatars) goes.
-  side?: 'left' | 'right';
-}
-
 // Player drags each price onto the hotel pin it belongs to. Scored per hotel.
 export interface PriceMapQuestion extends QuestionBase {
   type: 'price_map';
@@ -295,42 +130,6 @@ export interface PriceMapHotel {
   x: number;
   y: number;
   side?: 'left' | 'right';
-}
-
-// Player drags each person's avatar onto the map stop where they were.
-// Scored per person placed at the right stop.
-export interface TravelMapQuestion extends QuestionBase {
-  type: 'travel_map';
-  mapUrl: string;
-  // Map width / height.
-  aspectRatio: number;
-  // Decorative pins (start and destination), not drop targets.
-  landmarks: MapPin[];
-  stops: MapPin[];
-  // Avatar keys per stop, in the same order as `stops`.
-  correctGroups: string[][];
-}
-
-// Estimation: player drags bills and coins into a vase, which shows the
-// running total. Nothing comes back out. Amounts are in euro cents.
-export interface MoneyVaseQuestion extends QuestionBase {
-  type: 'money_vase';
-  // Values of the bills and coins the player can drag, largest first.
-  denominations: number[];
-  correctCents: number;
-}
-
-// Player drags their own avatar onto the spot on the map where `answer` is.
-// Scored by distance: full points within `fullPointsKm`, none beyond `zeroPointsKm`.
-export interface MapPinQuestion extends QuestionBase {
-  type: 'map_pin';
-  mapUrl: string;
-  // Map width / height.
-  aspectRatio: number;
-  mapWidthKm: number;
-  answer: Point;
-  fullPointsKm: number;
-  zeroPointsKm: number;
 }
 
 // Player drags each baby to its family and ties the umbilical cord to the
@@ -350,21 +149,9 @@ export interface Family {
 export type Question =
   | FamilyTreeQuestion
   | MultipleChoiceQuestion
-  | MapPinQuestion
-  | MoneyVaseQuestion
-  | TravelMapQuestion
-  | DragCountQuestion
-  | PodiumOrderQuestion
-  | SituationSketchQuestion
-  | HamCutQuestion
   | MultiSelectQuestion
   | RankOrderQuestion
   | PriceMapQuestion
-  | MenuOrderQuestion
-  | OpenAnswerQuestion
-  | MultiTextQuestion
-  | TraceMarksQuestion
-  | PhotoFloorsQuestion
   | NumberGuessQuestion
   | RouteBuildQuestion;
 
@@ -376,28 +163,11 @@ export interface PlayerAnswer {
   answeredAtMs: number;
   correct: boolean;
   pointsAwarded: number;
-  // Meaning depends on the question type: option index for multiple_choice,
-  // dragged-token count for drag_count, correct placements for podium_order,
-  // guessed amount in cents for money_vase, distance in km for map_pin.
+  // The option index for multiple_choice, the number for number_guess, and
+  // how many were right for the rest.
   value: number;
-  // Where the avatar was dropped -- map_pin.
-  point?: Point;
-  // The dish indexes ordered -- menu_order; options ticked -- multi_select;
-  // indexes of the correct answers typed -- multi_text; floor picked per
-  // photo (-1 for none) -- photo_floors.
+  // The answer as given, for the types that take a list of indexes.
   selection?: number[];
-  // What was typed -- open_answer; every box joined by " / " -- multi_text.
-  text?: string;
-  // The answer as given, to show one player's answer at the reveal.
-  detail?: AnswerDetail;
-}
-
-export interface AnswerDetail {
-  // Avatar keys per group -- podium_order; per stop -- travel_map.
-  order?: string[][];
-  placements?: SketchPlacement[];
-  line?: { p1: Point; p2: Point };
-  strokes?: Point[][];
 }
 
 // One player's answer to the current question, for the host to show at the reveal.
@@ -454,8 +224,6 @@ export interface Room {
   // Each NPC's answer to the current question by player id, handed in once
   // its `answeredAtMs` has passed.
   npcAnswers?: Record<string, PlayerAnswer>;
-  // At the reveal of an open question with a rival: the rival's answer is shown.
-  rivalRevealed?: boolean;
   // The current slide of the deck (see deck.ts); -1 in the lobby.
   deckIndex: number;
 }
@@ -463,21 +231,9 @@ export interface Room {
 // The category shows on its own splash screen instead.
 export type HostQuestionView = DistributiveOmit<
   | (Omit<MultipleChoiceQuestion, 'correctIndex'> & { correctIndex?: number | number[] })
-  | (Omit<DragCountQuestion, 'correctCount'> & { correctCount?: number })
-  | (Omit<PodiumOrderQuestion, 'correctOrder'> & { groups: string[][]; correctOrder?: string[][] })
-  | (Omit<SituationSketchQuestion, 'correctPlacements'> & { correctPlacements?: SketchPlacement[] })
-  | Omit<HamCutQuestion, 'rows'>
   | (Omit<MultiSelectQuestion, 'correctIndexes'> & { correctIndexes?: number[] })
   | (Omit<RankOrderQuestion, 'items'> & { options: string[]; items?: RankItem[] })
   | (Omit<PriceMapQuestion, 'hotels'> & { hotels: Omit<PriceMapHotel, 'price'>[]; prices: number[]; correctPrices?: number[] })
-  | (Omit<MenuOrderQuestion, 'correctIndexes'> & { correctIndexes?: number[] })
-  | OpenAnswerQuestion
-  | (Omit<MultiTextQuestion, 'correctAnswers'> & { correctAnswers?: string[] })
-  | (Omit<TraceMarksQuestion, 'marks' | 'revealImageUrl'> & { revealImageUrl?: string })
-  | (Omit<PhotoFloorsQuestion, 'photos'> & { photoUrls: string[]; correctFloors?: number[] })
-  | (Omit<TravelMapQuestion, 'correctGroups'> & { people: string[]; correctGroups?: string[][] })
-  | (Omit<MoneyVaseQuestion, 'correctCents'> & { correctCents?: number })
-  | (Omit<MapPinQuestion, 'answer'> & { answer?: Point })
   | (Omit<NumberGuessQuestion, 'correctNumber'> & { correctNumber?: number })
   | (Omit<RouteBuildQuestion, 'routes'> & { routes?: number[][] })
   | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[]; correctTies?: number[] }),
@@ -490,10 +246,6 @@ export interface HostGuess {
   avatar: string;
   value: number;
   correct: boolean;
-  // What was typed -- open_answer and multi_text only.
-  text?: string;
-  // Where the avatar was dropped -- map_pin only.
-  point?: Point;
   pointsAwarded: number;
 }
 
@@ -514,14 +266,12 @@ export interface HostRoomView {
   deck: DeckEntry[];
   runthrough: boolean;
   answeredCount: number;
-  // Only populated for multiple_choice and menu_order questions; for
-  // photo_floors, how many got each photo right.
+  // How many picked each option, or got each part right; only once revealed.
   optionCounts: number[];
-  // Only populated for drag_count and podium_order questions once revealed.
+  // Only once revealed.
   guesses: HostGuess[];
   // Where advancing from the reveal goes.
   afterReveal: AfterReveal;
-  rivalRevealed: boolean;
   playerCount: number;
   players: LeaderboardEntry[];
   leaderboard: LeaderboardEntry[];
@@ -534,24 +284,10 @@ export interface HostRoomView {
 // The category shows on its own splash screen instead.
 export type PlayerQuestionView = DistributiveOmit<
   | Omit<MultipleChoiceQuestion, 'correctIndex'>
-  | Omit<DragCountQuestion, 'correctCount'>
-  // Groups are sorted alphabetically so they don't leak the answer.
-  | (Omit<PodiumOrderQuestion, 'correctOrder'> & { groups: string[][] })
-  | Omit<SituationSketchQuestion, 'correctPlacements'>
-  | Omit<HamCutQuestion, 'rows'>
   | Omit<MultiSelectQuestion, 'correctIndexes'>
   // Options are sorted alphabetically so they don't leak the answer.
   | (Omit<RankOrderQuestion, 'items'> & { options: string[] })
   | (Omit<PriceMapQuestion, 'hotels'> & { hotels: Omit<PriceMapHotel, 'price'>[]; prices: number[] })
-  | Omit<MenuOrderQuestion, 'correctIndexes'>
-  | Omit<OpenAnswerQuestion, 'correctAnswer'>
-  | Omit<MultiTextQuestion, 'correctAnswers'>
-  | Omit<TraceMarksQuestion, 'marks' | 'revealImageUrl'>
-  | (Omit<PhotoFloorsQuestion, 'photos'> & { photoUrls: string[] })
-  // People are sorted alphabetically so they don't leak the answer.
-  | (Omit<TravelMapQuestion, 'correctGroups'> & { people: string[] })
-  | Omit<MoneyVaseQuestion, 'correctCents'>
-  | Omit<MapPinQuestion, 'answer'>
   | Omit<NumberGuessQuestion, 'correctNumber'>
   | Omit<RouteBuildQuestion, 'routes'>
   | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[] }),
@@ -567,8 +303,6 @@ export interface PlayerRoomView {
   // Only at the question's results: the question with its right answer.
   revealedQuestion: HostQuestionView | null;
   hasAnswered: boolean;
-  // An open_answer question that the host hasn't given the right answer for yet.
-  awaitingGrading: boolean;
   lastResult: PlayerAnswer | null;
   // The player's own avatar key.
   avatar: string;

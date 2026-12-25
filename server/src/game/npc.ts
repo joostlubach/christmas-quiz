@@ -1,5 +1,5 @@
 import { AVATAR_KEYS, avatarName } from './avatars';
-import { countCorrectFloors, isCorrectOption, newToken, rankOptions, scoreCount, scoreDistance, scoreEstimate, scoreForAnswer, scoreRank } from './room.util';
+import { isCorrectOption, newToken, rankOptions, scoreForAnswer, scoreRank } from './room.util';
 import { AnswerEntry } from '../storage/room-parts';
 import { countCorrectPrices, priceOptions } from './price-map';
 import { correctTies, countRightTies, tie } from './family-tree';
@@ -78,39 +78,6 @@ function randomAnswer(question: Question, answeredAtMs: number): PlayerAnswer {
     const correct = isCorrectOption(question.correctIndex, option);
     return withShare(correct ? 1 : 0, option, correct);
   }
-  if (question.type === 'map_pin') {
-    const km = Math.random() ** 2 * question.zeroPointsKm * 1.2;
-    const angle = Math.random() * Math.PI * 2;
-    const point = {
-      x: clamp(question.answer.x + (Math.cos(angle) * km) / question.mapWidthKm),
-      y: clamp(question.answer.y + (Math.sin(angle) * km * question.aspectRatio) / question.mapWidthKm),
-    };
-    const share = scoreDistance(km, question.fullPointsKm, question.zeroPointsKm);
-    return { ...withShare(share, Math.round(km), km <= question.fullPointsKm), point };
-  }
-  if (question.type === 'money_vase') {
-    const cents = Math.round(question.correctCents * (0.5 + Math.random()));
-    const closeness = scoreEstimate(cents, question.correctCents);
-    return withShare(closeness / 100, cents, closeness >= 98);
-  }
-  if (question.type === 'drag_count') {
-    const count = Math.max(0, question.correctCount + Math.round((Math.random() - 0.5) * 20));
-    const share = scoreCount(count, question.correctCount, question.nearMisses);
-    return withShare(share, count, share === 1);
-  }
-  if (question.type === 'photo_floors') {
-    const picks = question.photos.map((photo) =>
-      Math.random() < NPC_RIGHT_CHANCE ? photo.floor : Math.floor(Math.random() * question.floors.length),
-    );
-    const count = countCorrectFloors(picks, question.photos);
-    return {
-      answeredAtMs,
-      value: count,
-      correct: count === question.photos.length,
-      pointsAwarded: Math.round((question.points * count) / question.photos.length),
-      selection: picks,
-    };
-  }
   if (question.type === 'price_map') {
     const options = priceOptions(question.hotels);
     const picks = question.hotels.map((hotel) => options.indexOf(hotel.price));
@@ -154,12 +121,8 @@ function randomAnswer(question: Question, answeredAtMs: number): PlayerAnswer {
     return { ...withShare(count / total, count, count === total), selection: ties };
   }
   const share = Math.random() < NPC_RIGHT_CHANCE ? 0.4 + Math.random() * 0.6 : Math.random() * 0.3;
-  // The percentage for the types scored that way; ignored for the rest.
+  // Only multi_select gets here, and its reveal doesn't show the value.
   return withShare(share, Math.round(share * 100), share > 0.9);
-}
-
-function clamp(fraction: number): number {
-  return Math.max(0, Math.min(1, fraction));
 }
 
 const NPC_RIGHT_CHANCE = 0.55;

@@ -1,8 +1,6 @@
-import { Body, Get, Inject, ParseIntPipe, Post, Query } from '@nestjs/common';
+import { Get, Inject, ParseIntPipe, Post, Query } from '@nestjs/common';
 import { RoomStatus } from './types';
 import { GameService } from './game.service';
-import { GradeDto } from './dto/grade.dto';
-import { RuleDto } from './dto/rule.dto';
 
 // The big screen's routes. The controller extending this sets the path.
 export function HostRoutes(gameToken: symbol) {
@@ -32,16 +30,6 @@ export function HostRoutes(gameToken: symbol) {
     @Post('goto')
     goTo(@Query('token') token: string, @Query('index', ParseIntPipe) index: number) {
       return this.game.goTo(token, index);
-    }
-
-    @Post('grade')
-    grade(@Query('token') token: string, @Body() dto: GradeDto) {
-      return this.game.grade(token, dto.correctAnswer);
-    }
-
-    @Post('rule')
-    rule(@Query('token') token: string, @Body() dto: RuleDto) {
-      return this.game.rule(token, dto.pick);
     }
 
     @Post('resume')

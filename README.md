@@ -15,7 +15,7 @@ A Kahoot-style live quiz for Christmas (forked from the Perugia reunion quiz): o
 2. `/play`: players join here on their phones, through the QR code or by typing the address.
 3. `/runthrough/<slide>`: every slide on its own, as the big screen shows it, to check them. Browse with the arrow keys, or jump to a slide with Cmd+Shift+G. Results and standings come from made-up NPC answers; there's no room and nothing is stored.
 4. `/questions`: try every question on your own phone, without a room.
-5. `/photo`: take the group photo with your phone. Gemini adds Penny Wise, baby Cheeses and Fairy Halsema, and the last photo slide shows the result once you accept it on your phone. Needs `GEMINI_API_KEY` (locally in `.env` at the repo root, deployed in Vercel's environment variables); `GEMINI_IMAGE_MODEL` overrides the model. If that one fails, `gemini-3-pro-image` takes over. Without a key, make the picture on gemini.google.com and add it with "Upload a finished photo".
+5. `/photo`: take the group photo with your phone. Gemini adds Penny Wise, baby Cheeses and Fairy Halsema, and you accept the result on your phone. The slides after the final standings: waiting for the photo, the photo, the credits (`web/src/credits.yaml`), and the photo with its caption. Without an accepted photo they show a dummy one. Needs `GEMINI_API_KEY` (locally in `.env` at the repo root, deployed in Vercel's environment variables); `GEMINI_IMAGE_MODEL` overrides the model. If that one fails, `gemini-3-pro-image` takes over. Without a key, make the picture on gemini.google.com and add it with "Upload a finished photo".
 
 Any other address shows a 404 page.
 
@@ -23,7 +23,7 @@ Any other address shows a 404 page.
 
 - Host opens `/host` and types the password (there's no input box: it's checked once you stop typing; the password is `HOST_PASSWORD`, locally in `.env` at the repo root, deployed in Vercel's environment variables), which creates the room, or mirrors the one that's already there. Cmd+Shift+G starts a new one. The lobby shows a QR code for `/play` on the TV.
 - Players go to `/play` on their phones, pick who they are.
-- Host clicks through: Start → (question countdown, auto-reveals when time's up or host clicks early) → Reveal → Leaderboard → next question → ... → Final results/podium.
+- Host clicks through: Start → (question countdown, auto-reveals when time's up or host clicks early) → Reveal → Leaderboard → next question → ... → Final results/podium → Group photo → Credits.
 - Sync between host and players is done by polling (every ~1–1.2s), not WebSockets — this keeps it fully compatible with Vercel serverless functions, at the cost of ~1s of latency, which is unnoticeable for this kind of game.
 - Only "multiple choice / single correct answer" questions are supported for now, matching what you asked for. The types (`server/src/game/types.ts`) are structured so more question types can be added later.
 

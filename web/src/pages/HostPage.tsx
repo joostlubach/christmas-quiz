@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, isStaleSession } from '../api'
 import { audio } from '../audio'
-import { gameMode } from '../gameMode'
+import { GameMode, gameMode } from '../gameMode'
 import { preloadReactionSounds } from '../reactions'
 import { MuteToggle } from '../components/MuteToggle'
 import { JoinQrCorner } from '../components/JoinQrCode'
@@ -49,11 +49,11 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     return raw && !restarting ? JSON.parse(raw) : null;
   });
   const creating = useRef(false);
-  const lastStatus = useRef<string | null>(null);
+  const lastMode = useRef<GameMode | null>(null);
   const [jumping, setJumping] = useState(false);
 
   useEffect(() => {
-    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'standings', 'angels');
+    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'standings', 'credits', 'angels');
     preloadReactionSounds();
   }, []);
 
@@ -80,9 +80,10 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   }, [view]);
 
   useEffect(() => {
-    if (!view || view.status === lastStatus.current) return;
-    lastStatus.current = view.status;
-    const mode = gameMode(view.status);
+    if (!view) return;
+    const mode = gameMode(view.status, view.slide?.groupPhoto);
+    if (mode === lastMode.current) return;
+    lastMode.current = mode;
     if (mode === 'lobby') audio.loop('background', LOBBY_MUSIC_VOLUME);
     else audio.stop('background');
     if (mode === 'story') audio.loop('storyMusic', QUIZ_MUSIC_VOLUME);
@@ -91,6 +92,8 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     else audio.stop('quizMusic');
     if (mode === 'final') audio.play('standings');
     else audio.stop('standings');
+    if (mode === 'credits') audio.loop('credits', 1);
+    else audio.stop('credits');
   }, [view]);
 
   const handleCreated = (hostToken: string) => {
@@ -149,7 +152,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     if (!view) return;
     if (view.status === 'lobby') {
       if (view.playerCount > 0 || view.runthrough) start();
-    } else if (view.status !== 'ended' && view.status !== 'question') {
+    } else if (view.status !== 'question') {
       advance();
     }
   };
@@ -162,6 +165,9 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  // Also true on the group photo and the credits, which come after the final standings.
+  const over = Boolean(view?.deck.slice(0, view.deckIndex + 1).some((slide) => slide.final));
 
   return (
     <>
@@ -183,22 +189,19 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
             <HostReveal
               view={view}
               onNext={advance}
-              onAdvance={advance}
-              onGrade={(correctAnswer) => session && host.grade(session.hostToken, correctAnswer)}
-              onRule={(pick) => session && host.rule(session.hostToken, pick)}
               loadAnswer={(playerId) => host.getPlayerAnswer(session!.hostToken, playerId)}
             />
           )}
           {view.status === 'leaderboard' && <HostLeaderboard view={view} onNext={advance} />}
-          {view.status === 'ended' && <HostFinal view={view} />}
+          {view.status === 'ended' && <HostFinal view={view} onNext={advance} />}
           <ReactionCallouts reactions={view.reactions ?? []} />
           {view.status !== 'lobby' && <SlideNumber index={view.deckIndex} />}
-          {view.status !== 'lobby' && view.status !== 'ended' && <JoinQrCorner />}
+          {view.status !== 'lobby' && !over && <JoinQrCorner />}
           {jumping && session && (
             <HostJumpBox
               totalSlides={view.deck.length}
               onJump={(index) => host.goTo(session.hostToken, index)}
-              inProgress={view.status !== 'lobby' && view.status !== 'ended'}
+              inProgress={view.status !== 'lobby' && !over}
               onNewRoom={newRoom}
               onResume={() => host.resume(session.hostToken)}
               onFinish={() => host.finish(session.hostToken)}

@@ -268,7 +268,7 @@ Behind her, she heard a voice coming out of a window (Femke Halsema, audio met o
 >
 > **Image:** ![Christmas fairy](web/public/images/fairy.jpeg)
 
-"...de positie van vrouwen in Amsterd... wacht even hoor, ik hoor gehuil. Hé hallo jij daar, je huilt een beetje door m'n interview heen. Je man heeft je in de steek gelaten aan de vooravond van je bevalling? Hoe durft-ie. Het is ook eigenlijk maar ouderwets hè, hoe vrouwen altijd de _burden_ van zwangerschap moeten dragen. Weet je wat? We doen het deze winter eens anders." 
+"...de positie van vrouwen in Amsterd... wacht even hoor, ik hoor iets buiten. Hé hallo jij daar, je huilt een beetje door m'n interview heen. Je man heeft je in de steek gelaten terwijl je zwanger bent? Hoe durft-ie. Het is ook eigenlijk maar ouderwets hè, hoe vrouwen altijd de _burden_ van zwangerschap moeten dragen. Weet je wat? We doen het dit keer eens anders." 
 
 The lady snaps her fingers. "Simsalabim!" Mary, who had not understood a single word of what this crazy lady had been saying to her, felt a strange sensation in her belly. The strain she felt went away, and she realized this lady had granted her her wish. She was free! Free of Joey, free of the imprisonment of bearing a child. With the clarity of having this weight lifted off her shoulders, she turned to the lady and said: "Thank you, thank you", and decided to go back to Manchester forthwith. There would always be another McDonald's assistant manager called Joey or whatever, she decided.
 
@@ -354,7 +354,7 @@ As it happened, everyone was gathered already for a random celebration dinner on
 >
 > Raising a baby is not a trivial task. Who should be Baby Cheeses' go-to person for which life conundrum? Let's do RANKING OF THE STARS.
 
-> **🖼️ Slide: Cheeses**
+> **🖼️ Slide: Joey & Baby**
 >
 > **Image:** ![Joey & Baby](web/public/images/joey-baby.jpg)
 
@@ -368,12 +368,46 @@ And thus it came to pass that the baby was named Cheeses.
 
 From this day on, the community finally had something to celebrate on December 27th: the acceptance of Joey and baby Cheeses into their midst.
 
+> **🖼️ Slide: Mary in Manchester**
+>
+> **Image:** ![Mary in Manchester](web/public/images/mary-manchester.jpg)
+
 And what of Mary? Her baby had been weighing on her mind, and on her belly. And now that the baby was gone, she felt cleansed. Cleansed of everything in her belly. In a way, this Christmas Miracle was no less than Mary's Klysma.
 
 Let's all raise our glasses in a toast to the wonder of Christmas, and to Mary's Klysma.
 
-MARY'S KLYSMA!!!!!
+MARY'S KLYSMA EVERYBODY!!!!!
 
+## Results of quiz
+
+Show results of quiz
+
+
+## Credits
+
+Joey & Mary, A Queer Christmas Miracle
+
+Cast, in order of appearance
+
+Joey - Maxwell Oliver
+Mary - Daisy Bridgers
+Penelope the Wise (aka Penny Wise) - Marjan Toilet
+Fairy Halsema - Femke Halsema
+Cheeses guy - Bas Nijenhuis
+
+(Include actual sources)
+
+Blooper photos:
+
+- `web/public/images/blooper-bikes.jpg`: Joey and Mary fall off their bikes, laughing
+- `web/public/images/blooper-bird.jpg`: A bird lands on fairy Halsema's face as she leans out the window
+- `web/public/images/blooper-frankincense.jpg`: Penny's frankincense box catches fire
+- `web/public/images/blooper-hose.jpg`: A hose was visible for Joey's water breaking
+- `web/public/images/blooper-cheese.jpg`: Bas accidentally says "who wants some cheese" instead of "cheeses", a text balloon from the side says "no it's 'cheeses!'"
+- ...: The hammock collapses  and Joey falls on the ground.
+
+
+## Group photo
 
 We will now take a group picture, after which we eat dessert and get even more drunk than we already are.
 

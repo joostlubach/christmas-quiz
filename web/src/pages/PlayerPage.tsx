@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, isStaleSession } from '../api';
-import { keepAudioUnlocked } from '../audioSequencer';
-import { preloadDragSounds } from '../components/DragCanvas';
-import { HamLine, MultiSelectAnswer, SketchAnswer, TextAnswer, TextsAnswer, PinAnswer, TraceAnswer, FloorsAnswer } from '../types';
+import { keepAudioUnlocked } from '../audioUnlock';
 import { usePolling } from '../hooks/usePolling';
 import { audio } from '../audio';
 import { canReact } from '../reactions';
@@ -43,9 +41,7 @@ export function PlayerPage() {
 
   useEffect(() => {
     keepAudioUnlocked();
-    preloadDragSounds();
-    audio.preloadMusic('fidatidime', 'died');
-    audio.preload('coin');
+    audio.preloadMusic('died');
   }, []);
 
   useEffect(() => {
@@ -66,7 +62,7 @@ export function PlayerPage() {
     setSession({ playerId, playerToken });
   };
 
-  const answer = (value: number | string[][] | SketchAnswer | HamLine | MultiSelectAnswer | TraceAnswer | TextAnswer | TextsAnswer | PinAnswer | FloorsAnswer) => {
+  const answer = (value: number | number[]) => {
     if (!session) return;
     api.submitAnswer(session.playerId, session.playerToken, value).catch(() => {});
   };
@@ -84,7 +80,7 @@ export function PlayerPage() {
             <PlayerLobby view={view} />
           ) : view.status === 'question' ? (
             <PlayerQuestion view={view} onAnswer={answer} />
-          ) : view.status === 'reveal' && view.revealedQuestion && !view.awaitingGrading ? (
+          ) : view.status === 'reveal' && view.revealedQuestion ? (
             <PlayerReveal view={view} question={view.revealedQuestion} />
           ) : (
             <PlayerLookUp />

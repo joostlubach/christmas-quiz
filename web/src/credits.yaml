@@ -1,0 +1,56 @@
+# The credits that roll after the group photo, in this order. A section has:
+#   cast:   role and name, side by side
+#   lines:  one line each
+title: "Joey & Mary"
+subtitle: "A Queer Christmas Miracle"
+sections:
+  - heading: Cast, in order of appearance
+    cast:
+      - { role: Joey, name: Maxwell Oliver }
+      - { role: Mary, name: Daisy Bridgers }
+      - { role: "Penelope the Wise (aka Penny Wise)", name: Marjan Toilet }
+      - { role: Fairy Halsema, name: Femke Halsema }
+      - { role: Cheeses guy, name: Bas Nijenhuis }
+  # Sources: web/public/audio/SOURCES.md
+  - heading: Music
+    lines:
+      - "“Driving Home for Christmas” – Chris Rea"
+      - "“Silent Night” (piano instrumental) – YouTube"
+      - "“Jingle Bells” (instrumental) – YouTube"
+      - "“We Wish You a Merry Christmas” – Kevin MacLeod (incompetech.com), CC BY 4.0"
+  - heading: Sound effects
+    lines:
+      - "“Glocke” – Georg Hajdu, CC BY-SA 2.5"
+      - "“Sleigh bells” – The Midnite Wolf"
+      - "“santa - ho ho ho” – canucklovingbrit"
+      - "“Ho ho ho, Merry Christmas!” – Intimidated"
+      - "“Santa Claus” – SoundBiterSFX"
+      - "“church_bell_2” – sinewave1kHz"
+      - "“Funeral Church Bell” – Robo9418"
+      - "“Bell ringing at Johanneschurch” – Garuda1982"
+      - "“firework_single” – zihengc"
+      - "“Hard Swing 1” – magnuswaker"
+      - "“Throwing / Whip Effect” – denao270"
+      - "“Snow on cement” – Julien_Matthey"
+      - "“Oof” – unfa"
+      - "“oof” – fotoshop"
+      - "“man_hurt_2” – cdakak"
+      - "“AHHHH” – random_intruder"
+      - "“wah wah sad trombone” – kirbydx"
+      - "From Freesound and Wikimedia Commons"
+  - heading: Pictures
+    lines:
+      - Google Gemini
+  - heading: Maps
+    lines:
+      - © OpenStreetMap contributors
+  - heading: Hotel prices
+    lines:
+      - Booking.com
+# Pinned left and right of the credits, next to the group photo. There's room for five.
+bloopers:
+  - /images/blooper-bikes.jpg
+  - /images/blooper-bird.jpg
+  - /images/blooper-frankincense.jpg
+  - /images/blooper-hose.jpg
+  - /images/blooper-cheese.jpg

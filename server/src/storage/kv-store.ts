@@ -68,12 +68,6 @@ export class KvRoomStore implements RoomStore {
     return added === 1;
   }
 
-  async setAnswers(entries: AnswerEntry[]): Promise<void> {
-    if (entries.length === 0) return;
-    const fields = Object.fromEntries(entries.map((e) => [answerField(e.playerId, e.questionId), e.answer]));
-    await this.redis.pipeline().hset(this.answersKey, fields).expire(this.answersKey, TTL_SECONDS).exec();
-  }
-
   async deleteAnswers(questionId: string, playerIds: string[]): Promise<void> {
     if (playerIds.length === 0) return;
     await this.redis.hdel(this.answersKey, ...playerIds.map((id) => answerField(id, questionId)));

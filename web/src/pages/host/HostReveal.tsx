@@ -1,18 +1,8 @@
 import { useEffect, useState } from 'react';
-import { HostPlayerAnswer, HostRoomView, RulingPick } from '../../types';
+import { HostPlayerAnswer, HostRoomView } from '../../types';
 import { AnswerOption } from '../../components/AnswerOption';
-import { MenuCard } from '../../components/MenuCard';
-import { TravelMap } from '../../components/TravelMap';
-import { Vase } from '../../components/MoneyVase';
-import { PinMap } from '../../components/PinMap';
-import { PodiumStand } from '../../components/PodiumStand';
-import { SketchMap } from '../../components/SketchMap';
 import { TallyList } from '../../components/TallyList';
-import { PhotoStrip } from '../../components/PhotoStrip';
 import { isCorrectOption } from '../../scoring';
-import { HostGradeBox } from './HostGradeBox';
-import { OpenAnswerSummary } from './OpenAnswerSummary';
-import { RivalAnswerReveal } from './RivalAnswerReveal';
 import { CorrectTally } from './CorrectTally';
 import { PlayerAnswerView } from './PlayerAnswerView';
 import { PlayerPicker } from './PlayerPicker';
@@ -26,24 +16,16 @@ import { t } from '../../texts';
 export function HostReveal({
   view,
   onNext,
-  onAdvance,
-  onGrade,
-  onRule,
   loadAnswer,
 }: {
   view: HostRoomView;
   // Without it, no next button: the runthrough uses arrows.
   onNext?: () => void;
-  onAdvance: () => void;
-  onGrade: (correctAnswer: string) => void;
-  onRule: (pick: RulingPick) => void;
   loadAnswer: (playerId: string) => Promise<HostPlayerAnswer>;
 }) {
   const question = view.question!;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [shown, setShown] = useState<HostPlayerAnswer | null>(null);
-  // Refetched when their points change, e.g. once an open question is graded.
-  const selectedPoints = view.guesses.find((g) => g.playerId === selectedId)?.pointsAwarded;
 
   useEffect(() => {
     if (!selectedId) {
@@ -59,7 +41,7 @@ export function HostReveal({
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedId, selectedPoints]);
+  }, [selectedId]);
   const maxCount = Math.max(1, ...view.optionCounts);
   const correctTally = <CorrectTally guesses={view.guesses} partialCredit={question.type !== 'multiple_choice'} />;
 
@@ -74,35 +56,6 @@ export function HostReveal({
 
       {selectedId ? (
         shown?.playerId === selectedId && <PlayerAnswerView question={question} player={shown} />
-      ) : question.type === 'open_answer' && question.answerFrom && question.rivalAnswerFrom ? (
-        <RivalAnswerReveal
-          guesses={view.guesses}
-          answerFrom={question.answerFrom}
-          rivalAnswerFrom={question.rivalAnswerFrom}
-          correctAnswer={question.correctAnswer}
-          rivalRevealed={view.rivalRevealed}
-          onRevealRival={onAdvance}
-          onRule={onRule}
-        />
-      ) : question.type === 'open_answer' ? (
-        <>
-          {question.correctAnswer === undefined ? (
-            // Only when the answer key player didn't answer (or there isn't one).
-            <HostGradeBox onGrade={onGrade} />
-          ) : (
-            <OpenAnswerSummary
-              guesses={view.guesses}
-              correctAnswer={question.correctAnswer ?? ''}
-              answerFrom={question.answerFrom}
-              showAnswersOf={question.showAnswersOf ?? []}
-            />
-          )}
-        </>
-      ) : question.type === 'menu_order' ? (
-        <>
-          <MenuCard menu={question.menu} counts={view.optionCounts} correctIndexes={question.correctIndexes} wide />
-          {correctTally}
-        </>
       ) : question.type === 'multiple_choice' ? (
         <>
           <div className="option-grid">
@@ -118,100 +71,6 @@ export function HostReveal({
               />
             ))}
           </div>
-          {correctTally}
-        </>
-      ) : question.type === 'travel_map' ? (
-        <>
-          <TravelMap
-            mapUrl={question.mapUrl}
-            aspectRatio={question.aspectRatio}
-            landmarks={question.landmarks}
-            stops={question.stops}
-            groups={question.correctGroups}
-            large
-          />
-          {correctTally}
-        </>
-      ) : question.type === 'map_pin' ? (
-        <>
-          <PinMap
-            mapUrl={question.mapUrl}
-            aspectRatio={question.aspectRatio}
-            pins={view.guesses.flatMap((g) =>
-              g.point ? [{ key: g.playerId, avatar: g.avatar, ...g.point, label: g.name }] : [],
-            )}
-            answer={question.answer}
-            large
-          />
-          <div className="pin-map-rankings">
-            {[...view.guesses]
-              .sort((a, b) => a.value - b.value)
-              .slice(0, 3)
-              .map((g, i) => (
-                <span key={g.playerId}>
-                  {['🥇', '🥈', '🥉'][i]} {t('host.reveal.distanceKm', { name: g.name, km: g.value })}
-                </span>
-              ))}
-          </div>
-          {correctTally}
-        </>
-      ) : question.type === 'money_vase' ? (
-        <>
-          <Vase total={question.correctCents ?? 0} large />
-          {correctTally}
-        </>
-      ) : question.type === 'podium_order' ? (
-        <>
-          <div className="podium-order">
-            {question.correctOrder?.map((group, g) => (
-              <div key={g} className="podium-order-group">
-                <div className="hint">{question.groupLabels[g]}</div>
-                <PodiumStand order={group} groupIndex={g} />
-              </div>
-            ))}
-          </div>
-          {correctTally}
-        </>
-      ) : question.type === 'situation_sketch' ? (
-        <>
-          <SketchMap
-            mapUrl={question.mapUrl}
-            aspectRatio={question.aspectRatio}
-            zoom={question.zoom}
-            pieces={question.pieces}
-            placements={question.correctPlacements}
-            large
-            showLabels
-          />
-          {correctTally}
-        </>
-      ) : question.type === 'ham_cut' ? (
-        <>
-          <img src={question.imageUrl} alt="" style={{ maxWidth: 200, borderRadius: 16 }} />
-          <p className="subtitle">{t('host.reveal.hamGoal')}</p>
-          {correctTally}
-        </>
-      ) : question.type === 'trace_marks' ? (
-        <>
-          <img src={question.revealImageUrl} alt="" style={{ maxWidth: 260, borderRadius: 16 }} />
-          {correctTally}
-        </>
-      ) : question.type === 'multi_text' ? (
-        <>
-          <TallyList items={question.correctAnswers ?? []} counts={view.optionCounts} />
-          {correctTally}
-        </>
-      ) : question.type === 'photo_floors' ? (
-        <>
-          <PhotoStrip
-            photoUrls={question.photoUrls}
-            captions={question.photoUrls.map((_, i) => (
-              <>
-                <strong>{question.floors[question.correctFloors?.[i] ?? -1]}</strong>
-                <span className="hint">{t('host.reveal.gotItRight', { count: view.optionCounts[i] ?? 0 })}</span>
-              </>
-            ))}
-          />
           {correctTally}
         </>
       ) : question.type === 'price_map' ? (
@@ -274,28 +133,11 @@ export function HostReveal({
           <RouteReveal steps={question.steps} routes={question.routes ?? []} counts={view.optionCounts} />
           {correctTally}
         </>
-      ) : (
-        <>
-          <div
-            className="countdown"
-            style={{
-              borderRadius: 16,
-              width: 'auto',
-              height: 'auto',
-              padding: '12px 28px',
-            }}
-          >
-            {question.correctCount}
-          </div>
-          {correctTally}
-        </>
-      )}
+      ) : null}
 
-      {/* With a rival, the reveal has its own buttons until the host has ruled. */}
-      {onNext && !(question.type === 'open_answer' && question.rivalAnswerFrom && question.correctAnswer === undefined) && (
+      {onNext && (
         <button
           className="btn btn-primary btn-lg"
-          disabled={question.type === 'open_answer' && question.correctAnswer === undefined}
           onClick={onNext}
         >
           {view.afterReveal === 'story'

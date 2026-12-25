@@ -1,0 +1,73 @@
+.credits {
+  position: fixed;
+  top: 0;
+  left: 30vw;
+  z-index: 1;
+  width: 40vw;
+  height: 100vh;
+  overflow: hidden;
+  padding: 0 1.5vw;
+  font-weight: 600;
+  text-align: center;
+}
+
+.credits-section {
+  margin-bottom: 11vh;
+}
+
+.credits-section:last-child {
+  margin-bottom: 0;
+}
+
+/* The credits roll behind the string of lights. */
+body:has(.credits)::before {
+  z-index: 2;
+}
+
+.credits-roll h1 {
+  margin: 0;
+  font-size: 3.4vw;
+  color: var(--xmas-red);
+}
+
+.credits-roll h2 {
+  margin: 0 0 2vh;
+  font-size: 1.9vw;
+  color: var(--xmas-red);
+}
+
+.credits-roll p {
+  margin: 0.8vh 0;
+  font-size: 1.5vw;
+  text-wrap: balance;
+}
+
+.credits-roll .credits-subtitle {
+  margin-bottom: 0;
+  font-size: 2vw;
+  color: var(--xmas-dark);
+}
+
+.credits-cast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5vw;
+  margin: 1.2vh 0;
+  font-size: 1.5vw;
+  text-align: left;
+}
+
+.credits-cast span:first-child {
+  text-align: right;
+  text-wrap: balance;
+  color: var(--xmas-green);
+}
+
+@keyframes credits-roll {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}

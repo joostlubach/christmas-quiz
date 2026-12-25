@@ -35,7 +35,7 @@ bikeRental:
   player: Which of these bike rentals is _not_ at Amsterdam Central Station?
 
 dragRace:
-  title: "'T is which season?"
+  title: "'T is the seasons"
   host: Well, how many? And here we count _all_ seasons, including all international seasons and all star seasons. No 'untucked'.
   player: How many seasons of Drag Race have there been? All international and All Stars seasons count, Untucked doesn't.
 

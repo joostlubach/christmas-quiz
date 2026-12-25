@@ -5,8 +5,12 @@
 # Each photo is a path in web/public/images. For a caption under the photo:
 #   - image: /images/joey-mary.jpeg
 #     caption: Joey (17) and Mary (14)
-# The group photo taken on the night, uploaded from /photo:
-#   - groupPhoto: true
+# The group photo taken on the night, uploaded from /photo. After the last
+# question these come after the final standings:
+#   - groupPhoto: waiting  (while it's taken and made)
+#   - groupPhoto: photo    (just the photo)
+#   - groupPhoto: credits  (the photo in the corner, web/src/credits.yaml rolls)
+#   - groupPhoto: end      (the photo with its caption)
 hotels:
   before:
     - image: /images/joey-mary.jpeg
@@ -67,4 +71,9 @@ whosWho:
     - /images/water-breaking.jpg # Joey's waters break
     - /images/joey-baby.jpg # Joey & baby Cheeses
     - /images/cheese-platter.jpg # Bas in the doorway: "Cheeses?"
-    - groupPhoto: true # The group photo, with Penny, Cheeses and Fairy Halsema
+    - /images/mary-manchester.jpg # Mary back in Manchester, with fish & chips
+    - groupPhoto: waiting # The group photo, with Penny, Cheeses and Fairy Halsema
+    - groupPhoto: photo
+    - groupPhoto: credits
+    - groupPhoto: end
+      caption: Mary's Klysma!!

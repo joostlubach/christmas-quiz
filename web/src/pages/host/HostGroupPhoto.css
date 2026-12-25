@@ -1,0 +1,44 @@
+/* As big as fits below the string of lights. */
+.group-photo {
+  position: fixed;
+  top: 80px;
+  left: 2vw;
+  width: 96vw;
+  height: calc(97vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 1.8s ease-in-out;
+  transition-property: top, left, width, height, rotate;
+}
+
+/* The free spot in .credits-photos. */
+.group-photo.in-corner {
+  top: 90px;
+  left: 70vw;
+  width: 28vw;
+  height: calc((94vh - 90px) / 3);
+  rotate: 2deg;
+}
+
+.group-photo.with-caption {
+  height: calc(100vh - 250px);
+}
+
+.page.story .group-photo .story-photo {
+  flex: none;
+  max-height: 100%;
+}
+
+/* Once the photo has made room for it. */
+.group-photo-caption {
+  margin-top: auto;
+  animation: group-photo-caption 0.8s 1.6s ease-out both;
+}
+
+@keyframes group-photo-caption {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}

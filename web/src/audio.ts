@@ -1,19 +1,17 @@
 // Put an mp3 in web/public/audio/ and fill in its path; `null` plays nothing.
-const SOUND_FILES: Record<'background' | 'quizMusic' | 'storyMusic' | 'standings' | 'fidatidime' | 'died' | 'coin' | 'angels', string | null> = {
+const SOUND_FILES: Record<'background' | 'quizMusic' | 'storyMusic' | 'standings' | 'credits' | 'died' | 'angels', string | null> = {
   background: '/audio/driving-home.mp3', // lobby, loops
   quizMusic: '/audio/jingle-bells-instrumental.mp3', // quietly during the quiz, loops
   storyMusic: '/audio/silent-night.mp3', // quietly during the act titles and story photos, loops
   standings: '/audio/we-wish-you.mp3', // final results, once
-  fidatidime: '/audio/fidatidime.mp3',
+  credits: '/audio/jingle-bells-instrumental.mp3', // from the group photo on, loops
   died: '/audio/womp-womp-loud.mp3',
-  coin: '/audio/ding.mp3',
   angels: '/audio/angel-choir.mp3', // when Fairy Halsema appears
 };
 
 export type SoundKey = keyof typeof SOUND_FILES;
 
 const elements = new Map<SoundKey, HTMLAudioElement>();
-const buffers = new Map<SoundKey, Promise<AudioBuffer>>();
 let context: AudioContext | null = null;
 let muted = localStorage.getItem('xmas_muted') === 'true';
 // Music that should be playing right now, so unmuting can pick it back up.
@@ -48,26 +46,6 @@ export const audio = {
     });
   },
 
-  // Fires a fresh, independent instance so rapid repeats (e.g. dragging many
-  // tokens in quick succession) overlap instead of cutting each other off.
-  // Goes through Web Audio: mobile browsers often refuse fresh <audio> elements.
-  playOverlapping(key: SoundKey) {
-    if (muted) return;
-    try {
-      const ctx = audioContext();
-      loadBuffer(key)
-        .then((buffer) => {
-          const source = ctx.createBufferSource();
-          source.buffer = buffer;
-          source.connect(ctx.destination);
-          source.start();
-        })
-        .catch(() => {});
-    } catch {
-      // No Web Audio -- stay silent.
-    }
-  },
-
   // Starts downloading sounds that go through play() or loop(), so they start
   // right away when their moment comes.
   preloadMusic(...keys: SoundKey[]) {
@@ -77,15 +55,6 @@ export const audio = {
       const el = getElement(key);
       el.preload = 'auto';
       el.load();
-    }
-  },
-
-  // Fetches and decodes a sound for playOverlapping ahead of time, so its first play isn't late.
-  preload(key: SoundKey) {
-    try {
-      loadBuffer(key).catch(() => {});
-    } catch {
-      // No Web Audio.
     }
   },
 
@@ -177,19 +146,4 @@ export function audioContext(): AudioContext {
   // Not just 'suspended': iOS also has 'interrupted' (a call, Siri, locking the phone).
   if (context.state !== 'running') context.resume().catch(() => {});
   return context;
-}
-
-function loadBuffer(key: SoundKey): Promise<AudioBuffer> {
-  let buffer = buffers.get(key);
-  if (!buffer) {
-    const ctx = audioContext();
-    const url = SOUND_FILES[key];
-    if (!url) return Promise.reject(new Error('No sound'));
-    buffer = fetch(url)
-      .then((response) => response.arrayBuffer())
-      .then((data) => ctx.decodeAudioData(data));
-    buffer.catch(() => buffers.delete(key));
-    buffers.set(key, buffer);
-  }
-  return buffer;
 }
