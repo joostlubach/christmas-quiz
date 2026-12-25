@@ -1,7 +1,7 @@
 # The photos shown on the big screen around the questions, while the host
 # tells the story. Keys match question-texts.yaml.
 #   before: photos shown before the question (after its act's splash screen)
-#   after:  photos shown after its reveal (before the standings)
+#   after:  photos shown after its reveal (before the next question or act)
 # Each photo is a path in web/public/images. For a caption under the photo:
 #   - image: /images/joey-mary.jpeg
 #     caption: Joey (17) and Mary (14)

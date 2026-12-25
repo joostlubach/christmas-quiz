@@ -6,7 +6,6 @@ import { HostRoomView } from '../types';
 import { HostCategory } from './host/HostCategory';
 import { HostFinal } from './host/HostFinal';
 import { HostJumpBox } from './host/HostJumpBox';
-import { HostLeaderboard } from './host/HostLeaderboard';
 import { HostQuestion } from './host/HostQuestion';
 import { HostReveal } from './host/HostReveal';
 import { HostStory } from './host/HostStory';
@@ -81,8 +80,6 @@ function Slide({ view }: { view: HostRoomView }) {
           loadAnswer={() => Promise.reject(new Error('Not in the runthrough'))}
         />
       );
-    case 'leaderboard':
-      return <HostLeaderboard view={view} />;
     case 'ended':
       return <HostFinal view={view} />;
     default:

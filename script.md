@@ -352,7 +352,13 @@ As it happened, everyone was gathered already for a random celebration dinner on
 
 > **❓ Minigame: Ranking the stars**
 >
-> Raising a baby is not a trivial task. Who should be Baby Cheeses' go-to person for which life conundrum? Let's do RANKING OF THE STARS.
+> Raising a child is not a trivial task. Who should be Baby Cheeses' go-to person for which life conundrum? Let's do RANKING OF THE STARS.
+>
+> On your phone, create a top 5 of people present here to help Baby Cheeses with typical life conundrums:
+>
+> **Conundrum 1:** Baby Cheeses is now Teenage Cheeses. He's just got dumped, and needs a soothing word.
+> **Conundrum 2:** Cheeses has finished high school. He's in doubt what to study. Should he stay in Amsterdam, or go abroad?
+> **Conundrum 3:** Cheeses has a very hard time with maths in school. Which parent should help him out with this homework?
 
 > **🖼️ Slide: Joey & Baby**
 >
@@ -399,11 +405,13 @@ Cheeses guy - Bas Nijenhuis
 
 Blooper photos:
 
-- `web/public/images/blooper-bikes.jpg`: Joey and Mary fall off their bikes, laughing
+- `web/public/images/blooper-sauce.jpg`: Mary drips fish & chips sauce on her clothes
+- `web/public/images/blooper-hammock.jpg`: Joey falls through the hammock, laughing
+- `web/public/images/blooper-bluescreen.jpg`: The computer in the internet cafe shows a blue screen of death
 - `web/public/images/blooper-bird.jpg`: A bird lands on fairy Halsema's face as she leans out the window
 - `web/public/images/blooper-frankincense.jpg`: Penny's frankincense box catches fire
 - `web/public/images/blooper-hose.jpg`: A hose was visible for Joey's water breaking
-- `web/public/images/blooper-cheese.jpg`: Bas accidentally says "who wants some cheese" instead of "cheeses", a text balloon from the side says "No, it's 'Cheeses?'!!"
+- `web/public/images/blooper-cheese.jpg`: Bas accidentally says "who wants some cheese" instead of "cheeses", a text balloon from the side says "No Bas!! It's 'Cheeses?'"
 
 Thanks to Klup for hosting
 

@@ -168,14 +168,14 @@ export class GameService {
     const players = Object.values(room.players);
     const index = room.questions.findIndex((q) => !players.some((p) => p.answers[q.id]));
     const deck = buildDeck(room.questions);
-    this.enterSlide(room, deck.findIndex((s) => (index === -1 ? s.final : s.kind === 'question' && s.question === index)));
+    this.enterSlide(room, deck.findIndex((s) => (index === -1 ? s.kind === 'final' : s.kind === 'question' && s.question === index)));
     await this.store.set(room);
   }
 
   // Host shortcut: straight to the final standings, from wherever the game is.
   async finish(hostToken: string): Promise<void> {
     const room = await this.requireHost(hostToken);
-    this.enterSlide(room, buildDeck(room.questions).findIndex((s) => s.final));
+    this.enterSlide(room, buildDeck(room.questions).findIndex((s) => s.kind === 'final'));
     await this.store.set(room);
   }
 
@@ -188,7 +188,6 @@ export class GameService {
       delete room.npcAnswers;
     }
     room.status = STATUS_OF[slide.kind];
-    if (slide.final) room.status = 'ended';
   }
 
   // Hands in the NPC answers that are due, and closes answering once time is
@@ -359,7 +358,7 @@ export class GameService {
     const player = room.players[playerId];
     const question = room.questions[room.currentQuestionIndex];
     if (!player || !question) throw new NotFoundException('No such player or question');
-    const revealed = room.status === 'reveal' || room.status === 'leaderboard' || room.status === 'ended';
+    const revealed = room.status === 'reveal' || room.status === 'ended';
     return {
       playerId,
       name: player.name,
@@ -381,7 +380,7 @@ export class GameService {
   private toHostView(room: Room): HostRoomView {
     const deck = buildDeck(room.questions);
     const question = room.questions[room.currentQuestionIndex] ?? null;
-    const revealed = room.status === 'reveal' || room.status === 'leaderboard' || room.status === 'ended';
+    const revealed = room.status === 'reveal' || room.status === 'ended';
     const answeredCount = question
       ? Object.values(room.players).filter((p) => p.answers[question.id]).length
       : 0;
@@ -449,7 +448,7 @@ export class GameService {
       category: categoryView(room),
       slide: room.status === 'story' ? deck[room.deckIndex]?.slide ?? null : null,
       deckIndex: room.deckIndex,
-      deck: deck.map(({ kind, question, final }) => ({ kind, question, final })),
+      deck: deck.map(({ kind, question }) => ({ kind, question })),
       runthrough: Boolean(room.runthrough),
       answeredCount,
       optionCounts,
@@ -458,14 +457,13 @@ export class GameService {
       playerCount: Object.keys(room.players).length,
       players: Object.values(room.players).map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score })),
       leaderboard: this.leaderboard(room),
-      previousLeaderboard: this.previousLeaderboard(room),
       reactions: [],
     };
   }
 
   private toPlayerView(room: Room, player: Player): PlayerRoomView {
     const question = room.questions[room.currentQuestionIndex] ?? null;
-    const revealed = room.status === 'reveal' || room.status === 'leaderboard' || room.status === 'ended';
+    const revealed = room.status === 'reveal' || room.status === 'ended';
     const board = this.leaderboard(room);
     const rank = board.findIndex((p) => p.id === player.id) + 1;
 
@@ -584,27 +582,9 @@ export class GameService {
   }
 
   private leaderboard(room: Room): LeaderboardEntry[] {
-    return sortLeaderboard(
-      Object.values(room.players).map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score })),
-    );
-  }
-
-  // The standings as they were at the previous ranking screen, so the host
-  // can animate from there. Only on a ranking screen that isn't the first.
-  private previousLeaderboard(room: Room): LeaderboardEntry[] | null {
-    if (room.status !== 'leaderboard') return null;
-    let lastIndex = room.currentQuestionIndex - 1;
-    while (lastIndex >= 0 && !endsAct(room, lastIndex)) lastIndex--;
-    if (lastIndex < 0) return null;
-    const questionIds = room.questions.slice(0, lastIndex + 1).map((q) => q.id);
-    return sortLeaderboard(
-      Object.values(room.players).map((p) => ({
-        id: p.id,
-        name: p.name,
-        avatar: p.avatar,
-        score: questionIds.reduce((sum, id) => sum + (p.answers[id]?.pointsAwarded ?? 0), 0),
-      })),
-    );
+    return Object.values(room.players)
+      .map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score }))
+      .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
   }
 
   private async requireRoom(): Promise<Room> {
@@ -638,10 +618,6 @@ function newRoom(runthrough: boolean): Room {
   };
 }
 
-function sortLeaderboard(entries: LeaderboardEntry[]): LeaderboardEntry[] {
-  return entries.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-}
-
 // When the last player answered the current question, or null while some still haven't.
 function allAnsweredAt(room: Room): number | null {
   const question = room.questions[room.currentQuestionIndex];
@@ -667,15 +643,8 @@ function categoryView(room: Room): CategoryView | null {
 
 function afterReveal(next: DeckSlide | undefined): AfterReveal {
   if (next?.kind === 'image') return 'story';
-  if (next?.kind === 'leaderboard') return next.final ? 'finale' : 'leaderboard';
+  if (next?.kind === 'final') return 'finale';
   return 'intro';
-}
-
-// Whether the question is the last of its act.
-function endsAct(room: Room, index: number): boolean {
-  const current = room.questions[index];
-  const next = room.questions[index + 1];
-  return Boolean(current && next) && next.category !== current.category;
 }
 
 const STATUS_OF: Record<SlideKind, RoomStatus> = {
@@ -683,7 +652,7 @@ const STATUS_OF: Record<SlideKind, RoomStatus> = {
   image: 'story',
   question: 'intro',
   results: 'reveal',
-  leaderboard: 'leaderboard',
+  final: 'ended',
 };
 const ROUTE_MAX_STEPS = 20;
 // After everyone has answered, give the last one a moment to look up.

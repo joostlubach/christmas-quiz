@@ -14,4 +14,4 @@ export function CreditsPhotos() {
 }
 
 const FIRST_AFTER_S = 6;
-const EVERY_S = 10;
+const EVERY_S = 8;

@@ -14,9 +14,10 @@
 
 /* The free spot in .credits-photos. */
 .group-photo.in-corner {
-  top: 90px;
+  --row: calc((89vh - 115px) / 4);
+  top: calc(115px - 0.15 * var(--row));
   width: 28vw;
-  height: calc((94vh - 90px) / 3);
+  height: calc(1.3 * var(--row));
   rotate: -2deg;
   transition-duration: 1.8s;
 }
@@ -28,6 +29,7 @@
 .page.story .group-photo .story-photo {
   flex: none;
   max-height: 100%;
+  border-width: 5px;
 }
 
 /* Over the bottom edge of the photo, once that is in place. */

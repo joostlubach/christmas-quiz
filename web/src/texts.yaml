@@ -91,15 +91,8 @@ host:
     routeTab: "Route {n}"
     routeOf: "{name}'s route"
     toStory: "📖 Continue the story"
-    toLeaderboard: "📊 Show Leaderboard"
     toFinale: "🏆 Final standings"
     toNextQuestion: "➡️ Next Question"
-
-  leaderboard:
-    title: "Leaderboard 🏆"
-    toFinalResults: "🏁 Final Results"
-    toNextQuestion: "➡️ Next Question"
-
 
   # The title above it comes from credits.yaml.
   final:
@@ -171,9 +164,12 @@ player:
     noAnswer: "No answer! ⏰"
     points: "+{points} points"
     noPoints: "No points"
-    totalScore: "Your score: {score}"
     yourAnswer: "Your answer"
     rightAnswer: "The right answer"
+
+  # During the final results.
+  final:
+    score: "Your final score: {score}"
 
 # The answer controls on phones (also used on the /questions page).
 boards:

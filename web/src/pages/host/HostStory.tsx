@@ -30,7 +30,7 @@ export function HostStory({ view, creditsCued, onNext }: { view: HostRoomView; c
       )}
       {onNext && next && !justPhoto && (
         <button className="btn btn-primary" onClick={onNext}>
-          {next.final ? t('host.reveal.toFinale') : next.kind === 'image' ? t('host.story.next') : t('host.story.done')}
+          {next.kind === 'final' ? t('host.reveal.toFinale') : next.kind === 'image' ? t('host.story.next') : t('host.story.done')}
         </button>
       )}
     </div>

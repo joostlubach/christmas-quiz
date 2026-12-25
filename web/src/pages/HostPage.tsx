@@ -15,7 +15,6 @@ import { HostCategory } from './host/HostCategory'
 import { HostFinal } from './host/HostFinal'
 import { HostIntro } from './host/HostIntro'
 import { HostJumpBox } from './host/HostJumpBox'
-import { HostLeaderboard } from './host/HostLeaderboard'
 import { HostLobby } from './host/HostLobby'
 import { HostQuestion } from './host/HostQuestion'
 import { HostReveal } from './host/HostReveal'
@@ -176,7 +175,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   }, []);
 
   // Also true on the group photo and the credits, which come after the final standings.
-  const over = Boolean(view?.deck.slice(0, view.deckIndex + 1).some((slide) => slide.final));
+  const over = Boolean(view?.deck.slice(0, view.deckIndex + 1).some((slide) => slide.kind === 'final'));
 
   return (
     <>
@@ -201,7 +200,6 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
               loadAnswer={(playerId) => host.getPlayerAnswer(session!.hostToken, playerId)}
             />
           )}
-          {view.status === 'leaderboard' && <HostLeaderboard view={view} onNext={advance} />}
           {view.status === 'ended' && <HostFinal view={view} onNext={advance} />}
           <ReactionCallouts reactions={view.reactions ?? []} />
           {view.status !== 'lobby' && <SlideNumber index={view.deckIndex} />}

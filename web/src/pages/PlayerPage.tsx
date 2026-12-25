@@ -7,6 +7,7 @@ import { MuteToggle } from '../components/MuteToggle';
 import { ReactionBar } from '../components/ReactionBar';
 import { PlayerJoin } from './player/PlayerJoin';
 import { PlayerLobby } from './player/PlayerLobby';
+import { PlayerFinal } from './player/PlayerFinal';
 import { PlayerLookUp } from './player/PlayerLookUp';
 import { PlayerReveal } from './player/PlayerReveal';
 import { PlayerQuestion } from './player/PlayerQuestion';
@@ -73,6 +74,8 @@ export function PlayerPage() {
             <PlayerQuestion view={view} onAnswer={answer} />
           ) : view.status === 'reveal' && view.revealedQuestion ? (
             <PlayerReveal view={view} question={view.revealedQuestion} />
+          ) : view.status === 'ended' ? (
+            <PlayerFinal view={view} />
           ) : (
             <PlayerLookUp />
           )}

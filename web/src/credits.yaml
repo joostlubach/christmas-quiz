@@ -52,9 +52,11 @@ sections:
     logo: /images/klup-logo.png # from klup.space
     lines:
       - Klup
-# Pinned left and right of the credits, next to the group photo. There's room for five.
+# Pinned left and right of the credits, next to the group photo. There's room for seven.
 bloopers:
-  - /images/blooper-bikes.jpg
+  - /images/blooper-sauce.jpg
+  - /images/blooper-hammock.jpg
+  - /images/blooper-bluescreen.jpg
   - /images/blooper-bird.jpg
   - /images/blooper-frankincense.jpg
   - /images/blooper-hose.jpg

@@ -22,7 +22,6 @@ export function PlayerReveal({ view, question }: { view: PlayerRoomView; questio
         <div>
           {points > 0 ? t('player.reveal.points', { points }) : t('player.reveal.noPoints')}
         </div>
-        <div className="hint">{t('player.reveal.totalScore', { score: view.score })}</div>
       </div>
       {answer && (
         <>

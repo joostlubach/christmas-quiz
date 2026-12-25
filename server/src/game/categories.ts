@@ -2,8 +2,7 @@ import { Category } from './types';
 
 // Each category gets a splash screen on the big screen before its first
 // question. Without an image or video, the splash shows the emoji instead.
-// A question picks its category by key, e.g. `category: 'act1'`. The
-// standings come up at the end of each one.
+// A question picks its category by key, e.g. `category: 'act1'`.
 export const CATEGORIES = {
   act1: { title: 'Act 1', emoji: '🎄' },
   act2: { title: 'Act 2', emoji: '🚲' },

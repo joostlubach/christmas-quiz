@@ -1,17 +1,15 @@
 // Where the room is: the lobby, then one status per kind of slide (see deck.ts):
 // an act's title (category), a photo (story), a question (intro while it's read
-// out, then question while answering), its results (reveal), the standings
-// (leaderboard), and the final standings (ended).
-export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'leaderboard' | 'ended';
+// out, then question while answering), its results (reveal), and the
+// final standings (ended).
+export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'ended';
 
-export type SlideKind = 'act' | 'image' | 'question' | 'results' | 'leaderboard';
+export type SlideKind = 'act' | 'image' | 'question' | 'results' | 'final';
 
 export interface DeckEntry {
   kind: SlideKind;
   // The question it belongs to: an act's title belongs to the act's first.
   question: number;
-  // On the last leaderboard: the final standings.
-  final?: boolean;
 }
 
 export interface Category {
@@ -250,7 +248,7 @@ export interface HostGuess {
 }
 
 // `intro` stands for the next question or act; `finale` for the final standings.
-export type AfterReveal = 'story' | 'leaderboard' | 'intro' | 'finale';
+export type AfterReveal = 'story' | 'intro' | 'finale';
 
 export interface HostRoomView {
   status: RoomStatus;
@@ -275,8 +273,6 @@ export interface HostRoomView {
   playerCount: number;
   players: LeaderboardEntry[];
   leaderboard: LeaderboardEntry[];
-  // Standings at the previous ranking screen, on every ranking screen but the first.
-  previousLeaderboard: LeaderboardEntry[] | null;
   // Reactions from the last few seconds, oldest first.
   reactions: Reaction[];
 }

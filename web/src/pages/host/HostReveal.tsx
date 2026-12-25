@@ -142,8 +142,6 @@ export function HostReveal({
         >
           {view.afterReveal === 'story'
             ? t('host.reveal.toStory')
-            : view.afterReveal === 'leaderboard'
-            ? t('host.reveal.toLeaderboard')
             : view.afterReveal === 'finale'
               ? t('host.reveal.toFinale')
               : t('host.reveal.toNextQuestion')}
