@@ -20,6 +20,7 @@ import { HostQuestion } from './host/HostQuestion'
 import { HostReveal } from './host/HostReveal'
 import { HostSetup } from './host/HostSetup'
 import { HostStory } from './host/HostStory'
+import { HostTopFive } from './host/HostTopFive'
 import { SlideNumber } from './host/SlideNumber'
 
 interface Session {
@@ -193,7 +194,8 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
           {view.status === 'story' && <HostStory view={view} creditsCued={creditsCued} onNext={advance} />}
           {view.status === 'intro' && <HostIntro view={view} onStart={advance} />}
           {view.status === 'question' && <HostQuestion view={view} />}
-          {view.status === 'reveal' && (
+          {view.status === 'reveal' && view.question?.type === 'top_five' && <HostTopFive view={view} onNext={advance} />}
+          {view.status === 'reveal' && view.question?.type !== 'top_five' && (
             <HostReveal
               view={view}
               onNext={advance}

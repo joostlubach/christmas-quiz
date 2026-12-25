@@ -74,3 +74,29 @@ whosWho:
 
     On your phone, drag the correct baby to the correct parents, and connect the umbilical cord to the actual birth parent.
   player: Drag each baby to the right parents, then connect the umbilical cord to the birth parent.
+
+# The minigame: one top five per conundrum.
+conundrum1:
+  title: Ranking the parents
+  host: |-
+    Raising a child is not a trivial task. Soon, Baby Cheeses will be Teenage Cheeses. Who should be Baby Cheeses' go-to chosen parent for which typical teenage conundrum? Let's do RANKING OF THE PARENTS.
+
+    On your phone, for each of the following connundrum, make a top 5 of who of us is best suited to help Teenage Cheeses.
+
+    Cheeses just got dumped, oww baby, and needs a soothing word.
+  player: Cheeses just got dumped, oww baby, and needs a soothing word.
+
+conundrum2:
+  title: Ranking the parents
+  host: Cheeses has a very hard time with maths in school. Which parent should help him out with this homework?
+  player: Cheeses has a very hard time with maths in school. Which parent should help him out with this homework?
+
+conundrum3:
+  title: Ranking the parents
+  host: Cheeses has finished high school. He's in doubt what to study. Should he stay in Amsterdam, or go abroad?
+  player: Cheeses has finished high school. He's in doubt what to study. Should he stay in Amsterdam, or go abroad?
+
+conundrum4:
+  title: Ranking the parents
+  host: Cheeses is invited to a halloween party, and needs a killer costume.
+  player: Cheeses is invited to a halloween party, and needs a killer costume.

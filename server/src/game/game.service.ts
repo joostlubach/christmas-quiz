@@ -14,6 +14,7 @@ import { POINT_FACTORS } from './point-factors';
 import { countCorrectPrices, priceOptions } from './price-map';
 import { addNpcs, answerForNpcs, planNpcAnswers } from './npc';
 import { buildDeck, DeckSlide } from './deck';
+import { cleanTopFive, tallyTopFive, topFiveCandidates } from './top-five';
 import { multiSelectTotal, scoreMultiSelect } from './multi-select';
 import { scoreNumberGuess } from './number-guess';
 import { babyNames, correctTies, countRightTies } from './family-tree';
@@ -302,6 +303,14 @@ export class GameService {
       correct = value === total * 2;
       pointsAwarded =
         value > 0 ? scoreForAnswer(Math.round((question.points * value) / (total * 2)), question.timeLimitSec, elapsedMs) : 0;
+    } else if (question.type === 'top_five') {
+      if (!Array.isArray(answer)) {
+        throw new ForbiddenException('Wrong answer shape for this question');
+      }
+      selection = cleanTopFive(answer, topFiveCandidates(room).length);
+      value = selection.length;
+      correct = false;
+      pointsAwarded = 0;
     } else {
       if (typeof answer !== 'number') throw new ForbiddenException('Wrong answer shape for this question');
       value = answer;
@@ -424,6 +433,8 @@ export class GameService {
             (right, b) =>
               Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.[b] === right).length,
           )
+        : question.type === 'top_five'
+        ? tallyTopFive(room, question.id)
         : [];
     const guesses: HostGuess[] =
       question && revealed
@@ -442,7 +453,7 @@ export class GameService {
     return {
       status: room.status,
       currentQuestionIndex: room.currentQuestionIndex,
-      totalQuestions: room.questions.length,
+      totalQuestions: room.questions.filter((q) => q.type !== 'top_five').length,
       questionStartedAt: room.questionStartedAt,
       question: hostQuestionView(question, revealed),
       category: categoryView(room),
@@ -452,6 +463,7 @@ export class GameService {
       runthrough: Boolean(room.runthrough),
       answeredCount,
       optionCounts,
+      candidates: question?.type === 'top_five' ? topFiveCandidates(room) : [],
       guesses,
       afterReveal: afterReveal(deck[room.deckIndex + 1]),
       playerCount: Object.keys(room.players).length,
@@ -547,6 +559,17 @@ export class GameService {
           timeLimitSec: question.timeLimitSec,
           points: question.points,
         };
+      } else if (question.type === 'top_five') {
+        playerQuestion = {
+          id: question.id,
+          type: 'top_five',
+          title: question.title,
+          text: question.playerText ?? question.text,
+          round: question.round,
+          rounds: question.rounds,
+          timeLimitSec: question.timeLimitSec,
+          points: question.points,
+        };
       }
     }
 
@@ -567,10 +590,11 @@ export class GameService {
     return {
       status: room.status,
       currentQuestionIndex: room.currentQuestionIndex,
-      totalQuestions: room.questions.length,
+      totalQuestions: room.questions.filter((q) => q.type !== 'top_five').length,
       questionStartedAt: room.questionStartedAt,
       question: playerQuestion,
       revealedQuestion: room.status === 'reveal' ? hostQuestionView(question, true) : null,
+      candidates: question?.type === 'top_five' ? topFiveCandidates(room) : [],
       hasAnswered: question ? Boolean(player.answers[question.id]) : false,
       lastResult: question ? player.answers[question.id] ?? null : null,
       avatar: player.avatar,

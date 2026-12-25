@@ -5,6 +5,7 @@ import { countCorrectPrices, priceOptions } from './price-map';
 import { correctTies, countRightTies, tie } from './family-tree';
 import { scoreNumberGuess } from './number-guess';
 import { scoreRoute } from './route-build';
+import { randomTopFive, topFiveCandidates } from './top-five';
 import { Player, PlayerAnswer, Question, Room } from './types';
 
 // Fills every avatar nobody picked with an NPC, for a runthrough. Returns
@@ -43,7 +44,8 @@ export function planNpcAnswers(room: Room, question: Question): Record<string, P
       Math.random() < NPC_BURST_CHANCE
         ? burstAtMs + (Math.random() - 0.5) * NPC_BURST_SPREAD_MS
         : (0.1 + Math.random() * 0.85) * limitMs;
-    plan[player.id] = randomAnswer(question, Math.round(Math.max(500, Math.min(limitMs - 500, answeredAtMs))));
+    const at = Math.round(Math.max(500, Math.min(limitMs - 500, answeredAtMs)));
+    plan[player.id] = question.type === 'top_five' ? randomTopFiveAnswer(room, at) : randomAnswer(question, at);
   }
   return plan;
 }
@@ -60,6 +62,11 @@ export function answerForNpcs(room: Room, question: Question, elapsedMs = Infini
     entries.push({ playerId: player.id, questionId: question.id, answer });
   }
   return entries;
+}
+
+function randomTopFiveAnswer(room: Room, answeredAtMs: number): PlayerAnswer {
+  const selection = randomTopFive(topFiveCandidates(room).length);
+  return { answeredAtMs, value: selection.length, correct: false, pointsAwarded: 0, selection };
 }
 
 // Roughly plausible, so the reveal screens look sensible too.

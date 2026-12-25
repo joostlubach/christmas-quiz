@@ -350,15 +350,16 @@ He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon 
 
 As it happened, everyone was gathered already for a random celebration dinner on December 27th. This had been a tradition, although there was not really anything to celebrate. As Joey entered the room, Penny noticed a stream of water emerging from between his legs. Damn, just in time baby, there's the baby! Joey was laid down on the boardroom table and Penny told him to start pushing.
 
-> **❓ Minigame: Ranking the stars**
+> **❓ Minigame: Ranking the parents**
 >
-> Raising a child is not a trivial task. Who should be Baby Cheeses' go-to person for which life conundrum? Let's do RANKING OF THE STARS.
+> Raising a child is not a trivial task. Soon, Baby Cheeses will be Teenage Cheeses. Who should be Baby Cheeses' go-to chosen parent for which typical teenage conundrum? Let's do RANKING OF THE PARENTS.
 >
-> On your phone, create a top 5 of people present here to help Baby Cheeses with typical life conundrums:
+> On your phone, for each of the following connundrum, make a top 5 of who of us is best suited to help Teenage Cheeses.
 >
-> **Conundrum 1:** Baby Cheeses is now Teenage Cheeses. He's just got dumped, and needs a soothing word.
-> **Conundrum 2:** Cheeses has finished high school. He's in doubt what to study. Should he stay in Amsterdam, or go abroad?
-> **Conundrum 3:** Cheeses has a very hard time with maths in school. Which parent should help him out with this homework?
+> **Conundrum 1:** Cheeses just got dumped, oww baby, and needs a soothing word.
+> **Conundrum 2:** Cheeses has a very hard time with maths in school. Which parent should help him out with this homework?
+> **Conundrum 3:** Cheeses has finished high school. He's in doubt what to study. Should he stay in Amsterdam, or go abroad?
+> **Conundrum 4:** Cheeses is invited to a halloween party, and needs a killer costume.
 
 > **🖼️ Slide: Joey & Baby**
 >

@@ -10,6 +10,7 @@ import { PlayerLobby } from './player/PlayerLobby';
 import { PlayerFinal } from './player/PlayerFinal';
 import { PlayerLookUp } from './player/PlayerLookUp';
 import { PlayerReveal } from './player/PlayerReveal';
+import { PlayerTopFive } from './player/PlayerTopFive';
 import { PlayerQuestion } from './player/PlayerQuestion';
 import { t } from '../texts';
 
@@ -72,6 +73,8 @@ export function PlayerPage() {
             <PlayerLobby view={view} />
           ) : view.status === 'question' ? (
             <PlayerQuestion view={view} onAnswer={answer} />
+          ) : view.status === 'reveal' && view.revealedQuestion?.type === 'top_five' ? (
+            <PlayerTopFive view={view} />
           ) : view.status === 'reveal' && view.revealedQuestion ? (
             <PlayerReveal view={view} question={view.revealedQuestion} />
           ) : view.status === 'ended' ? (

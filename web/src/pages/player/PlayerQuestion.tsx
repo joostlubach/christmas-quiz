@@ -9,6 +9,7 @@ import { QuestionText } from '../../components/QuestionText';
 import { CoffinBoard } from '../../components/CoffinBoard';
 import { NumberGuessBoard } from '../../components/NumberGuessBoard';
 import { RouteBuildBoard } from '../../components/RouteBuildBoard';
+import { TopFiveBoard } from '../../components/TopFiveBoard';
 import { t } from '../../texts';
 
 export function PlayerQuestion({
@@ -77,6 +78,15 @@ export function PlayerQuestion({
       {question.type === 'multi_select' && question.look === 'coffin' && (
         <CoffinBoard
           options={question.options}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={onAnswer}
+        />
+      )}
+
+      {question.type === 'top_five' && (
+        <TopFiveBoard
+          candidates={view.candidates}
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
           onSubmit={onAnswer}

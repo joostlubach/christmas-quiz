@@ -112,6 +112,9 @@ export function AnswerBody({
         />
       );
     }
+    // Has its own screens.
+    case 'top_five':
+      return null;
     case 'route_build': {
       const route = answer.selection ?? [];
       const routes = question.routes ?? [];

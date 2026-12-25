@@ -190,6 +190,7 @@ export type HostQuestionView = (
       // Per hotel, once revealed.
       correctPrices?: number[];
     }
+  | TopFiveView
   | {
       id: string;
       type: 'rank_order';
@@ -280,6 +281,8 @@ export interface HostRoomView {
   runthrough: boolean;
   answeredCount: number;
   optionCounts: number[];
+  // Who can be picked, in a top five; `optionCounts` has their points.
+  candidates: Candidate[];
   guesses: HostGuess[];
   afterReveal: 'story' | 'intro' | 'finale';
   playerCount: number;
@@ -350,6 +353,7 @@ export type PlayerQuestionView =
       timeLimitSec: number;
       points: number;
     }
+  | TopFiveView
   | {
       id: string;
       type: 'rank_order';
@@ -386,6 +390,8 @@ export interface PlayerRoomView {
   question: PlayerQuestionView | null;
   // Only at the question's results: the question with its right answer.
   revealedQuestion: HostQuestionView | null;
+  // Who can be picked, in a top five.
+  candidates: Candidate[];
   hasAnswered: boolean;
   lastResult: HostAnswer | null;
   // The player's own avatar key.
@@ -394,6 +400,24 @@ export interface PlayerRoomView {
   score: number;
   rank: number;
   playerCount: number;
+}
+
+// The minigame without a right answer: everyone ranks their five favourite candidates.
+export interface TopFiveView {
+  id: string;
+  type: 'top_five';
+  title: string;
+  text: string;
+  // Which one it is, out of how many in a row.
+  round: number;
+  rounds: number;
+  timeLimitSec: number;
+  points: number;
+}
+
+export interface Candidate {
+  avatar: string;
+  name: string;
 }
 
 // Someone players can join as.

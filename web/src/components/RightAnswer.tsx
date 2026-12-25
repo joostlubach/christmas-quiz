@@ -44,6 +44,8 @@ export function RightAnswer({ question }: { question: HostQuestionView }) {
           {question.routes?.map((route, r) => <RouteList key={r} steps={question.steps} route={route} />)}
         </>
       );
+    case 'top_five':
+      return null;
     case 'number_guess':
       return <BigNumber value={question.correctNumber ?? 0} />;
   }

@@ -1,0 +1,42 @@
+.top-five-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.top-five-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 640px;
+}
+
+.top-five-grid .avatar-option {
+  position: relative;
+  padding: 6px 4px;
+  font-size: 0.8rem;
+}
+
+.top-five-grid .avatar-option.selected {
+  background: #d9efe0;
+}
+
+.top-five-grid .avatar-option:disabled:not(.selected) {
+  opacity: 0.45;
+}
+
+.top-five-grid .rank-number {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+}
+
+/* Once it works, in reach without scrolling past everyone. */
+.top-five-board > .btn:not(:disabled) {
+  position: sticky;
+  bottom: 12px;
+  z-index: 2;
+}

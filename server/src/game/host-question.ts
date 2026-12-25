@@ -83,6 +83,17 @@ export function hostQuestionView(question: Question | null, revealed: boolean): 
         points: question.points,
         ...(revealed ? { routes: question.routes } : {}),
       };
+    } else if (question.type === 'top_five') {
+      hostQuestion = {
+        id: question.id,
+        type: 'top_five',
+        title: question.title,
+        text: question.text,
+        round: question.round,
+        rounds: question.rounds,
+        timeLimitSec: question.timeLimitSec,
+        points: question.points,
+      };
     } else {
       hostQuestion = {
         id: question.id,

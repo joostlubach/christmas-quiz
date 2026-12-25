@@ -9,6 +9,7 @@ import { HostJumpBox } from './host/HostJumpBox';
 import { HostQuestion } from './host/HostQuestion';
 import { HostReveal } from './host/HostReveal';
 import { HostStory } from './host/HostStory';
+import { HostTopFive } from './host/HostTopFive';
 import { RunthroughArrows } from './host/RunthroughArrows';
 
 // The slides one by one, as the big screen shows them, for checking them.
@@ -74,6 +75,7 @@ function Slide({ view }: { view: HostRoomView }) {
     case 'question':
       return <HostQuestion view={view} />;
     case 'reveal':
+      if (view.question?.type === 'top_five') return <HostTopFive view={view} />;
       return (
         <HostReveal
           view={view}

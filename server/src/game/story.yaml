@@ -69,6 +69,10 @@ whosWho:
     - /images/community.jpg # The community takes Joey in
   after:
     - /images/water-breaking.jpg # Joey's waters break
+
+# After the last conundrum of the minigame.
+conundrum4:
+  after:
     - /images/joey-baby.jpg # Joey & baby Cheeses
     - /images/cheese-platter.jpg # Bas in the doorway: "Cheeses?"
     - /images/mary-manchester.jpg # Mary back in Manchester, with fish & chips

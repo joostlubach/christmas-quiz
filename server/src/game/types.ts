@@ -144,6 +144,20 @@ export interface Family {
   kids: { name: string; birthMother: number }[];
 }
 
+// A minigame without a right answer or points: players rank their five
+// favourite candidates (see top-five.ts), and the results add them all up.
+export interface TopFiveQuestion extends QuestionBase {
+  type: 'top_five';
+  // Which one it is, out of how many in a row.
+  round: number;
+  rounds: number;
+}
+
+export interface Candidate {
+  avatar: string;
+  name: string;
+}
+
 export type Question =
   | FamilyTreeQuestion
   | MultipleChoiceQuestion
@@ -151,7 +165,8 @@ export type Question =
   | RankOrderQuestion
   | PriceMapQuestion
   | NumberGuessQuestion
-  | RouteBuildQuestion;
+  | RouteBuildQuestion
+  | TopFiveQuestion;
 
 // Plain `Omit<Question, K>` doesn't distribute over the union and collapses
 // to the shared shape, losing the type-specific fields -- this does.
@@ -234,7 +249,8 @@ export type HostQuestionView = DistributiveOmit<
   | (Omit<PriceMapQuestion, 'hotels'> & { hotels: Omit<PriceMapHotel, 'price'>[]; prices: number[]; correctPrices?: number[] })
   | (Omit<NumberGuessQuestion, 'correctNumber'> & { correctNumber?: number })
   | (Omit<RouteBuildQuestion, 'routes'> & { routes?: number[][] })
-  | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[]; correctTies?: number[] }),
+  | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[]; correctTies?: number[] })
+  | TopFiveQuestion,
   'category' | 'story' | 'storyAfter'
 >;
 
@@ -253,6 +269,7 @@ export type AfterReveal = 'story' | 'intro' | 'finale';
 export interface HostRoomView {
   status: RoomStatus;
   currentQuestionIndex: number;
+  // Without the minigames.
   totalQuestions: number;
   questionStartedAt: number | null;
   question: HostQuestionView | null;
@@ -264,8 +281,10 @@ export interface HostRoomView {
   deck: DeckEntry[];
   runthrough: boolean;
   answeredCount: number;
-  // How many picked each option, or got each part right; only once revealed.
+  // How many picked each option, or got each part right, or each candidate's points in a top five; only once revealed.
   optionCounts: number[];
+  // Who can be picked, in a top five.
+  candidates: Candidate[];
   // Only once revealed.
   guesses: HostGuess[];
   // Where advancing from the reveal goes.
@@ -286,18 +305,22 @@ export type PlayerQuestionView = DistributiveOmit<
   | (Omit<PriceMapQuestion, 'hotels'> & { hotels: Omit<PriceMapHotel, 'price'>[]; prices: number[] })
   | Omit<NumberGuessQuestion, 'correctNumber'>
   | Omit<RouteBuildQuestion, 'routes'>
-  | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[] }),
+  | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[] })
+  | TopFiveQuestion,
   'category' | 'story' | 'storyAfter'
 >;
 
 export interface PlayerRoomView {
   status: RoomStatus;
   currentQuestionIndex: number;
+  // Without the minigames.
   totalQuestions: number;
   questionStartedAt: number | null;
   question: PlayerQuestionView | null;
   // Only at the question's results: the question with its right answer.
   revealedQuestion: HostQuestionView | null;
+  // Who can be picked, in a top five.
+  candidates: Candidate[];
   hasAnswered: boolean;
   lastResult: PlayerAnswer | null;
   // The player's own avatar key.

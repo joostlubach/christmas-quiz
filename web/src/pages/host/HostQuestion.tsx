@@ -18,12 +18,14 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
   return (
     <div className="page">
       <div className="hint">
-        {t('host.questionHeader', {
-          number: view.currentQuestionIndex + 1,
-          total: view.totalQuestions,
-          category: view.category?.title ?? '',
-          title: question.title,
-        })}
+        {question.type === 'top_five'
+          ? t('host.topFive.header', { round: question.round, rounds: question.rounds })
+          : t('host.questionHeader', {
+              number: view.currentQuestionIndex + 1,
+              total: view.totalQuestions,
+              category: view.category?.title ?? '',
+              title: question.title,
+            })}
       </div>
       <h1 className="question-text"><QuestionText text={question.playerText ?? question.text} /></h1>
       {question.type === 'multiple_choice' && question.imageUrl && (
@@ -48,6 +50,8 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
         </div>
       ) : question.type === 'multi_select' ? (
         <p className="subtitle">{t(question.look === 'coffin' ? 'host.question.coffin' : 'host.question.multi_select')}</p>
+      ) : question.type === 'top_five' ? (
+        <p className="subtitle">{t('host.topFive.instruction')}</p>
       ) : question.type === 'number_guess' ? (
         <p className="subtitle">{t('host.question.number_guess')}</p>
       ) : question.type === 'family_tree' ? (

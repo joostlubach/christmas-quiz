@@ -179,4 +179,15 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     timeLimitSec: 60,
     points: 1000,
   },
+  // The minigame. No points; the time limit isn't in the script.
+  ...[1, 2, 3, 4].map((round) => ({
+    type: 'top_five' as const,
+    ...texts(`conundrum${round}`),
+    ...story(`conundrum${round}`),
+    category: 'act3',
+    round,
+    rounds: 4,
+    timeLimitSec: 60,
+    points: 0,
+  })),
 ]

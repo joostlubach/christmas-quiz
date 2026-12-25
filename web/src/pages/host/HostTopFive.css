@@ -1,0 +1,48 @@
+.top-five {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vh;
+  width: min(900px, 90vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top-five li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 16px;
+  animation: top-five-in 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.top-five .avatar-img {
+  width: 9vh;
+  height: 9vh;
+  border: 4px solid var(--paper);
+  box-shadow: var(--paper-shadow);
+}
+
+.top-five-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 300px;
+  padding: 1.4vh 20px;
+  background: var(--paper);
+  box-shadow: var(--paper-shadow);
+  font-size: 1.5rem;
+  white-space: nowrap;
+}
+
+.top-five li:first-child .top-five-bar {
+  background: var(--gold);
+}
+
+@keyframes top-five-in {
+  from {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.8);
+  }
+}

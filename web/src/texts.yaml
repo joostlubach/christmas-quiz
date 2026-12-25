@@ -70,6 +70,15 @@ host:
     family_tree: "Sort out the families on your phone!"
     coffin: "Drag everyone who died into the coffin on your phone!"
 
+  # The minigame, once per conundrum.
+  topFive:
+    header: "Minigame · Conundrum {round} of {rounds}"
+    instruction: "Make your top 5 on your phone!"
+    revealTitle: "Our top 5"
+    points: "{points} points"
+    noAnswers: "Nobody picked anyone. Poor Cheeses!"
+    next: "➡️ Next conundrum"
+
   reveal:
     title: "The right answer"
     # Showing one player's answer (picked with the button in the top right).
@@ -167,6 +176,11 @@ player:
     yourAnswer: "Your answer"
     rightAnswer: "The right answer"
 
+  # The minigame's results.
+  topFive:
+    yours: "Your top 5"
+    none: "You didn't pick anyone! ⏰"
+
   # During the final results.
   final:
     score: "Your final score: {score}"
@@ -195,6 +209,9 @@ boards:
   priceMap:
     allPlaced: "Every price is on the map"
     done: "🏨 Book it"
+  topFive:
+    hint: "Tap your top 5, best one first. Wrong? Tap again."
+    done: "✅ Lock in my top 5"
   rankOrder:
     top: "Drag them into order. 1 = {label}"
     bottom: "{place} = {label}"
