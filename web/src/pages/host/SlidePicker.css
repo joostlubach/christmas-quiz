@@ -58,7 +58,8 @@
   outline: 4px solid var(--xmas-red);
 }
 
-.slide-mini.act {
+.slide-mini.act,
+.slide-mini.act-end {
   background: var(--xmas-red);
   color: white;
 }

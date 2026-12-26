@@ -6,7 +6,7 @@ import { Question, SlideKind, Slide } from './types';
 export function deckCards(questions: Question[]): DeckCard[] {
   return buildDeck(questions).map(({ kind, question: index, slide }) => {
     const question = questions[index];
-    if (kind === 'act') {
+    if (kind === 'act' || kind === 'act-end') {
       return { kind, question: index, title: CATEGORIES[question.category as keyof typeof CATEGORIES]?.title ?? '' };
     }
     return {

@@ -1,14 +1,14 @@
 // Where the room is: the lobby, then one status per kind of slide (see deck.ts):
-// an act's title (category), a photo (story), a question, and the final
+// an act's title or end (category), a photo (story), a question, and the final
 // standings (ended). A question is one slide in three parts: a, its title while
 // it's read out (intro); b, answering (question); and c, its results (reveal).
 export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'ended';
 
-export type SlideKind = 'act' | 'image' | 'question' | 'final';
+export type SlideKind = 'act' | 'act-end' | 'image' | 'question' | 'final';
 
 export interface DeckEntry {
   kind: SlideKind;
-  // The question it belongs to: an act's title belongs to the act's first.
+  // The question it belongs to: an act's title belongs to the act's first, its end to the last.
   question: number;
 }
 

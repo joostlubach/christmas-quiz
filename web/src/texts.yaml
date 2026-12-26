@@ -20,6 +20,8 @@ notFound:
   home: "🏠 Back to the start"
 
 host:
+  # Shown when an act is over and dinner goes on.
+  actEnd: "End of {act}"
   questionHeader: "Question {number} / {total} · {category} · {title}"
 
   setup:

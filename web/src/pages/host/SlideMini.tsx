@@ -8,6 +8,8 @@ export function SlideMini({ card }: { card: DeckCard }) {
   switch (card.kind) {
     case 'act':
       return <b className="slide-mini-act">{card.title}</b>;
+    case 'act-end':
+      return <b className="slide-mini-act">{t('host.actEnd', { act: card.title })}</b>;
     case 'image':
       return <Photo slide={card.slide!} />;
     case 'question':

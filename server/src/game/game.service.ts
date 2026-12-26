@@ -679,6 +679,7 @@ function afterReveal(next: DeckSlide | undefined): AfterReveal {
 
 const STATUS_OF: Record<SlideKind, RoomStatus> = {
   act: 'category',
+  'act-end': 'category',
   image: 'story',
   question: 'intro',
   final: 'ended',

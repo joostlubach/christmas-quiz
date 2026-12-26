@@ -1,7 +1,8 @@
 import { DeckEntry, Question, Slide } from './types';
 
 // The whole game as slides, in order: each act's title, the photos around
-// each question, each question, and the final standings,
+// each question, each question, the end of each act but the last (when dinner
+// goes on), and the final standings,
 // which only the group photo and the credits come after.
 export function buildDeck(questions: Question[]): DeckSlide[] {
   const deck: DeckSlide[] = [];
@@ -13,6 +14,7 @@ export function buildDeck(questions: Question[]): DeckSlide[] {
     const after = question.storyAfter ?? [];
     const closing = last ? after.filter((slide) => slide.groupPhoto) : [];
     for (const slide of after) if (!closing.includes(slide)) deck.push({ kind: 'image', question: index, slide });
+    if (!last && question.category !== questions[index + 1].category) deck.push({ kind: 'act-end', question: index });
     if (last) deck.push({ kind: 'final', question: index });
     for (const slide of closing) deck.push({ kind: 'image', question: index, slide });
   });
