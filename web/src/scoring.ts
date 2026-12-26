@@ -2,8 +2,11 @@
 export function scoreForAnswer(points: number, timeLimitSec: number, elapsedMs: number): number {
   const timeLimitMs = timeLimitSec * 1000;
   const ratio = Math.max(0, Math.min(1, elapsedMs / timeLimitMs));
-  return Math.round(points * (1 - ratio * 0.5));
+  return Math.round(points * (1 - ratio * MAX_TIME_PENALTY));
 }
+
+// The same as in server/src/game/room.util.ts.
+const MAX_TIME_PENALTY = 0.25;
 
 // Mirrors countCorrectSelections in server/src/game/room.util.ts.
 export function countCorrectSelections(selected: number[], correctIndexes: number[], optionCount: number): number {

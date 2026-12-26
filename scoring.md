@@ -9,15 +9,15 @@ The clock starts when the host moves a question from its intro to the question i
 Points then shrink linearly with time:
 
 ```
-points = round(base × (1 − 0.5 × elapsed / timeLimit))
+points = round(base × (1 − 0.25 × elapsed / timeLimit))
 ```
 
 1. An instant answer earns the full base points.
-2. An answer right at the time limit earns half.
-3. Anything in between falls on a straight line. A 20 s question worth 1000 points pays 750 for an answer at 10 s.
-4. Elapsed time is capped at the time limit, so a late answer still earns half, never less.
+2. An answer right at the time limit earns three quarters.
+3. Anything in between falls on a straight line. A 20 s question worth 1000 points pays 875 for an answer at 10 s.
+4. Elapsed time is capped at the time limit, so a late answer still earns three quarters, never less.
 
-So a fast answer can earn at most twice what a last-second answer earns. Being right matters more than being fast.
+So a fast answer can earn at most a third more than a last-second answer. Being right matters more than being fast.
 
 ## Partial credit comes first
 
@@ -38,7 +38,7 @@ A wrong answer (share 0) scores 0 however fast it was.
 
 ## When time runs out
 
-1. Answers are accepted until 1.5 s after the time limit, to cover network lag. These late answers get half points, like one at the wire.
+1. Answers are accepted until 1.5 s after the time limit, to cover network lag. These late answers get three quarters of the points, like one at the wire.
 2. The question also closes 2 s after everyone has answered.
 3. Only the first answer counts. A player can't resubmit to change it.
 

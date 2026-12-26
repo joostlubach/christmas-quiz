@@ -160,7 +160,7 @@ She had a faint golden glow, and smelled of myrrh and frankincense. "Hey there h
 >
 > - Sparklers (sterretjes) [correct]
 > - Rockets (vuurpijlen)
-> - Pull-string poppers (trektouwtjes) [correct]
+> - Poppers (trektouwtjes) [correct]
 > - Cakes (multi-shot fireworks boxes)
 > - Snap pops (knalerwten) [correct]
 > - Bangers (knalvuurwerk)

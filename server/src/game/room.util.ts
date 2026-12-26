@@ -10,9 +10,11 @@ export function newToken(): string {
 export function scoreForAnswer(points: number, timeLimitSec: number, elapsedMs: number): number {
   const timeLimitMs = timeLimitSec * 1000;
   const ratio = Math.max(0, Math.min(1, elapsedMs / timeLimitMs));
-  // Full points for an instant answer, decaying to half points at the wire.
-  return Math.round(points * (1 - ratio * 0.5));
+  return Math.round(points * (1 - ratio * MAX_TIME_PENALTY));
 }
+
+// The share of the points lost at the wire. The same as in web/src/scoring.ts.
+const MAX_TIME_PENALTY = 0.25;
 
 // Counts correctly-set checkboxes across all options -- leaving a wrong
 // option unchecked counts as correct too.
