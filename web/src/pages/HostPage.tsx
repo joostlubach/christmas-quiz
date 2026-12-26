@@ -8,6 +8,7 @@ import { ReactionCallouts } from '../components/ReactionCallouts'
 import { GameMode, gameMode } from '../gameMode'
 import { useCreditsCue } from '../hooks/useCreditsCue'
 import { usePolling } from '../hooks/usePolling'
+import { preloadImages } from '../preloadImages'
 import { preloadReactionSounds } from '../reactions'
 import { t } from '../texts'
 import { FAIRY_PHOTO } from './host/FairyPhoto'
@@ -66,6 +67,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   useEffect(() => {
     audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'ending', 'credits', 'angels', 'fairySpeech', 'fairySpell', 'fairyDream');
     preloadReactionSounds();
+    preloadImages();
   }, []);
 
   const fetchView = useCallback(() => {

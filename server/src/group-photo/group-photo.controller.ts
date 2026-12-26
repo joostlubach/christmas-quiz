@@ -27,7 +27,8 @@ export class GroupPhotoController {
     for (const kind of kinds) {
       const image = await this.store.image(kind);
       if (image) {
-        res.set({ 'Content-Type': image.mimeType, 'Cache-Control': 'no-store' });
+        // The URL has the version in it, so the big screen can preload it.
+        res.set({ 'Content-Type': image.mimeType, 'Cache-Control': 'private, max-age=3600' });
         res.send(Buffer.from(image.base64, 'base64'));
         return;
       }

@@ -1,9 +1,10 @@
-import { existsSync, readFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync } from 'fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  define: { __PUBLIC_IMAGES__: JSON.stringify(publicImages()) },
   server: {
     port: 5180,
     strictPort: true,
@@ -15,6 +16,15 @@ export default defineConfig({
     },
   },
 });
+
+// For the big screen to preload. The SVGs are only sources, never shown.
+function publicImages() {
+  return ['theme', 'images', 'players'].flatMap((dir) =>
+    readdirSync(new URL(`public/${dir}`, import.meta.url))
+      .filter((file) => /\.(jpe?g|png|webp)$/.test(file))
+      .map((file) => `/${dir}/${file}`),
+  );
+}
 
 // From tools/make-cert.sh; without it, the dev server falls back to plain HTTP.
 function devCertificate() {

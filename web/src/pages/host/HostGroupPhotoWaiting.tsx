@@ -1,10 +1,16 @@
+import { useEffect } from 'react';
 import { groupPhotoApi } from '../../api';
 import { usePolling } from '../../hooks/usePolling';
+import { preloadGroupPhoto } from '../../preloadImages';
 import { t } from '../../texts';
 
 // While the group photo is taken and made, until it's accepted at /photo.
 export function HostGroupPhotoWaiting() {
   const { data: status } = usePolling(groupPhotoApi.getStatus, 2000, true);
+  useEffect(() => {
+    if (status?.state === 'ready') preloadGroupPhoto(status.version);
+  }, [status]);
+
   const state = !status || status.state === 'none' ? 'waiting' : status.state === 'ready' ? 'ready' : 'generating';
 
   return (
