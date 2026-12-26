@@ -49,7 +49,7 @@ From Freesound (freesound.org, preview quality), trimmed and normalised:
 - `organ-2.mp3` -- "choir_organ_chord_i.wav" by uair01: spare
 - `organ-3.mp3` -- "Cathedral Organ" by Beetlemuse: spare
 
-The real recording (a Signal voice message), cut and pitched up two semitones:
+The real recording (a Signal voice message), cut, pitched down two semitones and slowed to 88%:
 
 - `fairy-speech-1.mp3` to `fairy-speech-3.mp3` -- what Fairy Halsema says at her window, played in a row: up to "...moeten dragen.", "We doen dit keer wat anders." and "Simsalabim!": `fairySpeech1` to `fairySpeech3`
 
