@@ -252,7 +252,7 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 > 7. First right
 > 8. It's on your left
 >
-> **Scoring:** 1000 for a correct route, partial points for partially correct. Use a Hamming or Levenshtein distance to calculate -> missed one step? 100 demerits. Etc. Compare to all routes, take most points.  
+> **Scoring:** 1000 for a correct route, partial points for partially correct. Use a Hamming or Levenshtein distance to calculate -> missed one step? 250 demerits. Etc. Compare to all routes, take most points.  
 > **Time limit:** 60 seconds
 
 > **🖼️ Slide: Herengracht**

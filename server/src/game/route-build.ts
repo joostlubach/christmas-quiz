@@ -44,5 +44,5 @@ export interface RouteScore {
   marks: boolean[];
 }
 
-// Each mistake costs a tenth of the points.
-const MAX_MISTAKES = 10;
+// Each mistake costs a quarter of the points.
+const MAX_MISTAKES = 4;
