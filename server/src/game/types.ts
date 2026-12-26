@@ -199,7 +199,7 @@ export interface Player {
   score: number;
   joinedAt: number;
   answers: Record<string, PlayerAnswer>;
-  // Stand-in for everyone who didn't join a runthrough; answers randomly.
+  // Added by the host in the lobby; answers randomly.
   npc?: boolean;
 }
 
@@ -223,6 +223,10 @@ export interface LeaderboardEntry {
   score: number;
 }
 
+export interface RoomPlayer extends LeaderboardEntry {
+  npc: boolean;
+}
+
 // Only one of these ever exists at a time -- a single reunion, played once.
 export interface Room {
   hostToken: string;
@@ -232,8 +236,6 @@ export interface Room {
   questionStartedAt: number | null;
   players: Record<string, Player>;
   createdAt: number;
-  // A rehearsal: starting fills every free avatar with an NPC.
-  runthrough?: boolean;
   // Each NPC's answer to the current question by player id, handed in once
   // its `answeredAtMs` has passed.
   npcAnswers?: Record<string, PlayerAnswer>;
@@ -278,7 +280,6 @@ export interface HostRoomView {
   // Where the game is in the deck, and the deck itself.
   deckIndex: number;
   deck: DeckEntry[];
-  runthrough: boolean;
   answeredCount: number;
   // How many picked each option, or got each part right, or each candidate's points in a top five; only once revealed.
   optionCounts: number[];
@@ -291,7 +292,7 @@ export interface HostRoomView {
   // Where advancing from the reveal goes.
   afterReveal: AfterReveal;
   playerCount: number;
-  players: LeaderboardEntry[];
+  players: RoomPlayer[];
   leaderboard: LeaderboardEntry[];
   // Reactions from the last few seconds, oldest first.
   reactions: Reaction[];

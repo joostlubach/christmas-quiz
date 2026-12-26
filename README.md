@@ -13,15 +13,15 @@ A Kahoot-style live quiz for Christmas (forked from the Perugia reunion quiz): o
 
 1. `/host`: the big screen (TV) that drives the game.
 2. `/play`: players join here on their phones, through the QR code or by typing the address.
-3. `/runthrough/<slide>`: every slide on its own, as the big screen shows it, to check them. Browse with the arrow keys, or jump to a slide with Cmd+Shift+G. Results and standings come from made-up NPC answers; there's no room and nothing is stored.
-4. `/questions`: try every question on your own phone, without a room.
-5. `/photo`: take the group photo with your phone. Gemini adds Penny Wise, baby Cheeses and Fairy Halsema, and you accept the result on your phone. The slides after the final standings: waiting for the photo, the photo, the credits (`web/src/credits.yaml`), and the photo with its caption. Without an accepted photo they show a dummy one. Needs `GEMINI_API_KEY` (locally in `.env` at the repo root, deployed in Vercel's environment variables); `GEMINI_IMAGE_MODEL` overrides the model. If that one fails, `gemini-3-pro-image` takes over. Without a key, make the picture on gemini.google.com and add it with "Upload a finished photo".
+3. `/questions`: try every question on your own phone, without a room.
+4. `/photo`: take the group photo with your phone. Gemini adds Penny Wise, baby Cheeses and Fairy Halsema, and you accept the result on your phone. The slides after the final standings: waiting for the photo, the photo, the credits (`web/src/credits.yaml`), and the photo with its caption. Without an accepted photo they show a dummy one. Needs `GEMINI_API_KEY` (locally in `.env` at the repo root, deployed in Vercel's environment variables); `GEMINI_IMAGE_MODEL` overrides the model. If that one fails, `gemini-3-pro-image` takes over. Without a key, make the picture on gemini.google.com and add it with "Upload a finished photo".
 
 Any other address shows a 404 page.
 
 ## How it works
 
-- Host opens `/host` and types the password (there's no input box: it's checked once you stop typing; the password is `HOST_PASSWORD`, locally in `.env` at the repo root, deployed in Vercel's environment variables), which creates the room, or mirrors the one that's already there. Cmd+Shift+G starts a new one. Cmd+Shift+Left and Right go a slide back or forward: not during a question, and questions that were already answered are skipped, so no answers get lost. The lobby shows a QR code for `/play` on the TV.
+- Host opens `/host` and types the password (there's no input box: it's checked once you stop typing; the password is `HOST_PASSWORD`, locally in `.env` at the repo root, deployed in Vercel's environment variables), which creates the room, or mirrors the one that's already there. Cmd+Shift+G opens the Go To box: a miniature of every slide per act (press one, or type its number), a new room, or the final standings. Going to a question wipes the answers it already had. Cmd+Shift+Left and Right go a slide back or forward: not during a question, and questions that were already answered are skipped, so no answers get lost. The lobby shows a QR code for `/play` on the TV.
+- For a runthrough, add NPCs in the lobby: each plays a random guest who hasn't joined and answers randomly. Join on your own phone as well, and remove an NPC with its ✕ if it took your spot.
 - Players go to `/play` on their phones, pick who they are.
 - Host clicks through: Start → (question countdown, auto-reveals when time's up or host clicks early) → Reveal → next question → ... → Ranking the parents (a minigame: the closer your top 5 is to everyone's together, the more points) → Final results/podium → Group photo → Credits.
 - Sync between host and players is done by polling (every ~1–1.2s), not WebSockets — this keeps it fully compatible with Vercel serverless functions, at the cost of ~1s of latency, which is unnoticeable for this kind of game.

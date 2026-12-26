@@ -8,28 +8,22 @@ import { scoreRoute } from './route-build';
 import { randomTopFive, topFiveCandidates } from './top-five';
 import { Player, PlayerAnswer, Question, Room } from './types';
 
-// Fills every avatar nobody picked with an NPC, for a runthrough. Returns
-// the NPCs added, to be saved.
-export function addNpcs(room: Room): Player[] {
+// Plays a random guest who hasn't joined yet. Null when everyone has.
+export function newNpc(room: Room): Player | null {
   const taken = new Set(Object.values(room.players).map((p) => p.avatar));
-  const added: Player[] = [];
-  for (const avatar of AVATAR_KEYS) {
-    if (taken.has(avatar)) continue;
-    const id = newToken();
-    const npc: Player = {
-      id,
-      token: newToken(),
-      name: avatarName(avatar),
-      avatar,
-      score: 0,
-      joinedAt: Date.now(),
-      answers: {},
-      npc: true,
-    };
-    room.players[id] = npc;
-    added.push(npc);
-  }
-  return added;
+  const free = AVATAR_KEYS.filter((key) => !taken.has(key));
+  if (free.length === 0) return null;
+  const avatar = free[Math.floor(Math.random() * free.length)];
+  return {
+    id: newToken(),
+    token: newToken(),
+    name: avatarName(avatar),
+    avatar,
+    score: 0,
+    joinedAt: Date.now(),
+    answers: {},
+    npc: true,
+  };
 }
 
 // Draws every NPC's answer to `question` up front. Most land within a moment

@@ -12,7 +12,7 @@ export const AVATAR_KEYS = [
   'jos',
   'lau',
   'loes',
-  'lucas',
+  'luu',
   'mark',
   'matthijs',
   'nico',

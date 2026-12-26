@@ -5,7 +5,8 @@ import { squarePhoto } from '../../squarePhoto';
 import { t } from '../../texts';
 import { Avatar } from '../../types';
 
-// Puts someone who isn't on the guest list among the players to pick from.
+// Puts someone who isn't on the guest list among the players to pick from, or
+// has an NPC join.
 export function AddPlayer({ hostToken }: { hostToken: string }) {
   const [open, setOpen] = useState(false);
   const [extras, setExtras] = useState<Avatar[]>([]);
@@ -63,6 +64,10 @@ export function AddPlayer({ hostToken }: { hostToken: string }) {
         <button className="btn" onClick={() => setOpen(true)}>
           {t('host.lobby.addPlayer.open')}
         </button>
+        <button className="btn" disabled={busy} onClick={() => run(() => api.addNpc(hostToken))}>
+          {t('host.lobby.addNpc')}
+        </button>
+        {error && <p className="error-text">{error}</p>}
       </div>
     );
   }

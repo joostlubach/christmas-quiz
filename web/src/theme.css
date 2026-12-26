@@ -302,6 +302,7 @@ input[type='text'] {
 }
 
 .lobby-player {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -317,12 +318,25 @@ input[type='text'] {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
+.lobby-player-remove {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: var(--xmas-red);
+  color: white;
+  cursor: pointer;
+}
+
 .add-player {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .add-player .hint,
@@ -912,10 +926,19 @@ textarea.json-editor {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: min(1400px, 94vw);
+  height: 90vh;
   padding: 20px 24px;
   border-radius: 16px;
   background: white;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.jump-box-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 .jump-box input {
@@ -1083,49 +1106,6 @@ textarea.json-editor {
   }
 }
 
-.runthrough-arrows {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 950;
-  display: flex;
-  gap: 10px;
-}
-
-.runthrough-arrows button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border: none;
-  border-radius: 50%;
-  background: var(--xmas-dark);
-  color: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  cursor: pointer;
-}
-
-.runthrough-arrows svg {
-  width: 22px;
-  height: 22px;
-}
-
-.runthrough-badge {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 950;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 700;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-
 .player-picker {
   position: fixed;
   top: 14px;
@@ -1186,10 +1166,9 @@ textarea.json-editor {
 
 .jump-box-actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 8px;
-  padding-top: 12px;
-  border-top: 2px dashed rgba(74, 44, 29, 0.25);
+  margin-left: auto;
 }
 
 .rank-number {

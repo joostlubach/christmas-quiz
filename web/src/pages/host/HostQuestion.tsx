@@ -11,7 +11,6 @@ import { t } from '../../texts';
 import { topFiveHeader } from './topFiveHeader';
 
 // Answering is open; the server moves on to the reveal once time is up or everyone has answered.
-// On /runthrough the question isn't running: no clock, no tally.
 // No tallies here: they'd give slower players hints.
 export function HostQuestion({ view }: { view: HostRoomView }) {
   const question = view.question!;

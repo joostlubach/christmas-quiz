@@ -1,5 +1,6 @@
 import {
   Avatar,
+  DeckCard,
   HostPlayerAnswer,
   HostRoomView,
   GroupPhotoStatus,
@@ -95,13 +96,6 @@ export const api = {
   ...hostApi('/room'),
 };
 
-// /runthrough: one slide on its own, `number` counting from 1.
-export const runthroughApi = {
-  getSlide(number: number) {
-    return request<HostRoomView>(`/runthrough/${number}`);
-  },
-};
-
 // The group photo: uploaded from /photo, shown on the last photo slide.
 export const groupPhotoApi = {
   getStatus() {
@@ -148,11 +142,22 @@ function hostApi(base: '/room') {
     },
 
     // Replaces the current room.
-    createRoom(token: string, runthrough = false) {
-      return request<{ hostToken: string }>(
-        `${base}?token=${encodeURIComponent(token)}${runthrough ? '&runthrough=1' : ''}`,
-        { method: 'POST' },
-      );
+    createRoom(token: string) {
+      return request<{ hostToken: string }>(`${base}?token=${encodeURIComponent(token)}`, { method: 'POST' });
+    },
+
+    getDeck(token: string) {
+      return request<DeckCard[]>(`${base}/deck?token=${encodeURIComponent(token)}`);
+    },
+
+    addNpc(token: string) {
+      return request<void>(`${base}/npcs?token=${encodeURIComponent(token)}`, { method: 'POST' });
+    },
+
+    removeNpc(token: string, playerId: string) {
+      return request<void>(`${base}/npcs/${encodeURIComponent(playerId)}?token=${encodeURIComponent(token)}`, {
+        method: 'DELETE',
+      });
     },
 
     getPlayerAnswer(token: string, playerId: string) {

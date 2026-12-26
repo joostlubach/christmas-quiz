@@ -25,9 +25,6 @@ host:
   setup:
     title: "Enter password"
 
-  # Badge on every screen of a runthrough, where everyone missing is played by an NPC.
-  runthrough: "🧪 Runthrough"
-
   lobby:
     title: "🎄 Merry Christmas! 🎄"
     scanToJoin: "Scan to join on your phone"
@@ -35,6 +32,9 @@ host:
     playersJoined: "{count} players joined"
     playersJoined_one: "{count} player joined"
     start: "🛷 Let's go!"
+    # A made-up player, for a runthrough: plays a random guest and answers randomly.
+    addNpc: "🤖 Add an NPC"
+    removeNpc: "Remove NPC {name}"
     # For guests who aren't on the list yet.
     addPlayer:
       open: "➕ Add a player"
@@ -111,12 +111,14 @@ host:
   jump:
     label: "Go to slide (1–{total})"
     go: "Go"
-    # Hold Alt to turn "New room" into "New runthrough".
     resume: "▶️ Resume"
     newRoom: "🆕 New room"
-    newRunthrough: "🧪 New runthrough"
     confirmNewRoom: "A game is in progress. Start over in a new room? Everyone will have to join again."
     finale: "🏆 Final standings"
+    # On the slides' miniatures, and the heading after the last act.
+    results: "Answer {number}"
+    credits: "🎬 Credits"
+    ending: "Finale"
 
 # The group photo: taken with /photo, shown after the final standings.
 groupPhoto:
@@ -140,9 +142,6 @@ groupPhoto:
     review: "What do you think? It's not on the big screen yet."
     ready: "On the big screen now!"
     failed: "That didn't work: {error}"
-
-runthrough:
-  missing: "There's no slide with that number."
 
 player:
   join:

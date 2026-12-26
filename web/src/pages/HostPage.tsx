@@ -30,7 +30,6 @@ interface Session {
 // Where the session and the restart flag are kept.
 const STORAGE_KEY = 'xmas_host';
 const RESTART_KEY = 'xmas_host_restart';
-const RUNTHROUGH = 'runthrough';
 const LOBBY_MUSIC_VOLUME = 0.6;
 // Kept well under the lobby music so it stays in the background.
 const QUIZ_MUSIC_VOLUME = 0.2;
@@ -111,7 +110,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     sessionStorage.removeItem(RESTART_KEY);
     const old = localStorage.getItem(STORAGE_KEY);
     localStorage.removeItem(STORAGE_KEY);
-    host.createRoom(old ? JSON.parse(old).hostToken : '', restart === RUNTHROUGH).then(
+    host.createRoom(old ? JSON.parse(old).hostToken : '').then(
       ({ hostToken }) => handleCreated(hostToken),
       () => {},
     ).finally(() => setRestarting(false));
@@ -120,8 +119,8 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
 
   // Starts over with a fresh room, which the flag says to create. Not by
   // reloading the page: the browser would block the music until a click.
-  const newRoom = (withNpcs: boolean) => {
-    sessionStorage.setItem(RESTART_KEY, withNpcs ? RUNTHROUGH : '1');
+  const newRoom = () => {
+    sessionStorage.setItem(RESTART_KEY, '1');
     onRestart();
   };
 
@@ -160,7 +159,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   onSpace.current = () => {
     if (!view) return;
     if (view.status === 'lobby') {
-      if (view.playerCount > 0 || view.runthrough) start();
+      if (view.playerCount > 0) start();
     } else if (view.status !== 'question') {
       advance();
     }
@@ -188,7 +187,6 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
       ) : (
         <>
           {view.category?.backdrop === 'music' && IN_CATEGORY.includes(view.status) && <MusicNotes />}
-          {view.runthrough && <div className="runthrough-badge">{t('host.runthrough')}</div>}
           {view.status === 'lobby' && <HostLobby view={view} hostToken={session.hostToken} onStart={start} />}
           {view.status === 'category' && <HostCategory view={view} onNext={advance} />}
           {view.status === 'story' && <HostStory view={view} creditsCued={creditsCued} onNext={advance} />}
@@ -209,6 +207,8 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
           {jumping && session && (
             <HostJumpBox
               totalSlides={view.deck.length}
+              current={view.deckIndex}
+              loadDeck={() => host.getDeck(session.hostToken)}
               onJump={(index) => host.goTo(session.hostToken, index)}
               inProgress={view.status !== 'lobby' && !over}
               onNewRoom={newRoom}

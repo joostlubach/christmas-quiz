@@ -1,4 +1,4 @@
-import { Get, Inject, ParseIntPipe, Post, Query } from '@nestjs/common';
+import { Delete, Get, Inject, Param, ParseIntPipe, Post, Query } from '@nestjs/common';
 import { RoomStatus } from './types';
 import { GameService } from './game.service';
 
@@ -15,6 +15,21 @@ export function HostRoutes(gameToken: symbol) {
     @Get('answer')
     getPlayerAnswer(@Query('token') token: string, @Query('playerId') playerId: string) {
       return this.game.getPlayerAnswer(token, playerId);
+    }
+
+    @Get('deck')
+    getDeck(@Query('token') token: string) {
+      return this.game.getDeck(token);
+    }
+
+    @Post('npcs')
+    addNpc(@Query('token') token: string) {
+      return this.game.addNpc(token);
+    }
+
+    @Delete('npcs/:playerId')
+    removeNpc(@Query('token') token: string, @Param('playerId') playerId: string) {
+      return this.game.removeNpc(token, playerId);
     }
 
     @Post('start')

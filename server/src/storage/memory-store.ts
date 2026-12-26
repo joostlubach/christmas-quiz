@@ -35,6 +35,10 @@ export class MemoryRoomStore implements RoomStore {
     return true;
   }
 
+  async removePlayer(player: Player): Promise<void> {
+    this.players.delete(player.avatar);
+  }
+
   async addAnswer({ playerId, questionId, answer }: AnswerEntry): Promise<boolean> {
     const field = answerField(playerId, questionId);
     if (this.answers.has(field)) return false;

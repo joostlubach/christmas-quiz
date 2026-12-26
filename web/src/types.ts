@@ -12,6 +12,14 @@ export interface DeckEntry {
   question: number;
 }
 
+// A slide in short, for its miniature.
+export interface DeckCard extends DeckEntry {
+  // The act's, or the question's.
+  title: string;
+  text?: string;
+  slide?: Slide;
+}
+
 export interface MultipleChoiceInput {
   type: 'multiple_choice';
   title: string;
@@ -237,6 +245,10 @@ export interface LeaderboardEntry {
   score: number;
 }
 
+export interface RoomPlayer extends LeaderboardEntry {
+  npc: boolean;
+}
+
 // Waiting for it, the photo, the credits (web/src/credits.yaml), and the photo with its caption.
 export type GroupPhotoStep = 'waiting' | 'photo' | 'credits' | 'end';
 
@@ -277,8 +289,6 @@ export interface HostRoomView {
   // Where the game is in the deck, and the deck itself.
   deckIndex: number;
   deck: DeckEntry[];
-  // Starting fills every free avatar with a randomly scoring NPC.
-  runthrough: boolean;
   answeredCount: number;
   optionCounts: number[];
   // Who can be picked, in a top five; `optionCounts` has their points.
@@ -288,7 +298,7 @@ export interface HostRoomView {
   guesses: HostGuess[];
   afterReveal: 'story' | 'intro' | 'finale';
   playerCount: number;
-  players: LeaderboardEntry[];
+  players: RoomPlayer[];
   leaderboard: LeaderboardEntry[];
   reactions: Reaction[];
 }

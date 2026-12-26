@@ -1,8 +1,7 @@
 import { Player, Reaction, Room } from '../game/types';
 import { AnswerEntry } from './room-parts';
 
-// There's only ever one room -- a single party, played once -- plus the
-// runthrough room for rehearsing, each in its own store.
+// There's only ever one room -- a single party, played once.
 export interface RoomStore {
   get(): Promise<Room | null>;
   // Saves the room's own state only: players and answers go through the
@@ -11,6 +10,7 @@ export interface RoomStore {
   delete(): Promise<void>;
   // False when the avatar has already been picked.
   addPlayer(player: Player): Promise<boolean>;
+  removePlayer(player: Player): Promise<void>;
   // False when the player had already answered this question.
   addAnswer(entry: AnswerEntry): Promise<boolean>;
   deleteAnswers(questionId: string, playerIds: string[]): Promise<void>;

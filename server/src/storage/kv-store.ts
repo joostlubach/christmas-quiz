@@ -14,7 +14,6 @@ function redisFromEnv(): Redis {
   return new Redis({ url, token });
 }
 
-// `prefix` keeps the runthrough room apart from the real one.
 export class KvRoomStore implements RoomStore {
   private redis = redisFromEnv();
   private readonly roomKey: string;
@@ -57,6 +56,10 @@ export class KvRoomStore implements RoomStore {
       .expire(this.playersKey, TTL_SECONDS)
       .exec<[number, number]>();
     return added === 1;
+  }
+
+  async removePlayer(player: Player): Promise<void> {
+    await this.redis.hdel(this.playersKey, player.avatar);
   }
 
   async addAnswer({ playerId, questionId, answer }: AnswerEntry): Promise<boolean> {

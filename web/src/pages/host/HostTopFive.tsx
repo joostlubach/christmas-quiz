@@ -5,7 +5,7 @@ import { HostRoomView } from '../../types';
 import './HostTopFive.css';
 
 // A conundrum's results: everyone's top fives added up, from number five to the winner.
-export function HostTopFive({ view, onNext }: { view: HostRoomView; onNext?: () => void }) {
+export function HostTopFive({ view, onNext }: { view: HostRoomView; onNext: () => void }) {
   const question = view.question!;
   const top = view.topFive.map((i) => ({ ...view.candidates[i], points: view.optionCounts[i] ?? 0 }));
   const most = top[0]?.points ?? 1;
@@ -27,11 +27,9 @@ export function HostTopFive({ view, onNext }: { view: HostRoomView; onNext?: () 
           </li>
         ))}
       </ol>
-      {onNext && (
-        <button className="btn btn-primary btn-lg" onClick={onNext}>
-          {view.afterReveal === 'intro' ? t('host.topFive.next') : t('host.reveal.toStory')}
-        </button>
-      )}
+      <button className="btn btn-primary btn-lg" onClick={onNext}>
+        {view.afterReveal === 'intro' ? t('host.topFive.next') : t('host.reveal.toStory')}
+      </button>
     </div>
   );
 }

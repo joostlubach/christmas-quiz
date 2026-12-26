@@ -19,8 +19,7 @@ export function HostReveal({
   loadAnswer,
 }: {
   view: HostRoomView;
-  // Without it, no next button: the runthrough uses arrows.
-  onNext?: () => void;
+  onNext: () => void;
   loadAnswer: (playerId: string) => Promise<HostPlayerAnswer>;
 }) {
   const question = view.question!;
@@ -47,8 +46,7 @@ export function HostReveal({
 
   return (
     <div className="page">
-      {/* The runthrough's players are NPCs; nobody to single out. */}
-      {!view.runthrough && <PlayerPicker players={view.players} selectedId={selectedId} onSelect={setSelectedId} />}
+      <PlayerPicker players={view.players} selectedId={selectedId} onSelect={setSelectedId} />
       <h1 className="title">{t('host.reveal.title')}</h1>
       {question.type === 'multiple_choice' && question.imageUrl && (
         <img className="question-image" src={question.imageUrl} alt="" />
@@ -135,18 +133,13 @@ export function HostReveal({
         </>
       ) : null}
 
-      {onNext && (
-        <button
-          className="btn btn-primary btn-lg"
-          onClick={onNext}
-        >
-          {view.afterReveal === 'story'
-            ? t('host.reveal.toStory')
-            : view.afterReveal === 'finale'
-              ? t('host.reveal.toFinale')
-              : t('host.reveal.toNextQuestion')}
-        </button>
-      )}
+      <button className="btn btn-primary btn-lg" onClick={onNext}>
+        {view.afterReveal === 'story'
+          ? t('host.reveal.toStory')
+          : view.afterReveal === 'finale'
+            ? t('host.reveal.toFinale')
+            : t('host.reveal.toNextQuestion')}
+      </button>
     </div>
   );
 }

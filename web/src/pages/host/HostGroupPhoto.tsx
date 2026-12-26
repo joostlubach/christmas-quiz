@@ -28,7 +28,7 @@ export function HostGroupPhoto({ step, caption }: { step: 'photo' | 'credits' | 
   return (
     <>
       <div className={`group-photo ${place}`}>
-        <img className="story-photo" src={shown === undefined ? DUMMY : groupPhotoApi.imageUrl(shown)} alt="" />
+        <img className="story-photo" src={shown === undefined ? GROUP_PHOTO_DUMMY : groupPhotoApi.imageUrl(shown)} alt="" />
       </div>
       {rolling && (
         <>
@@ -41,4 +41,4 @@ export function HostGroupPhoto({ step, caption }: { step: 'photo' | 'credits' | 
   );
 }
 
-const DUMMY = '/images/group-photo-dummy.jpg';
+export const GROUP_PHOTO_DUMMY = '/images/group-photo-dummy.jpg';

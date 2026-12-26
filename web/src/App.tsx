@@ -1,7 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { Landing } from './pages/Landing';
 import { HostPage } from './pages/HostPage';
-import { RunthroughPage } from './pages/RunthroughPage';
 import { PlayerPage } from './pages/PlayerPage';
 import { QuestionsPage } from './pages/QuestionsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -12,7 +11,6 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/host" element={<HostPage />} />
-      <Route path="/runthrough/:slide?" element={<RunthroughPage />} />
       <Route path="/play" element={<PlayerPage />} />
       <Route path="/questions" element={<QuestionsPage />} />
       <Route path="/photo" element={<PhotoPage />} />

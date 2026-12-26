@@ -15,8 +15,8 @@ export class GameController extends HostRoutes(GAME) {
   @Inject(EXTRA_PLAYERS) private readonly extras!: ExtraPlayersStore;
 
   @Post()
-  createRoom(@Query('token') token: string, @Query('runthrough') runthrough?: string) {
-    return this.game.replaceRoom(token, runthrough === '1');
+  createRoom(@Query('token') token: string) {
+    return this.game.replaceRoom(token);
   }
 
   @Post('claim')

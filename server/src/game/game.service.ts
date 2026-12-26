@@ -12,8 +12,9 @@ import { isHostPassword } from './host-password';
 import { CATEGORIES } from './categories';
 import { POINT_FACTORS } from './point-factors';
 import { countCorrectPrices, priceOptions } from './price-map';
-import { addNpcs, answerForNpcs, planNpcAnswers } from './npc';
+import { answerForNpcs, newNpc, planNpcAnswers } from './npc';
 import { buildDeck, DeckSlide } from './deck';
+import { DeckCard, deckCards } from './deck-cards';
 import { cleanTopFive, groupTopFive, scoreTopFives, tallyTopFive, topFiveCandidates } from './top-five';
 import { multiSelectTotal, scoreMultiSelect } from './multi-select';
 import { scoreNumberGuess } from './number-guess';
@@ -36,7 +37,6 @@ import {
   SlideKind,
 } from './types';
 
-// One per room: the real one and the runthrough one (see game.module.ts).
 export class GameService {
   constructor(private readonly store: RoomStore) {}
 
@@ -45,39 +45,19 @@ export class GameService {
     if (!isHostPassword(password)) throw new ForbiddenException('Wrong password');
     const room = await this.store.get();
     if (room) return { hostToken: room.hostToken };
-    return this.createRoom(false);
+    return this.createRoom();
   }
 
-  async replaceRoom(hostToken: string, runthrough: boolean): Promise<{ hostToken: string }> {
+  async replaceRoom(hostToken: string): Promise<{ hostToken: string }> {
     await this.requireHost(hostToken);
-    return this.createRoom(runthrough);
+    return this.createRoom();
   }
 
-  private async createRoom(runthrough: boolean): Promise<{ hostToken: string }> {
-    const room = newRoom(runthrough);
+  private async createRoom(): Promise<{ hostToken: string }> {
+    const room = newRoom();
     await this.store.delete();
     await this.store.set(room);
     return { hostToken: room.hostToken };
-  }
-
-  // For /runthrough: any slide on its own, as the big screen shows it, with
-  // NPCs having answered everything before it. Nothing is stored.
-  slideView(index: number): HostRoomView {
-    const room = newRoom(true);
-    addNpcs(room);
-    const deck = buildDeck(room.questions);
-    if (!deck[index]) throw new NotFoundException('No such slide');
-    deck.slice(0, index + 1).forEach((slide) => {
-      if (slide.kind !== 'results') return;
-      const question = room.questions[slide.question];
-      room.currentQuestionIndex = slide.question;
-      room.npcAnswers = planNpcAnswers(room, question);
-      answerForNpcs(room, question);
-    });
-    this.enterSlide(room, index);
-    // The question as it's being answered, but without a clock.
-    if (deck[index].kind === 'question') room.status = 'question';
-    return this.toHostView(room);
   }
 
   async joinRoom(name: string, avatar: string): Promise<{ playerId: string; playerToken: string }> {
@@ -98,11 +78,28 @@ export class GameService {
     return { playerId: id, playerToken: player.token };
   }
 
+  // For runthroughs: stands in for a guest, answering randomly.
+  async addNpc(hostToken: string): Promise<void> {
+    const room = await this.requireHost(hostToken);
+    if (room.status !== 'lobby') throw new BadRequestException('The game has already started');
+    const npc = newNpc(room);
+    if (!npc) throw new BadRequestException('Everyone on the list has joined');
+    if (!(await this.store.addPlayer(npc))) throw new BadRequestException('Somebody just joined as them, try again');
+  }
+
+  // Frees the guest up for a real player.
+  async removeNpc(hostToken: string, playerId: string): Promise<void> {
+    const room = await this.requireHost(hostToken);
+    if (room.status !== 'lobby') throw new BadRequestException('The game has already started');
+    const player = room.players[playerId];
+    if (!player?.npc) throw new NotFoundException('No such NPC');
+    await this.store.removePlayer(player);
+  }
+
   async startGame(hostToken: string): Promise<void> {
     const room = await this.requireHost(hostToken);
     if (room.status !== 'lobby') return;
     if (room.questions.length === 0) throw new BadRequestException('There are no questions yet');
-    if (room.runthrough) await Promise.all(addNpcs(room).map((npc) => this.store.addPlayer(npc)));
     this.enterSlide(room, 0);
     await this.store.set(room);
   }
@@ -362,6 +359,10 @@ export class GameService {
     return { ...this.toHostView(room), reactions };
   }
 
+  async getDeck(hostToken: string): Promise<DeckCard[]> {
+    return deckCards((await this.requireHost(hostToken)).questions);
+  }
+
   // Only once revealed, like everyone's guesses.
   async getPlayerAnswer(hostToken: string, playerId: string): Promise<HostPlayerAnswer> {
     const room = await this.requireHost(hostToken);
@@ -462,7 +463,6 @@ export class GameService {
       slide: room.status === 'story' ? deck[room.deckIndex]?.slide ?? null : null,
       deckIndex: room.deckIndex,
       deck: deck.map(({ kind, question }) => ({ kind, question })),
-      runthrough: Boolean(room.runthrough),
       answeredCount,
       optionCounts,
       candidates: question?.type === 'top_five' ? topFiveCandidates(room) : [],
@@ -470,7 +470,7 @@ export class GameService {
       guesses,
       afterReveal: afterReveal(deck[room.deckIndex + 1]),
       playerCount: Object.keys(room.players).length,
-      players: Object.values(room.players).map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score })),
+      players: Object.values(room.players).map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score, npc: Boolean(p.npc) })),
       leaderboard: this.leaderboard(room),
       reactions: [],
     };
@@ -633,7 +633,7 @@ export class GameService {
   }
 }
 
-function newRoom(runthrough: boolean): Room {
+function newRoom(): Room {
   return {
     hostToken: newToken(),
     status: 'lobby',
@@ -643,7 +643,6 @@ function newRoom(runthrough: boolean): Room {
     questionStartedAt: null,
     players: {},
     createdAt: Date.now(),
-    runthrough,
   };
 }
 
