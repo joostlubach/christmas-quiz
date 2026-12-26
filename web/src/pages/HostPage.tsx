@@ -7,6 +7,7 @@ import { MuteToggle } from '../components/MuteToggle'
 import { ReactionCallouts } from '../components/ReactionCallouts'
 import { GameMode, gameMode } from '../gameMode'
 import { useCreditsCue } from '../hooks/useCreditsCue'
+import { useLightsProgress } from '../hooks/useLightsProgress'
 import { usePolling } from '../hooks/usePolling'
 import { preloadImages } from '../preloadImages'
 import { preloadReactionSounds } from '../reactions'
@@ -72,6 +73,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     preloadReactionSounds();
     preloadImages();
   }, []);
+  useLightsProgress();
 
   const fetchView = useCallback(() => {
     if (!session) return Promise.reject(new Error('no session'));

@@ -1,0 +1,30 @@
+/* The big screen's string of lights as a progress bar. useLightsProgress sets --lights-on, from 0 to 1. */
+
+@property --lights-on {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+html.host-mode {
+  --lights-height: 4.7rem;
+  /* lights.png is 1880 × 150 with 28 bulbs, and has a gap between two of them in the middle. */
+  --bulb: calc(var(--lights-height) * 1880 / 150 / 28);
+  --lit: calc(50vw + round(up, var(--lights-on) * 100vw - 50vw, var(--bulb)));
+  transition: --lights-on 0.8s linear;
+}
+
+.host-mode body::before {
+  mask-image: linear-gradient(to right, black calc(var(--lit) - 2px), transparent calc(var(--lit) + 2px));
+}
+
+.host-mode body::after {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: var(--lights-height);
+  background: url('/theme/lights-off.png') 50% 0 / auto 100% repeat-x;
+  mask-image: linear-gradient(to right, transparent calc(var(--lit) - 2px), black calc(var(--lit) + 2px));
+  pointer-events: none;
+}
