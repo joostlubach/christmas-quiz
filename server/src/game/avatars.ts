@@ -2,6 +2,7 @@
 // can pick from. The host can add more in the lobby (see extra-players.store.ts).
 export const AVATAR_KEYS = [
   'bas',
+  'basje',
   'bowie',
   'delta',
   'gerald',
