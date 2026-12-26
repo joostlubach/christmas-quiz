@@ -118,7 +118,7 @@ export function AnswerBody({
     case 'route_build': {
       const route = answer.selection ?? [];
       const routes = question.routes ?? [];
-      return <RouteList steps={question.steps} route={route} rightRoute={routes[scoreRoute(route, routes).best]} />;
+      return <RouteList steps={question.steps} route={route} marks={scoreRoute(route, routes).marks} />;
     }
   }
 }

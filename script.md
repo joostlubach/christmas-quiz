@@ -269,7 +269,7 @@ Behind her, she heard a voice coming out of a window (Femke Halsema, audio met o
 
 "...de positie van vrouwen in Amsterd... wacht even hoor, ik hoor iets buiten. Hé hallo jij daar, je huilt een beetje door m'n interview heen. Je man heeft je in de steek gelaten terwijl je zwanger bent? Hoe durft-ie. Het is ook eigenlijk maar ouderwets hè, hoe vrouwen altijd de _burden_ van zwangerschap moeten dragen. Weet je wat? We doen het dit keer eens anders." 
 
-The lady snaps her fingers. "Simsalabim!" Mary, who had not understood a single word of what this crazy lady had been saying to her, felt a strange sensation in her belly. The strain she felt went away, and she realized this lady had granted her her wish. She was free! Free of Joey, free of the imprisonment of bearing a child. With the clarity of having this weight lifted off her shoulders, she turned to the lady and said: "Thank you, thank you", and decided to go back to Manchester forthwith. There would always be another McDonald's assistant manager called Joey or whatever, she decided.
+The lady snaps her fingers. (SPACE) "Simsalabim!" Mary, who had not understood a single word of what this crazy lady had been saying to her, felt a strange sensation in her belly. The strain she felt went away, and she realized this lady had granted her her wish. She was free! Free of Joey, free of the imprisonment of bearing a child. With the clarity of having this weight lifted off her shoulders, she turned to the lady and said: "Thank you, thank you", and decided to go back to Manchester forthwith. There would always be another McDonald's assistant manager called Joey or whatever, she decided.
 
 And thus we conclude Act 2 of our story. Mary has gone back to Manchester, but what of Joey? And what of the little baby? Where did the little baby go from Mary's belly? We will now fill our own bellies with the main course, and we will finally reach the conclusion of our story afterwards.
 
@@ -309,7 +309,9 @@ Joey felt conflicted - he always had his doubts about Mary, but the prospect of 
 >
 > **Image:** ![Hammock](web/public/images/hammock.jpg)
 
-Downstairs, he found a small dark cabin with a comfortable hammock, or at least it looked like a hammock. As he lay down, Joey heard a faint voice (herhaling quote Halsema) "Simsalabim", and noticed his belly growing. Instinctively, he knew what had happened. Not the exact details with Fairy Halsema of course, but sort of the general idea that this was his baby.
+Downstairs, he found a small dark cabin with a comfortable hammock, or at least it looked like a hammock. 
+
+As he lay down, Joey heard a faint voice (SPACE). and noticed his belly growing. Instinctively, he knew what had happened. Not the exact details with Fairy Halsema of course, but sort of the general idea that this was his baby.
 
 > **🖼️ Slide: Penny Wise**
 >

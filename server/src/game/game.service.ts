@@ -268,7 +268,7 @@ export class GameService {
       if (!Array.isArray(answer)) {
         throw new ForbiddenException('Wrong answer shape for this question');
       }
-      // Partial credit per step in its right place, on the closest right route.
+      // A tenth off per mistake, on the closest right route.
       selection = answer.slice(0, ROUTE_MAX_STEPS);
       const { share, exact } = scoreRoute(selection, question.routes);
       value = exact;
