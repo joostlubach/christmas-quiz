@@ -13,5 +13,6 @@ export function CreditsPhotos() {
   );
 }
 
-const FIRST_AFTER_S = 6;
-const EVERY_S = 8;
+// The last of the seven lands a few seconds before the end of CreditsRoll.
+const FIRST_AFTER_S = 3;
+const EVERY_S = 6;

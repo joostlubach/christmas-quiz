@@ -1,35 +1,40 @@
-/* As big as fits below the string of lights. */
+/* As big as fits below the string of lights. The other places are transforms of
+   this one, so that moving, zooming and turning are a single movement. */
 .group-photo {
+  --height: min(97vh - 80px, 96vw / var(--ratio));
+  --center: calc(80px + (97vh - 80px) / 2);
   position: fixed;
-  top: 80px;
-  left: 2vw;
-  width: 96vw;
-  height: calc(97vh - 80px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: 1.1s ease-in-out;
-  transition-property: top, left, width, height, rotate;
+  top: calc(var(--center) - var(--height) / 2);
+  left: calc(50vw - var(--height) * var(--ratio) / 2);
+  width: calc(var(--height) * var(--ratio));
+  height: var(--height);
+  transform: translate(0, 0) rotate(0deg) scale(1);
+  transition: transform 1.1s ease-in-out;
+  will-change: transform;
 }
 
 /* The free spot in .credits-photos. */
 .group-photo.in-corner {
   --row: calc((89vh - 115px) / 4);
-  top: calc(115px - 0.15 * var(--row));
-  width: 28vw;
-  height: calc(1.3 * var(--row));
-  rotate: -2deg;
+  --small: min(1.3 * var(--row), 28vw / var(--ratio));
+  /* tan(atan2()) divides two lengths. */
+  transform: translate(-34vw, calc(115px + var(--row) / 2 - var(--center))) rotate(-2deg)
+    scale(tan(atan2(var(--small), var(--height))));
   transition-duration: 1.8s;
 }
 
 .group-photo.with-caption {
-  height: calc(100vh - 160px);
+  --small: min(100vh - 160px, 96vw / var(--ratio));
+  transform: translate(0, calc(50vh - var(--center))) rotate(0deg) scale(tan(atan2(var(--small), var(--height))));
 }
 
-.page.story .group-photo .story-photo {
-  flex: none;
-  max-height: 100%;
-  border-width: 5px;
+.host-mode .page.story .group-photo .story-photo {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  /* About as wide as on the other photos once it's in the corner. */
+  border-width: 14px;
 }
 
 /* Over the bottom edge of the photo, once that is in place. */

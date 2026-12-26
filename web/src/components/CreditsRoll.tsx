@@ -1,4 +1,3 @@
-import { useLayoutEffect, useRef, useState } from 'react';
 import { CREDITS } from '../credits';
 import { RoomPlayer } from '../types';
 import { CreditsPlayers } from './CreditsPlayers';
@@ -6,21 +5,11 @@ import './CreditsRoll.css';
 
 // The credits from credits.yaml, scrolling by once.
 export function CreditsRoll({ players, onDone }: { players: RoomPlayer[]; onDone: () => void }) {
-  const roll = useRef<HTMLDivElement>(null);
-  const [seconds, setSeconds] = useState<number>();
-
-  // The same speed however long the credits are.
-  useLayoutEffect(() => {
-    const screens = roll.current!.offsetHeight / window.innerHeight + 1;
-    setSeconds(screens * SECONDS_PER_SCREEN);
-  }, []);
-
   return (
     <div className="credits">
       <div
-        ref={roll}
         className="credits-roll"
-        style={{ animation: seconds ? `credits-roll ${seconds}s linear both` : 'none' }}
+        style={{ animation: `credits-roll ${ROLL_S}s linear both` }}
         onAnimationEnd={onDone}
       >
         <header className="credits-section">
@@ -46,4 +35,6 @@ export function CreditsRoll({ players, onDone }: { players: RoomPlayer[]; onDone
   );
 }
 
-const SECONDS_PER_SCREEN = 20;
+// The group photo grows back when this is over, right as the band comes in after
+// "youuuu", 49.4 s after the singing starts.
+const ROLL_S = 49;

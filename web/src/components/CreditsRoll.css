@@ -63,7 +63,7 @@ body:has(.credits)::before {
   color: var(--xmas-green);
 }
 
-/* Klup's own orange, under their yellow logo. A fixed size, as the roll is measured before it loads. */
+/* Klup's own orange, under their yellow logo. A fixed size, so the roll doesn't jump when it loads. */
 .credits-logo {
   width: 11vw;
   height: 11vw;

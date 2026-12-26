@@ -10,7 +10,7 @@
   margin: 0;
 }
 
-/* A fixed size, as the roll is measured before they load. */
+/* A fixed size, so the roll doesn't jump when they load. */
 .credits-players .avatar-img {
   display: block;
   width: 6.5vw;

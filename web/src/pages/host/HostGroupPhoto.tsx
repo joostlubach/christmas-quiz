@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { CSSProperties, useEffect, useState } from 'react';
 import { groupPhotoApi } from '../../api';
 import { CreditsPhotos } from '../../components/CreditsPhotos';
 import { CreditsRoll } from '../../components/CreditsRoll';
@@ -12,6 +12,7 @@ import './HostGroupPhoto.css';
 export function HostGroupPhoto({ step, caption, players, onCreditsDone }: Props) {
   const { data: status, error } = usePolling(groupPhotoApi.getStatus, 2000, true);
   const [version, setVersion] = useState<number>();
+  const [ratio, setRatio] = useState(4 / 3);
   const [done, setDone] = useState(false);
 
   // A retake leaves the old photo up until the new one is accepted.
@@ -33,8 +34,13 @@ export function HostGroupPhoto({ step, caption, players, onCreditsDone }: Props)
   };
   return (
     <>
-      <div className={`group-photo ${place}`}>
-        <img className="story-photo" src={shown === undefined ? GROUP_PHOTO_DUMMY : groupPhotoApi.imageUrl(shown)} alt="" />
+      <div className={`group-photo ${place}`} style={{ '--ratio': ratio } as CSSProperties}>
+        <img
+          className="story-photo"
+          src={shown === undefined ? GROUP_PHOTO_DUMMY : groupPhotoApi.imageUrl(shown)}
+          alt=""
+          onLoad={({ currentTarget: img }) => setRatio(img.naturalWidth / img.naturalHeight)}
+        />
       </div>
       {rolling && (
         <>
