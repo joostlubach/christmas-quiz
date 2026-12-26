@@ -17,11 +17,11 @@ export function HammockPhoto() {
   return (
     <div className="story-photo hammock-photo">
       <img src={HAMMOCK_PHOTO} alt="" />
-      {dreaming && <Sparkles {...STAR} />}
+      {dreaming && <Sparkles {...BELLY} />}
     </div>
   );
 }
 
 export const HAMMOCK_PHOTO = '/images/hammock.jpg';
-// The star in the picture, in percentages.
-const STAR = { x: 58.4, y: 69.6 };
+// Joey's belly in the picture, in percentages.
+const BELLY = { x: 57, y: 70 };

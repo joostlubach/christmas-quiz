@@ -63,7 +63,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   }, []);
 
   useEffect(() => {
-    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'ending', 'credits', 'angels', 'fairySpeech1', 'fairySpeech2', 'fairySpeech3', 'fairyDream');
+    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'ending', 'credits', 'angels', 'fairySpeech', 'fairySpell', 'fairyDream');
     preloadReactionSounds();
   }, []);
 
@@ -142,14 +142,15 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
 
   // J opens the Go To box.
   // Left and Right go a slide back or forward, a question counting as one.
+  // Not while people are answering: then only J works, for Time's up.
   const onShortcut = useRef<(e: KeyboardEvent) => void>(() => {});
   onShortcut.current = (e) => {
     if (e.metaKey || e.shiftKey || e.altKey || e.ctrlKey || e.repeat) return;
     if (!session || jumping || e.target instanceof HTMLInputElement) return;
     const step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : null;
     if (e.key === 'j') setJumping(true);
-    else if (step) host.step(session.hostToken, step);
-    else return;
+    else if (!step) return;
+    else if (!answering) host.step(session.hostToken, step);
     e.preventDefault();
   };
   useEffect(() => {

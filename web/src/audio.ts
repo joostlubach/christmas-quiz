@@ -6,10 +6,9 @@ const SOUND_FILES: Record<SoundKey, string | null> = {
   ending: '/audio/jingle-bells-instrumental.mp3', // final results and waiting for the group photo, loops
   credits: '/audio/all-i-want.mp3', // from the group photo on, loops
   angels: '/audio/angel-choir.mp3', // when Fairy Halsema appears
-  fairySpeech1: '/audio/fairy-speech-1.mp3', // what she says, up to "...moeten dragen."
-  fairySpeech2: '/audio/fairy-speech-2.mp3', // "We doen dit keer wat anders."
-  fairySpeech3: '/audio/fairy-speech-3.mp3', // "Simsalabim!"
-  fairyDream: '/audio/fairy-dream.mp3', // parts 2 and 3 again, as Joey hears it in the hammock
+  fairySpeech: '/audio/fairy-speech.mp3', // what she says, from the tail end of the angels
+  fairySpell: '/audio/fairy-spell.mp3', // "Simsalabim!", on Space
+  fairyDream: '/audio/fairy-dream.mp3', // the end of it all again, as Joey hears it in the hammock
 };
 
 export type SoundKey =
@@ -19,9 +18,8 @@ export type SoundKey =
   | 'ending'
   | 'credits'
   | 'angels'
-  | 'fairySpeech1'
-  | 'fairySpeech2'
-  | 'fairySpeech3'
+  | 'fairySpeech'
+  | 'fairySpell'
   | 'fairyDream';
 
 const elements = new Map<SoundKey, HTMLAudioElement>();
