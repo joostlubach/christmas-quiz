@@ -147,7 +147,7 @@ export function QuestionTry({
         question.type === 'price_map' && result.value !== null ? (
           <div className="travel-board">
             <h2 className="title">{resultTitle(result)}</h2>
-            <p className="subtitle">
+            <p className="subtitle label">
               {result.value} / {question.hotels.length} right · +{result.pointsAwarded} points
             </p>
             <PriceMap
@@ -172,7 +172,7 @@ export function QuestionTry({
         ) : question.type === 'family_tree' && result.value !== null ? (
           <div className="family-board">
             <h2 className="title">{resultTitle(result)}</h2>
-            <p className="subtitle">
+            <p className="subtitle label">
               {result.value} / {correctValue} right · +{result.pointsAwarded} points
             </p>
             <FamilyTree
@@ -181,7 +181,7 @@ export function QuestionTry({
               ties={ties}
               marks={correctTies(question.families).map((right, b) => markTie(ties[b], right))}
             />
-            <h2 className="subtitle">The right answer</h2>
+            <h2 className="subtitle label">The right answer</h2>
             <FamilyTree
               families={question.families}
               babies={babyNames(question.families)}
@@ -191,7 +191,7 @@ export function QuestionTry({
         ) : question.type === 'rank_order' && result.value !== null ? (
           <div className="multi-select-board">
             <h2 className="title">{resultTitle(result)}</h2>
-            <p className="subtitle">
+            <p className="subtitle label">
               {result.value} / {question.items.length} spot on · +{result.pointsAwarded} points
             </p>
             <ol className="tally-list">
@@ -341,7 +341,7 @@ function ResultBanner({
       <h2 className="title">
         {resultTitle(result)}
       </h2>
-      <p className="subtitle">
+      <p className="subtitle label">
         {partialCredit
           ? `${result.value} / ${correctValue} placed right · +${result.pointsAwarded} points`
           : result.correct

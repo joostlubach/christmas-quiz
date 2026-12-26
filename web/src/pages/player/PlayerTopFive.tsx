@@ -11,7 +11,7 @@ export function PlayerTopFive({ view }: { view: PlayerRoomView }) {
   return (
     <div className="page">
       <h1 className="title">{t('player.lookUp.title')}</h1>
-      <h2 className="subtitle">{t(picks.length > 0 ? 'player.topFive.yours' : 'player.topFive.none')}</h2>
+      <h2 className="subtitle label">{t(picks.length > 0 ? 'player.topFive.yours' : 'player.topFive.none')}</h2>
       <ol className="tally-list own-top-five">
         {picks.map((pick, place) => (
           <li key={pick}>

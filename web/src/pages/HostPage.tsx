@@ -117,29 +117,28 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Not on a question that was answered before, which is closed until it's restarted.
+  const answering = view?.status === 'question' && view.questionStartedAt !== null;
+
   // Starts over with a fresh room, which the flag says to create. Not by
   // reloading the page: the browser would block the music until a click.
-  const newRoom = () => {
+  const reset = () => {
+    if (!window.confirm(t('host.jump.confirmReset'))) return;
     sessionStorage.setItem(RESTART_KEY, '1');
     onRestart();
   };
 
-  // Cmd+Shift+G opens the Go To box: a slide, a new room or the final standings.
-  // Cmd+Shift+\ calls time on the question; whoever hasn't answered gets no points.
-  // Cmd+Shift+Left and Right go a slide back or forward, except during a question.
+  // J opens the Go To box.
+  // Left and Right go a slide back or forward, a question counting as one.
   const onShortcut = useRef<(e: KeyboardEvent) => void>(() => {});
   onShortcut.current = (e) => {
-    if (!e.metaKey || !e.shiftKey) return;
-    if (e.code === 'KeyG' && session) {
-      e.preventDefault();
-      setJumping(true);
-    } else if (e.code === 'Backslash' && view?.status === 'question') {
-      e.preventDefault();
-      advance();
-    } else if ((e.code === 'ArrowLeft' || e.code === 'ArrowRight') && session && !(e.target instanceof HTMLInputElement)) {
-      e.preventDefault();
-      host.step(session.hostToken, e.code === 'ArrowLeft' ? -1 : 1);
-    }
+    if (e.metaKey || e.shiftKey || e.altKey || e.ctrlKey || e.repeat) return;
+    if (!session || jumping || e.target instanceof HTMLInputElement) return;
+    const step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : null;
+    if (e.key === 'j') setJumping(true);
+    else if (step) host.step(session.hostToken, step);
+    else return;
+    e.preventDefault();
   };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => onShortcut.current(e);
@@ -151,16 +150,19 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     if (session) host.goTo(session.hostToken, index).catch(() => {});
   });
 
+  const restartQuestion = () => {
+    if (session && window.confirm(t('host.question.confirmRestart'))) host.restartQuestion(session.hostToken);
+  };
   const start = () => session && host.startGame(session.hostToken);
   const advance = () => session && view && host.advance(session.hostToken, view.status);
 
-  // Not during a question, so a stray press can't cut everyone off.
+  // Not while people are answering, so a stray press can't cut everyone off.
   const onSpace = useRef<() => void>(() => {});
   onSpace.current = () => {
     if (!view) return;
     if (view.status === 'lobby') {
       if (view.playerCount > 0) start();
-    } else if (view.status !== 'question') {
+    } else if (!answering) {
       advance();
     }
   };
@@ -191,7 +193,9 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
           {view.status === 'category' && <HostCategory view={view} onNext={advance} />}
           {view.status === 'story' && <HostStory view={view} creditsCued={creditsCued} onNext={advance} />}
           {view.status === 'intro' && <HostIntro view={view} onStart={advance} />}
-          {view.status === 'question' && <HostQuestion view={view} />}
+          {view.status === 'question' && (
+            <HostQuestion view={view} onRestart={restartQuestion} onNext={advance} />
+          )}
           {view.status === 'reveal' && view.question?.type === 'top_five' && <HostTopFive view={view} onNext={advance} />}
           {view.status === 'reveal' && view.question?.type !== 'top_five' && (
             <HostReveal
@@ -202,7 +206,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
           )}
           {view.status === 'ended' && <HostFinal view={view} onNext={advance} />}
           <ReactionCallouts reactions={view.reactions ?? []} />
-          {view.status !== 'lobby' && <SlideNumber index={view.deckIndex} />}
+          {view.status !== 'lobby' && <SlideNumber index={view.deckIndex} status={view.status} />}
           {view.status !== 'lobby' && !over && <JoinQrCorner />}
           {jumping && session && (
             <HostJumpBox
@@ -210,10 +214,8 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
               current={view.deckIndex}
               loadDeck={() => host.getDeck(session.hostToken)}
               onJump={(index) => host.goTo(session.hostToken, index)}
-              inProgress={view.status !== 'lobby' && !over}
-              onNewRoom={newRoom}
-              onResume={() => host.resume(session.hostToken)}
-              onFinish={() => host.finish(session.hostToken)}
+              onTimeUp={answering ? advance : undefined}
+              onReset={reset}
               onClose={() => setJumping(false)}
             />
           )}

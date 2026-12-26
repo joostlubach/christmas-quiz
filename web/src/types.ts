@@ -4,7 +4,7 @@
 // final standings (ended).
 export type RoomStatus = 'lobby' | 'category' | 'story' | 'intro' | 'question' | 'reveal' | 'ended';
 
-export type SlideKind = 'act' | 'image' | 'question' | 'results' | 'final';
+export type SlideKind = 'act' | 'image' | 'question' | 'final';
 
 export interface DeckEntry {
   kind: SlideKind;

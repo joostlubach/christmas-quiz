@@ -113,8 +113,8 @@ export class GameService {
     if (room.status === 'lobby') return;
     if (room.status === 'intro') {
       room.status = 'question';
-      room.questionStartedAt = Date.now();
-      room.npcAnswers = planNpcAnswers(room, room.questions[room.currentQuestionIndex]);
+      // Already answered: it stays closed until the host restarts it.
+      if (!hasAnswers(room)) this.openQuestion(room);
     } else if (room.status === 'question') {
       await this.reveal(room);
     } else {
@@ -123,58 +123,42 @@ export class GameService {
     await this.store.set(room);
   }
 
-  // Host shortcut: straight to a slide (zero-based). A question starts over,
-  // its earlier answers wiped, points included.
+  // Has the question answered again: its answers are wiped, points included.
+  async restartQuestion(hostToken: string): Promise<void> {
+    const room = await this.requireHost(hostToken);
+    if (!isReplay(room)) return;
+    const question = room.questions[room.currentQuestionIndex];
+    const answered = Object.values(room.players).filter((p) => p.answers[question.id]);
+    await this.store.deleteAnswers(question.id, answered.map((p) => p.id));
+    this.openQuestion(room);
+    await this.store.set(room);
+  }
+
+  // Host shortcut: straight to a slide (zero-based). A question that was answered
+  // before opens at its results.
   async goTo(hostToken: string, index: number): Promise<void> {
     const room = await this.requireHost(hostToken);
-    const deck = buildDeck(room.questions);
-    const target = deck[index];
-    if (!target) throw new BadRequestException('No such slide');
-    if (target.kind === 'question') {
-      const question = room.questions[target.question];
-      const answered = Object.values(room.players).filter((p) => p.answers[question.id]);
-      await this.store.deleteAnswers(question.id, answered.map((p) => p.id));
-      for (const player of answered) {
-        player.score -= player.answers[question.id].pointsAwarded;
-        delete player.answers[question.id];
-      }
-    }
+    if (!buildDeck(room.questions)[index]) throw new BadRequestException('No such slide');
     this.enterSlide(room, index);
+    if (room.status === 'intro' && hasAnswers(room)) room.status = 'reveal';
     await this.store.set(room);
   }
 
-  // Host shortcut: a slide back or forward. Unlike goTo, no answers are wiped:
-  // questions that were already answered are skipped.
+  // Host shortcut: a slide back or forward, a question counting as one. Back goes
+  // to the question's title first, like rewinding a song.
   async step(hostToken: string, by: 1 | -1): Promise<void> {
     const room = await this.requireHost(hostToken);
-    if (room.status === 'lobby' || room.status === 'question') return;
-    const players = Object.values(room.players);
-    const answered = (slide: DeckSlide) =>
-      slide.kind === 'question' && players.some((p) => p.answers[room.questions[slide.question].id]);
-    const deck = buildDeck(room.questions);
-    let index = room.deckIndex + by;
-    while (deck[index] && answered(deck[index])) index += by;
-    if (!deck[index]) return;
+    if (room.status === 'lobby') return;
+    const pastTitle = room.status === 'question' || room.status === 'reveal';
+    const index = by < 0 && pastTitle ? room.deckIndex : room.deckIndex + by;
+    if (!buildDeck(room.questions)[index]) return;
     this.enterSlide(room, index);
     await this.store.set(room);
   }
 
-  // Host shortcut: back to the first question nobody has answered yet, or the
-  // final standings if they all have. Unlike goTo, no answers are wiped.
-  async resume(hostToken: string): Promise<void> {
-    const room = await this.requireHost(hostToken);
-    const players = Object.values(room.players);
-    const index = room.questions.findIndex((q) => !players.some((p) => p.answers[q.id]));
-    const deck = buildDeck(room.questions);
-    this.enterSlide(room, deck.findIndex((s) => (index === -1 ? s.kind === 'final' : s.kind === 'question' && s.question === index)));
-    await this.store.set(room);
-  }
-
-  // Host shortcut: straight to the final standings, from wherever the game is.
-  async finish(hostToken: string): Promise<void> {
-    const room = await this.requireHost(hostToken);
-    this.enterSlide(room, buildDeck(room.questions).findIndex((s) => s.kind === 'final'));
-    await this.store.set(room);
+  private openQuestion(room: Room) {
+    room.questionStartedAt = Date.now();
+    room.npcAnswers = planNpcAnswers(room, room.questions[room.currentQuestionIndex]);
   }
 
   private enterSlide(room: Room, index: number) {
@@ -205,10 +189,9 @@ export class GameService {
     await this.store.set(room);
   }
 
-  // On to the question's results, the slide after it.
+  // On to the question's results.
   private async reveal(room: Room) {
     room.status = 'reveal';
-    room.deckIndex += 1;
     const question = room.questions[room.currentQuestionIndex];
     await Promise.all(answerForNpcs(room, question).map((entry) => this.store.addAnswer(entry)));
   }
@@ -224,7 +207,7 @@ export class GameService {
       throw new ForbiddenException('Unknown player');
     }
     const question = room.questions[room.currentQuestionIndex];
-    if (!question || room.status !== 'question') {
+    if (!question || room.status !== 'question' || isReplay(room)) {
       throw new ForbiddenException('No question is active');
     }
     if (player.answers[question.id]) {
@@ -340,7 +323,7 @@ export class GameService {
       throw new ForbiddenException('Unknown player');
     }
     // Phones hide the buttons on other screens, but may not have caught up yet.
-    if (room.status !== 'lobby' && room.status !== 'reveal') return;
+    if (room.status !== 'lobby' && playerStatus(room) !== 'reveal') return;
     await this.store.addReaction({
       id: newToken(),
       playerId,
@@ -479,12 +462,13 @@ export class GameService {
   private toPlayerView(room: Room, player: Player): PlayerRoomView {
     scoreTopFives(room);
     const question = room.questions[room.currentQuestionIndex] ?? null;
-    const revealed = room.status === 'reveal' || room.status === 'ended';
+    const status = playerStatus(room);
+    const revealed = status === 'reveal' || status === 'ended';
     const board = this.leaderboard(room);
     const rank = board.findIndex((p) => p.id === player.id) + 1;
 
     let playerQuestion: PlayerQuestionView | null = null;
-    if (question && room.status === 'question') {
+    if (question && status === 'question') {
       if (question.type === 'multiple_choice') {
         playerQuestion = {
           id: question.id,
@@ -592,12 +576,12 @@ export class GameService {
     }
 
     return {
-      status: room.status,
+      status,
       currentQuestionIndex: room.currentQuestionIndex,
       totalQuestions: room.questions.length,
       questionStartedAt: room.questionStartedAt,
       question: playerQuestion,
-      revealedQuestion: room.status === 'reveal' ? hostQuestionView(question, true) : null,
+      revealedQuestion: status === 'reveal' ? hostQuestionView(question, true) : null,
       candidates: question?.type === 'top_five' ? topFiveCandidates(room) : [],
       topFive: question?.type === 'top_five' && revealed ? groupTopFive(room, question.id) : [],
       hasAnswered: question ? Boolean(player.answers[question.id]) : false,
@@ -646,6 +630,22 @@ function newRoom(): Room {
   };
 }
 
+// Whether anyone has answered the current question.
+function hasAnswers(room: Room): boolean {
+  const question = room.questions[room.currentQuestionIndex];
+  return Object.values(room.players).some((p) => p.answers[question.id]);
+}
+
+// On a question that has been answered before, and isn't restarted.
+function isReplay(room: Room): boolean {
+  return room.status === 'question' && room.questionStartedAt === null;
+}
+
+// Phones show a replayed question's results.
+function playerStatus(room: Room): RoomStatus {
+  return isReplay(room) ? 'reveal' : room.status;
+}
+
 // When the last player answered the current question, or null while some still haven't.
 function allAnsweredAt(room: Room): number | null {
   const question = room.questions[room.currentQuestionIndex];
@@ -679,7 +679,6 @@ const STATUS_OF: Record<SlideKind, RoomStatus> = {
   act: 'category',
   image: 'story',
   question: 'intro',
-  results: 'reveal',
   final: 'ended',
 };
 const ROUTE_MAX_STEPS = 20;

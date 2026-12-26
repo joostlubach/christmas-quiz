@@ -61,6 +61,10 @@ host:
 
   question:
     answered: "answered"
+    # On a question that was answered before. Restarting wipes its answers.
+    restart: "🔄 Restart question"
+    confirmRestart: "Restart this question? Everyone's answers and points for it are lost."
+    toResults: "The right answer ▶"
     # Shown under the question while players answer, per question type.
     multi_select: "Select all that apply -- more than one answer may be correct!"
     price_map: "Drag each price to the right hotel on your phone!"
@@ -111,12 +115,14 @@ host:
   jump:
     label: "Go to slide (1–{total})"
     go: "Go"
-    resume: "▶️ Resume"
-    newRoom: "🆕 New room"
-    confirmNewRoom: "A game is in progress. Start over in a new room? Everyone will have to join again."
+    # Ends the question that's being answered.
+    timeUp: "⏰ Time's up!"
+    # Starts over in a new room.
+    reset: "🧹 Reset"
+    confirmReset: "Reset the game? All answers and points are lost, and everyone has to join again."
+    close: "Close"
     finale: "🏆 Final standings"
     # On the slides' miniatures, and the heading after the last act.
-    results: "Answer {number}"
     credits: "🎬 Credits"
     ending: "Finale"
 

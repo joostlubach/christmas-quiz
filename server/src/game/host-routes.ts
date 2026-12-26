@@ -42,6 +42,11 @@ export function HostRoutes(gameToken: symbol) {
       return this.game.advance(token, from);
     }
 
+    @Post('restart')
+    restartQuestion(@Query('token') token: string) {
+      return this.game.restartQuestion(token);
+    }
+
     @Post('goto')
     goTo(@Query('token') token: string, @Query('index', ParseIntPipe) index: number) {
       return this.game.goTo(token, index);
@@ -50,16 +55,6 @@ export function HostRoutes(gameToken: symbol) {
     @Post('step')
     step(@Query('token') token: string, @Query('by', ParseIntPipe) by: number) {
       return this.game.step(token, by < 0 ? -1 : 1);
-    }
-
-    @Post('resume')
-    resume(@Query('token') token: string) {
-      return this.game.resume(token);
-    }
-
-    @Post('finish')
-    finish(@Query('token') token: string) {
-      return this.game.finish(token);
     }
   }
   return Routes;

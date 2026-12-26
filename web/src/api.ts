@@ -183,19 +183,14 @@ function hostApi(base: '/room') {
       return request<void>(`${base}/goto?token=${encodeURIComponent(token)}&index=${index}`, { method: 'POST' });
     },
 
-    // A slide back or forward, skipping questions that were already answered.
+    // Wipes the current question's answers, and opens it again.
+    restartQuestion(token: string) {
+      return request<void>(`${base}/restart?token=${encodeURIComponent(token)}`, { method: 'POST' });
+    },
+
+    // A slide back or forward; back goes to a question's title first.
     step(token: string, by: 1 | -1) {
       return request<void>(`${base}/step?token=${encodeURIComponent(token)}&by=${by}`, { method: 'POST' });
-    },
-
-    // Back to the first question nobody has answered yet.
-    resume(token: string) {
-      return request<void>(`${base}/resume?token=${encodeURIComponent(token)}`, { method: 'POST' });
-    },
-
-    // To the final standings.
-    finish(token: string) {
-      return request<void>(`${base}/finish?token=${encodeURIComponent(token)}`, { method: 'POST' });
     },
   };
 }

@@ -20,16 +20,6 @@ export function SlideMini({ card }: { card: DeckCard }) {
           </span>
         </>
       );
-    case 'results':
-      return (
-        <>
-          <small>{t('host.jump.results', { number: card.question + 1 })}</small>
-          <b>{card.title}</b>
-          <span className="slide-mini-text">
-            <QuestionText text={card.text ?? ''} />
-          </span>
-        </>
-      );
     case 'final':
       return <b>{t('host.jump.finale')}</b>;
   }

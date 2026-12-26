@@ -9,7 +9,7 @@ export function HostFinal({ view, onNext }: { view: HostRoomView; onNext: () => 
   return (
     <div className="page">
       <QuizTitle />
-      <p className="subtitle">{t('host.final.subtitle')}</p>
+      <p className="subtitle label">{t('host.final.subtitle')}</p>
       <Podium top={view.leaderboard.slice(0, 3)} />
       <ol className="leaderboard-list">
         {view.leaderboard.slice(3, 10).map((p, i) => (

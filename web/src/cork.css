@@ -77,13 +77,20 @@ body::before {
 
 .page > .subtitle {
   padding: 8px 18px;
-  font-family: var(--font-title);
+}
+
+/* Prompts; `label` marks the ones that are facts and headings, such as tallies. */
+.page > .subtitle:not(.label) {
+  font-family: var(--font-serif);
   font-style: italic;
+}
+
+.subtitle.label {
+  font-weight: 600;
 }
 
 .story-caption {
   padding: 8px 24px;
-  font-family: var(--font-title);
   transform: rotate(-0.6deg);
 }
 

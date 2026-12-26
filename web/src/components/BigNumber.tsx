@@ -7,7 +7,7 @@ export function BigNumber({ value, correct }: { value: number; correct?: number 
       <div className="countdown" style={{ borderRadius: 16, width: 'auto', height: 'auto', padding: '12px 28px' }}>
         {value}
       </div>
-      {correct !== undefined && <p className="subtitle">{t('host.reveal.correctWas', { answer: correct })}</p>}
+      {correct !== undefined && <p className="subtitle label">{t('host.reveal.correctWas', { answer: correct })}</p>}
     </>
   );
 }

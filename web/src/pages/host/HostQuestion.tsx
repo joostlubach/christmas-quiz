@@ -12,11 +12,28 @@ import { topFiveHeader } from './topFiveHeader';
 
 // Answering is open; the server moves on to the reveal once time is up or everyone has answered.
 // No tallies here: they'd give slower players hints.
-export function HostQuestion({ view }: { view: HostRoomView }) {
+// A question that was answered before has no clock: it's closed until the host restarts it.
+export function HostQuestion({
+  view,
+  onRestart,
+  onNext,
+}: {
+  view: HostRoomView;
+  onRestart: () => void;
+  onNext: () => void;
+}) {
   const question = view.question!;
+  const closed = view.questionStartedAt === null;
 
   return (
     <div className="page">
+      {closed && (
+        <div className="question-restart">
+          <button className="btn btn-gold" onClick={onRestart}>
+            {t('host.question.restart')}
+          </button>
+        </div>
+      )}
       <div className="hint">
         {question.type === 'top_five'
           ? topFiveHeader(view, question)
@@ -113,6 +130,11 @@ export function HostQuestion({ view }: { view: HostRoomView }) {
           </div>
         </>
       ) : null}
+      {closed && (
+        <button className="btn btn-primary btn-lg" onClick={onNext}>
+          {t('host.question.toResults')}
+        </button>
+      )}
     </div>
   );
 }

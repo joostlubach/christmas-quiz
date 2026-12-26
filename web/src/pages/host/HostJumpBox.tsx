@@ -4,28 +4,23 @@ import { DeckCard } from '../../types';
 import { SlidePicker } from './SlidePicker';
 
 // The Go To box: jump to a slide by typing its 1-based number or pressing its
-// miniature, resume at the first unanswered question, start a new room, or
-// skip to the final standings.
+// miniature, call time on the question being answered, or reset the game.
 export function HostJumpBox({
   totalSlides,
   current,
-  inProgress,
   loadDeck,
   onJump,
-  onNewRoom,
-  onResume,
-  onFinish,
+  onTimeUp,
+  onReset,
   onClose,
 }: {
   totalSlides: number;
   current: number;
-  // Starting a new room then asks for confirmation first.
-  inProgress: boolean;
   loadDeck: () => Promise<DeckCard[]>;
   onJump: (index: number) => void;
-  onNewRoom: () => void;
-  onResume: () => void;
-  onFinish: () => void;
+  // Only while a question is being answered.
+  onTimeUp?: () => void;
+  onReset: () => void;
   onClose: () => void;
 }) {
   const [value, setValue] = useState('');
@@ -39,19 +34,14 @@ export function HostJumpBox({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const then = (action: () => void) => () => {
-    action();
+  const jump = (index: number) => {
+    onJump(index);
     onClose();
   };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (valid) then(() => onJump(number - 1))();
-  };
-
-  const newRoom = () => {
-    if (inProgress && !window.confirm(t('host.jump.confirmNewRoom'))) return;
-    then(onNewRoom)();
+    if (valid) jump(number - 1);
   };
 
   return (
@@ -82,24 +72,31 @@ export function HostJumpBox({
           <button className="btn btn-primary" disabled={!valid}>
             {t('host.jump.go')}
           </button>
-          <div className="jump-box-actions">
-            <button type="button" className="btn" onClick={then(onResume)}>
-              {t('host.jump.resume')}
+          {onTimeUp && (
+            <button
+              type="button"
+              className="btn btn-gold"
+              onClick={() => {
+                onTimeUp();
+                onClose();
+              }}
+            >
+              {t('host.jump.timeUp')}
             </button>
-            <button type="button" className="btn" onClick={newRoom}>
-              {t('host.jump.newRoom')}
-            </button>
-            <button type="button" className="btn" onClick={then(onFinish)}>
-              {t('host.jump.finale')}
-            </button>
-          </div>
+          )}
+          <button type="button" className="btn jump-box-reset" onClick={onReset}>
+            {t('host.jump.reset')}
+          </button>
+          <button type="button" className="jump-box-close" aria-label={t('host.jump.close')} onClick={onClose}>
+            ✕
+          </button>
         </div>
         {error && <p className="error-text">{error}</p>}
         <SlidePicker
           cards={cards}
           current={current}
           target={valid ? number - 1 : null}
-          onPick={(index) => then(() => onJump(index))()}
+          onPick={jump}
         />
       </form>
     </div>
