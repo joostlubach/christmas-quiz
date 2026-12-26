@@ -1,5 +1,6 @@
 import { PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from 'react';
 import { formatPrice } from '../priceMap';
+import { BoardTray, TRAY_SCROLL_ZONE } from './BoardTray';
 import { useCountdown } from './Countdown';
 import { PriceMap, PriceMapPin } from './PriceMap';
 import { t } from '../texts';
@@ -78,7 +79,7 @@ export function PriceMapBoard({
     let frame = requestAnimationFrame(function autoScroll() {
       const { y } = pointerRef.current;
       if (y < EDGE_ZONE) window.scrollBy(0, -SCROLL_SPEED);
-      else if (y > window.innerHeight - EDGE_ZONE) window.scrollBy(0, SCROLL_SPEED);
+      else if (y > window.innerHeight - TRAY_SCROLL_ZONE) window.scrollBy(0, SCROLL_SPEED);
       frame = requestAnimationFrame(autoScroll);
     });
     window.addEventListener('pointermove', onMove);
@@ -96,7 +97,7 @@ export function PriceMapBoard({
   const tray = prices.map((_, i) => i).filter((i) => !assignment.includes(i));
 
   return (
-    <div className="travel-board">
+    <div className="travel-board tray-board">
       <PriceMap
         mapUrl={mapUrl}
         aspectRatio={aspectRatio}
@@ -106,24 +107,28 @@ export function PriceMapBoard({
         onPricePointerDown={submitted ? undefined : (h, e) => startDrag(assignment[h]!, h, e)}
       />
 
-      <div className="price-tray" data-price-tray>
-        {tray.length === 0 && <span className="hint">{t('boards.priceMap.allPlaced')}</span>}
-        {tray.map((i) => (
-          <div
-            key={i}
-            className={`price-bubble draggable ${drag?.price === i ? 'dragging' : ''}`}
-            onPointerDown={submitted ? undefined : (e) => startDrag(i, null, e)}
-          >
-            {formatPrice(prices[i])}
-          </div>
-        ))}
-      </div>
-
-      {!submitted && (
-        <button className="btn btn-primary btn-lg" onClick={submit}>
-          {t('boards.priceMap.done')}
-        </button>
-      )}
+      <BoardTray
+        actions={
+          !submitted && (
+            <button className="btn btn-primary" onClick={submit}>
+              {t('boards.priceMap.done')}
+            </button>
+          )
+        }
+      >
+        <div className="price-tray" data-price-tray>
+          {tray.length === 0 && <span className="hint">{t('boards.priceMap.allPlaced')}</span>}
+          {tray.map((i) => (
+            <div
+              key={i}
+              className={`price-bubble draggable ${drag?.price === i ? 'dragging' : ''}`}
+              onPointerDown={submitted ? undefined : (e) => startDrag(i, null, e)}
+            >
+              {formatPrice(prices[i])}
+            </div>
+          ))}
+        </div>
+      </BoardTray>
 
       {drag && (
         <div className="price-bubble price-drag-ghost" style={{ left: drag.x, top: drag.y }}>

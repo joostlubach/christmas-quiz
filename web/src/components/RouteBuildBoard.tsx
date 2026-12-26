@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { BoardTray } from './BoardTray';
 import { useCountdown } from './Countdown';
 import { t } from '../texts';
 import { RouteStepIcon } from './RouteStepIcon';
@@ -34,13 +35,16 @@ export function RouteBuildBoard({
   };
   useCountdown(startedAt, timeLimitSec, submit);
 
+  const lastStep = route.at(-1);
+  const arrived = lastStep !== undefined && ARRIVAL.test(steps[lastStep.step]);
+
   const add = (step: number) => {
     if (submitted || route.length >= MAX_STEPS) return;
     setRoute([...route, { id: nextId.current++, step }]);
   };
 
   return (
-    <div className="route-board">
+    <div className="route-board tray-board">
       <p className="hint">{t('boards.routeBuild.hint')}</p>
       <div className="route-steps">
         {steps.map((step, i) => (
@@ -51,28 +55,35 @@ export function RouteBuildBoard({
         ))}
       </div>
 
-      <div className="route-tray">
+      <BoardTray
+        actions={
+          !submitted && (
+            <>
+              <button className="btn" disabled={route.length === 0} onClick={() => setRoute(route.slice(0, -1))}>
+                {t('boards.routeBuild.undo')}
+              </button>
+              <button className="btn" disabled={route.length === 0} onClick={() => setRoute([])}>
+                {t('boards.routeBuild.clear')}
+              </button>
+              <button className="btn btn-primary" disabled={!arrived} onClick={submit}>
+                {t('boards.routeBuild.done')}
+              </button>
+            </>
+          )
+        }
+      >
         {route.length === 0 ? (
           <p className="route-tray-empty">{t('boards.routeBuild.empty')}</p>
         ) : (
           <RouteTray steps={steps} route={route} locked={submitted} onChange={setRoute} />
         )}
-        {!submitted && (
-          <div className="route-tray-actions">
-            <button className="btn" disabled={route.length === 0} onClick={() => setRoute(route.slice(0, -1))}>
-              {t('boards.routeBuild.undo')}
-            </button>
-            <button className="btn" disabled={route.length === 0} onClick={() => setRoute([])}>
-              {t('boards.routeBuild.clear')}
-            </button>
-            <button className="btn btn-primary" disabled={route.length === 0} onClick={submit}>
-              {t('boards.routeBuild.done')}
-            </button>
-          </div>
+        {!submitted && route.length > 0 && !arrived && (
+          <p className="route-tray-unfinished">{t('boards.routeBuild.unfinished')}</p>
         )}
-      </div>
+      </BoardTray>
     </div>
   );
 }
 
 const MAX_STEPS = 20;
+const ARRIVAL = /^it's on your (left|right)$/i;

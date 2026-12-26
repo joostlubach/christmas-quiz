@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { BoardTray } from './BoardTray';
 import { useCountdown } from './Countdown';
 import { t } from '../texts';
 
@@ -40,7 +41,7 @@ export function MultiSelectBoard({
   useCountdown(startedAt, timeLimitSec, submit);
 
   return (
-    <div className="multi-select-board">
+    <div className="multi-select-board tray-board">
       <div className="multi-select-list">
         {options.map((text, i) => (
           <button
@@ -56,11 +57,13 @@ export function MultiSelectBoard({
       </div>
 
       {!submitted && (
-        <>
-          <button className="btn btn-primary btn-lg" onClick={submit}>
-            {t('boards.multiSelect.done')}
-          </button>
-        </>
+        <BoardTray
+          actions={
+            <button className="btn btn-primary" onClick={submit}>
+              {t('boards.multiSelect.done')}
+            </button>
+          }
+        />
       )}
     </div>
   );

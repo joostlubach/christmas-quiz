@@ -1,0 +1,55 @@
+/* The tray sticks to the bottom of the screen, so the board fills the page. */
+html .page:has(> .tray-board) {
+  justify-content: flex-start;
+  padding-bottom: 0;
+  /* The tray is 100vw, which includes any scrollbar. */
+  overflow-x: clip;
+}
+
+.page > .tray-board {
+  flex: 1;
+}
+
+.board-tray {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  align-self: center;
+  width: 100vw;
+  margin-top: auto;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  box-shadow: 0 -4px 12px rgba(20, 10, 0, 0.4);
+}
+
+.board-tray.inline {
+  position: static;
+  width: 100%;
+  padding: 0;
+  margin-top: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.board-tray-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.board-tray-actions .btn {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.board-tray-actions .btn:only-child {
+  flex: 1;
+  max-width: 360px;
+  font-size: 1.15rem;
+}

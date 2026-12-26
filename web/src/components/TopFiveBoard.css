@@ -33,10 +33,3 @@
   top: -4px;
   right: -4px;
 }
-
-/* Once it works, in reach without scrolling past everyone. */
-.top-five-board > .btn:not(:disabled) {
-  position: sticky;
-  bottom: 12px;
-  z-index: 2;
-}

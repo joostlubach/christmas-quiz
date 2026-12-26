@@ -1,6 +1,7 @@
 import { PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from 'react';
 import { familyOf, motherOf, NO_TIE, tie } from '../familyTree';
 import { Cord, cordPath } from './Cord';
+import { BoardTray, TRAY_SCROLL_ZONE } from './BoardTray';
 import { useCountdown } from './Countdown';
 import { FamilyTree } from './FamilyTree';
 import { t } from '../texts';
@@ -75,7 +76,7 @@ export function FamilyTreeBoard({
     let frame = requestAnimationFrame(function autoScroll() {
       const { y } = pointerRef.current;
       if (y < EDGE_ZONE) window.scrollBy(0, -SCROLL_SPEED);
-      else if (y > window.innerHeight - EDGE_ZONE) window.scrollBy(0, SCROLL_SPEED);
+      else if (y > window.innerHeight - TRAY_SCROLL_ZONE) window.scrollBy(0, SCROLL_SPEED);
       frame = requestAnimationFrame(autoScroll);
     });
     window.addEventListener('pointermove', onMove);
@@ -96,7 +97,7 @@ export function FamilyTreeBoard({
     drag?.kind === 'cord' ? document.querySelector(`[data-cord-end="${drag.baby}"]`)?.getBoundingClientRect() : null;
 
   return (
-    <div className="family-board">
+    <div className="family-board tray-board">
       <div className="baby-tray" data-baby-tray>
         {tray.length === 0 && <span className="hint">{t(loose ? 'boards.familyTree.cords' : 'boards.familyTree.allDone')}</span>}
         {tray.map((b) => (
@@ -120,9 +121,13 @@ export function FamilyTreeBoard({
       />
 
       {!submitted && (
-        <button className="btn btn-primary btn-lg" onClick={submit}>
-          {t('boards.familyTree.done')}
-        </button>
+        <BoardTray
+          actions={
+            <button className="btn btn-primary" onClick={submit}>
+              {t('boards.familyTree.done')}
+            </button>
+          }
+        />
       )}
 
       {drag?.kind === 'baby' && (

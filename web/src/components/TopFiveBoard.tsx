@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { avatarSrc } from '../avatar';
 import { Candidate } from '../types';
 import { t } from '../texts';
+import { BoardTray } from './BoardTray';
 import { useCountdown } from './Countdown';
 import './TopFiveBoard.css';
 
@@ -42,7 +43,7 @@ export function TopFiveBoard({
   const byName = candidates.map((_, i) => i).sort((a, b) => candidates[a].name.localeCompare(candidates[b].name));
 
   return (
-    <div className="top-five-board">
+    <div className="top-five-board tray-board">
       <p className="hint">{t('boards.topFive.hint')}</p>
       <div className="top-five-grid">
         {byName.map((i) => {
@@ -62,9 +63,13 @@ export function TopFiveBoard({
         })}
       </div>
       {!submitted && (
-        <button className="btn btn-primary btn-lg" disabled={picks.length < size} onClick={submit}>
-          {t('boards.topFive.done')}
-        </button>
+        <BoardTray
+          actions={
+            <button className="btn btn-primary" disabled={picks.length < size} onClick={submit}>
+              {t('boards.topFive.done')}
+            </button>
+          }
+        />
       )}
     </div>
   );

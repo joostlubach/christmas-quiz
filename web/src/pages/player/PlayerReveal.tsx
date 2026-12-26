@@ -1,11 +1,10 @@
 import { useEffect } from 'react';
 import { HostQuestionView, PlayerRoomView } from '../../types';
-import { AnswerBody } from '../../components/AnswerBody';
-import { RightAnswer } from '../../components/RightAnswer';
+import { OwnAnswer } from '../../components/OwnAnswer';
 import { t } from '../../texts';
 
-// A question's results for one player: whether they got it, their points,
-// their answer and the right one.
+// A question's results for one player: whether they got it, their points
+// and their answer. The right one is on the big screen.
 export function PlayerReveal({ view, question }: { view: PlayerRoomView; question: HostQuestionView }) {
   const answer = view.lastResult;
   const verdict = verdictOf(view);
@@ -24,13 +23,7 @@ export function PlayerReveal({ view, question }: { view: PlayerRoomView; questio
       {answer && (
         <>
           <h2 className="hint">{t('player.reveal.yourAnswer')}</h2>
-          <AnswerBody question={question} answer={answer} />
-        </>
-      )}
-      {(!answer || (verdict !== 'correct' && !SHOWS_RIGHT_ANSWER.includes(question.type))) && (
-        <>
-          <h2 className="hint">{t('player.reveal.rightAnswer')}</h2>
-          <RightAnswer question={question} />
+          <OwnAnswer question={question} answer={answer} />
         </>
       )}
     </div>
@@ -44,11 +37,3 @@ function verdictOf({ lastResult }: PlayerRoomView): Verdict {
   if (lastResult.correct) return 'correct';
   return lastResult.pointsAwarded > 0 ? 'almost' : 'wrong';
 }
-
-// Types where AnswerBody already shows the right answer along with the player's.
-const SHOWS_RIGHT_ANSWER: HostQuestionView['type'][] = [
-  'multiple_choice',
-  'multi_select',
-  'price_map',
-  'number_guess',
-];

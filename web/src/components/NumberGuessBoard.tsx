@@ -1,4 +1,5 @@
 import { FormEvent, useRef, useState } from 'react';
+import { BoardTray } from './BoardTray';
 import { useCountdown } from './Countdown';
 import { t } from '../texts';
 
@@ -33,7 +34,7 @@ export function NumberGuessBoard({
   };
 
   return (
-    <form className="open-answer" onSubmit={handleSubmit}>
+    <form className="open-answer tray-board" onSubmit={handleSubmit}>
       <input
         className="number-guess-input"
         type="text"
@@ -46,9 +47,13 @@ export function NumberGuessBoard({
         disabled={submitted}
         onChange={(e) => setText(e.target.value.replace(/\D/g, ''))}
       />
-      <button className="btn btn-primary btn-lg" disabled={submitted || parseGuess(text) === null}>
-        {t('boards.numberGuess.done')}
-      </button>
+      <BoardTray
+        actions={
+          <button className="btn btn-primary" disabled={submitted || parseGuess(text) === null}>
+            {t('boards.numberGuess.done')}
+          </button>
+        }
+      />
     </form>
   );
 }

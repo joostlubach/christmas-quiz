@@ -1,4 +1,5 @@
 import { PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from 'react';
+import { BoardTray } from './BoardTray';
 import { useCountdown } from './Countdown';
 import { t } from '../texts';
 
@@ -84,7 +85,7 @@ export function CoffinBoard({
   );
 
   return (
-    <div className="coffin-board">
+    <div className="coffin-board tray-board">
       <p className="hint">{t('boards.coffin.hint')}</p>
       <div className="coffin-pile">{options.map((_, i) => i).filter((i) => !buried.includes(i)).map(chip)}</div>
       <div className={`coffin ${submitted ? 'closed' : ''} ${drag?.over ? 'hover' : ''}`} data-coffin>
@@ -104,9 +105,13 @@ export function CoffinBoard({
       </div>
 
       {!submitted && (
-        <button className="btn btn-primary btn-lg" onClick={submit}>
-          {t('boards.coffin.done')}
-        </button>
+        <BoardTray
+          actions={
+            <button className="btn btn-primary" onClick={submit}>
+              {t('boards.coffin.done')}
+            </button>
+          }
+        />
       )}
 
       {drag?.moved && (

@@ -163,7 +163,8 @@ player:
     points: "+{points} points"
     noPoints: "No points"
     yourAnswer: "Your answer"
-    rightAnswer: "The right answer"
+    # Locked in, or ran out of time, without picking anything.
+    nothing: "You didn't pick anything!"
 
   # The minigame's results.
   topFive:
@@ -190,6 +191,7 @@ boards:
   routeBuild:
     hint: "Tap the steps in order, as often as you need. Drag to reorder, tap to remove."
     empty: "Your route is still empty"
+    unfinished: "End with \"It's on your left\" or \"It's on your right\" to lock in"
     undo: "↩️ Undo"
     clear: "🗑️ Clear"
     done: "🚲 Lock in the route"

@@ -1,4 +1,5 @@
 import { PointerEvent as ReactPointerEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { BoardTray, TRAY_SCROLL_ZONE } from './BoardTray';
 import { useCountdown } from './Countdown';
 import { t } from '../texts';
 
@@ -107,7 +108,7 @@ export function RankOrderBoard({
     // every place can be reached on a small screen.
     let frame = requestAnimationFrame(function autoScroll() {
       const y = pointerYRef.current;
-      const speed = y < EDGE_ZONE ? -SCROLL_SPEED : y > window.innerHeight - EDGE_ZONE ? SCROLL_SPEED : 0;
+      const speed = y < EDGE_ZONE ? -SCROLL_SPEED : y > window.innerHeight - TRAY_SCROLL_ZONE ? SCROLL_SPEED : 0;
       if (speed) {
         window.scrollBy(0, speed);
         follow();
@@ -127,7 +128,7 @@ export function RankOrderBoard({
   }, [drag?.item]);
 
   return (
-    <div className="multi-select-board rank-order-board">
+    <div className="multi-select-board rank-order-board tray-board">
       <div className="hint">{t('boards.rankOrder.top', { label: topLabel })}</div>
       <div className="multi-select-list rank-order-list" ref={listRef}>
         {order.map((item, place) => {
@@ -150,9 +151,13 @@ export function RankOrderBoard({
       <div className="hint">{t('boards.rankOrder.bottom', { label: bottomLabel, place: options.length })}</div>
 
       {!submitted && (
-        <button className="btn btn-primary btn-lg" onClick={submit}>
-          {t('boards.rankOrder.done')}
-        </button>
+        <BoardTray
+          actions={
+            <button className="btn btn-primary" onClick={submit}>
+              {t('boards.rankOrder.done')}
+            </button>
+          }
+        />
       )}
     </div>
   );
