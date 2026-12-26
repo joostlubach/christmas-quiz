@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 
 // Takes the first press of Space for itself, so that only the next one advances the game.
-export function useFirstSpace(onPress: () => void) {
-  const latest = useRef(onPress);
-  latest.current = onPress;
+// Until `ready`, Space does nothing at all.
+export function useFirstSpace(ready: boolean, onPress: () => void) {
+  const latest = useRef({ ready, onPress });
+  latest.current = { ready, onPress };
 
   useEffect(() => {
     let pressed = false;
@@ -13,9 +14,9 @@ export function useFirstSpace(onPress: () => void) {
       if (pressed && !e.repeat) return;
       e.preventDefault();
       e.stopPropagation();
-      if (pressed || e.repeat) return;
+      if (pressed || e.repeat || !latest.current.ready) return;
       pressed = true;
-      latest.current();
+      latest.current.onPress();
     };
     // Capturing, to come before the host page's own handler.
     window.addEventListener('keydown', onKey, true);

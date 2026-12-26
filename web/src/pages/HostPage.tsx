@@ -40,6 +40,8 @@ const QUIZ_MUSIC_START_VOLUME = 0.45;
 // An act ends in silence; the next one's title brings the music back.
 const ACT_FADE_OUT_MS = 6_000;
 const ACT_FADE_IN_MS = 3_000;
+// By then the screen should have followed; if not, Space works again.
+const ADVANCE_TIMEOUT_MS = 3_000;
 // The screens that belong to the current question's category (for its backdrop).
 const IN_CATEGORY: string[] = ['category', 'story', 'intro', 'question', 'reveal'];
 
@@ -171,7 +173,22 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     if (session && window.confirm(t('host.question.confirmRestart'))) host.restartQuestion(session.hostToken);
   };
   const start = () => session && host.startGame(session.hostToken);
-  const advance = () => session && view && host.advance(session.hostToken, view.status);
+  // The screen follows a moment after the press. Until then, another press would
+  // skip the slide that's on its way.
+  const advancingFrom = useRef<string | null>(null);
+  const screen = view ? `${view.deckIndex} ${view.status}` : null;
+  useEffect(() => {
+    advancingFrom.current = null;
+  }, [screen]);
+  const advance = () => {
+    if (!session || !view || advancingFrom.current === screen) return;
+    advancingFrom.current = screen;
+    const release = () => {
+      if (advancingFrom.current === screen) advancingFrom.current = null;
+    };
+    window.setTimeout(release, ADVANCE_TIMEOUT_MS);
+    return host.advance(session.hostToken, view.status).catch(release);
+  };
 
   // Not while people are answering, so a stray press can't cut everyone off.
   const onSpace = useRef<() => void>(() => {});
