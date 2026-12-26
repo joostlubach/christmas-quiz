@@ -129,6 +129,7 @@ export function PlayerQuestion({
           // A fresh one for each round.
           key={question.id}
           playerCount={view.playerCount}
+          extraNo={question.extraNo}
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
           onSubmit={onAnswer}

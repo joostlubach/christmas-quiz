@@ -20,7 +20,7 @@ export function StopClockReveal({ targetSec, guesses }: { targetSec: number; gue
           <div className="pin-map-rankings stop-clock-names">
             {best.map((g, i) => (
               <span key={g.playerId}>
-                {['🥇', '🥈', '🥉'][i] ?? '🚲'} {g.name}: {formatSeconds(g.value)}
+                {['🥇', '🥈', '🥉'][i] ?? `${i + 1}.`} {g.name}: {formatSeconds(g.value)}
               </span>
             ))}
           </div>
@@ -32,7 +32,7 @@ export function StopClockReveal({ targetSec, guesses }: { targetSec: number; gue
           <div className="pin-map-rankings stop-clock-names">
             {[...late].sort((a, b) => a.value - b.value).map((g) => (
               <span key={g.playerId}>
-                💸 {g.name}: {formatSeconds(g.value)}
+                {g.name}: {formatSeconds(g.value)}
               </span>
             ))}
           </div>

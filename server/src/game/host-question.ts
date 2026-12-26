@@ -136,6 +136,7 @@ export function hostQuestionView(question: Question | null, revealed: boolean): 
         title: question.title,
         text: question.text,
         maxOff: question.maxOff,
+        extraNo: question.extraNo,
         round: question.round,
         rounds: question.rounds,
         timeLimitSec: question.timeLimitSec,

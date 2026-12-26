@@ -36,16 +36,8 @@
   touch-action: none;
 }
 
-.pour-bottle span {
-  transition: transform 0.15s;
-}
-
 .pour-bottle.pouring {
   background: #d9efe0;
-}
-
-.pour-bottle.pouring span {
-  transform: rotate(-60deg);
 }
 
 .pour-bottle:disabled {

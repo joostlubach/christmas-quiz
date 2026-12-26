@@ -8,11 +8,13 @@ import './TabooBoard.css';
 // at how many said yes. When time runs out, a yes or no counts without a guess.
 export function TabooBoard({
   playerCount,
+  extraNo,
   startedAt,
   timeLimitSec,
   onSubmit,
 }: {
   playerCount: number;
+  extraNo?: string;
   startedAt: number | null;
   timeLimitSec: number;
   // 1 for yes or 0 for no, then the guess.
@@ -52,6 +54,11 @@ export function TabooBoard({
           <button className="btn" onClick={() => confess(0)}>
             {t('boards.taboo.no')}
           </button>
+          {extraNo && (
+            <button className="btn" onClick={() => confess(0)}>
+              {extraNo}
+            </button>
+          )}
         </div>
         <p className="hint">{t('boards.taboo.secret')}</p>
       </div>

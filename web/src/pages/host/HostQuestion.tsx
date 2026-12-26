@@ -83,7 +83,7 @@ export function HostQuestion({
           <div className="baby-tray">
             {question.babies.map((name) => (
               <span key={name} className="baby">
-                👶 {name}
+                {name}
               </span>
             ))}
           </div>

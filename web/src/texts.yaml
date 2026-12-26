@@ -193,50 +193,50 @@ player:
 # The answer controls on phones (also used on the /questions page).
 boards:
   multiSelect:
-    done: "✅ Lock in answers"
+    done: "Lock in answers"
   coffin:
     hint: "Drag the dead into the coffin. Wrong? Drag them back out."
     lid: "R.I.P."
-    done: "⚰️ Close the coffin"
+    done: "Close the coffin"
   numberGuess:
     placeholder: "Your guess..."
-    done: "✅ Send"
+    done: "Send"
   routeBuild:
     hint: "Tap the steps in order, as often as you need. Drag to reorder, tap to remove."
     empty: "Your route is still empty"
     unfinished: "End with \"It's on your left\" or \"It's on your right\" to lock in"
     tooManyArrivals: "You can only arrive once: keep one \"It's on your left\" or \"It's on your right\""
     undo: "↩️ Undo"
-    clear: "🗑️ Clear"
-    done: "🚲 Lock in the route"
+    clear: "Clear"
+    done: "Lock in the route"
   familyTree:
     cords: "Now drag each cord (the pink dot) to the birth parent"
     allDone: "Every baby has a family"
-    done: "✂️ Cut the cord"
+    done: "Cut the cord"
   stopClock:
-    start: "🔒 Park my bike"
+    start: "Park my bike"
     soon: "Keep counting, it goes dark soon..."
     stop: "Tap to get your bike out"
     stopped: "You got your bike out!"
   pour:
-    done: "🍸 Serve it"
-    full: "🍸 It's full. Serve it!"
+    done: "Serve it"
+    full: "It's full. Serve it!"
   taboo:
-    "yes": "Yes 😈"
-    "no": "No 😇"
-    secret: "🤫 Nobody will see your answer"
+    "yes": "Yes"
+    "no": "No"
+    secret: "Nobody will see your answer"
     guess: "How many of the {total} of us said yes?"
-    done: "✅ Send my guess"
+    done: "Send my guess"
   priceMap:
     allPlaced: "Every price is on the map"
-    done: "🏨 Book it"
+    done: "Book it"
   topFive:
     hint: "Tap your top 5, best one first. Drag to reorder, tap to remove."
-    done: "✅ Lock in my top 5"
+    done: "Lock in my top 5"
   rankOrder:
     top: "Drag them into order. 1 = {label}"
     bottom: "{place} = {label}"
-    done: "✅ Lock in the order"
+    done: "Lock in the order"
 
 # Soundboard: `label` is the button on phones, `callout` the speech bubble on the big screen.
 reactions:

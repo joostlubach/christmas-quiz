@@ -106,7 +106,7 @@ export function FamilyTreeBoard({
             className={`baby draggable ${drag?.baby === b ? 'dragging' : ''}`}
             onPointerDown={submitted ? undefined : (e) => startDrag('baby', b, e)}
           >
-            👶 {babies[b]}
+            {babies[b]}
           </div>
         ))}
       </div>
@@ -132,7 +132,7 @@ export function FamilyTreeBoard({
 
       {drag?.kind === 'baby' && (
         <div className="baby baby-drag-ghost" style={{ left: drag.x, top: drag.y }}>
-          👶 {babies[drag.baby]}
+          {babies[drag.baby]}
         </div>
       )}
       {drag && cordEnd && (

@@ -82,6 +82,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     round,
     rounds: 3,
     maxOff: 5,
+    ...(round === 3 ? { extraNo: 'Ik ben Loes' } : {}),
     timeLimitSec: 30,
     points: 500,
   })),
@@ -214,7 +215,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     ...texts('queenOrCheese'),
     ...story('queenOrCheese'),
     category: 'act3',
-    sides: ['👑 Queen', '🧀 Cheese'],
+    sides: ['Queen', 'Cheese'],
     cards: [
       { name: 'Ginger Johnson', side: 0 },
       { name: 'Stinking Bishop', side: 1 },

@@ -543,6 +543,8 @@ export interface TabooView {
   title: string;
   text: string;
   maxOff: number;
+  // An extra answer next to yes and no, which counts as no.
+  extraNo?: string;
   round: number;
   rounds: number;
   timeLimitSec: number;

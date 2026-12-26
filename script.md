@@ -146,11 +146,12 @@ They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary
 
 > **❓ Question: Taboo**
 >
-> Have you ever faked an orgasm to get home earlier?
+> Have you ever been paid for sex?
 >
-> **Short:** Have you ever faked an orgasm to get home earlier?
+> **Short:** Have you ever been paid for sex?
 >
 > **Question type:** Taboo (answer yes or no in secret, then guess how many said yes)  
+> **Quirk:** This question has an extra answer: "Ik ben Loes" (which counts as no)
 > **Scoring:** 500 if spot on, then -100 for every one off  
 > **Time limit:** 30 seconds
 
@@ -177,7 +178,7 @@ Next to Joey, a drag queen suddenly emerged.
 
 She had a faint golden glow, and smelled of myrrh and frankincense. "Hey there handsome, my name is Penelope the Wise, but you may call me Penny Wise. I'm from East." Joey was confused. "East what?". "Just East. You know: Tropical Museum, Brave Market, Indonesian Neighborhood, Water Grave's Lake. East!"
 
-> **❓ Question: East**
+> **❓ Question: What is Penny's postal code**
 >
 > What is Penny's postal code?
 >

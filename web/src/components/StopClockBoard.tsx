@@ -54,7 +54,6 @@ export function StopClockBoard({
 
   return (
     <div className="stop-clock">
-      <div className="stop-clock-bike">🚲</div>
       {phase === 'idle' ? (
         <button className="btn btn-primary stop-clock-start" onClick={start}>
           {t('boards.stopClock.start')}

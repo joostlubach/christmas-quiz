@@ -52,8 +52,8 @@ taboo2:
 
 taboo3:
   title: Taboo
-  host: Have you ever faked an orgasm to get home earlier?
-  player: Have you ever faked an orgasm to get home earlier?
+  host: Have you ever been paid for sex?
+  player: Have you ever been paid for sex?
 
 dragRace:
   title: "'T is the seasons"
@@ -61,7 +61,7 @@ dragRace:
   player: How many seasons of Drag Race have there been? All international and All Stars seasons count, Untucked doesn't.
 
 postalCode:
-  title: East
+  title: What is Penny's postal code
   host: What is Penny's postal code?
   player: What is Penny's postal code?
 

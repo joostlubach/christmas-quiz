@@ -192,6 +192,8 @@ export interface SwipeCard {
 export interface TabooQuestion extends QuestionBase {
   type: 'taboo';
   maxOff: number;
+  // An extra answer next to yes and no, which counts as no.
+  extraNo?: string;
   // Which one it is, out of how many in a row.
   round: number;
   rounds: number;

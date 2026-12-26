@@ -94,7 +94,7 @@ export function FamilyTree({
                       })
                     }
                   />
-                  👶 {name}
+                  {name}
                   {notes && <span className="baby-note">{notes[b]}</span>}
                 </div>
               ),

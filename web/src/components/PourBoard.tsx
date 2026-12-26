@@ -79,7 +79,6 @@ export function PourBoard({
             onPointerDown={() => setPouring(i)}
             onContextMenu={(e) => e.preventDefault()}
           >
-            <span>🍾</span>
             {name}
           </button>
         ))}
