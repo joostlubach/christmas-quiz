@@ -74,16 +74,17 @@ whosWho:
     - /images/hammock.jpg # The hammock, "Simsalabim!", the baby
     - /images/penny-church.jpg # Penny at the bar in Church
     - /images/vondelpark.jpg # Penny races through Vondelpark, Joey barely follows
-    - /images/community.jpg # The community takes Joey in
   after:
-    - /images/water-breaking.jpg # Joey's waters break
+    - /images/vondelpark.jpg # Vondelpark (repeated)
 
 queenOrCheese:
   before:
-    - /images/joey-baby.jpg # Joey & baby Cheeses
+    - /images/water-breaking.jpg # Joey's waters break
     - /images/cheese-platter.jpg # Bas in the doorway: "Cheeses?"
-  after:
-    - /images/cheese-platter.jpg # Cheese platter (repeated)
+
+conundrum1:
+  before:
+    - /images/joey-baby.jpg # Joey & baby Cheeses
 
 # After the last conundrum of the minigame.
 conundrum3:

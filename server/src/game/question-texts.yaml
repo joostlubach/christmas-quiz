@@ -32,11 +32,8 @@ bikeTimer:
   player: Get your bike out as close to 24 seconds as you can. Too late? No points!
 
 cosmopolitan:
-  title: Not beer
-  host: |-
-    The bears wouldn't just hand Joey a cosmopolitan. They'd teach him how to make one.
-
-    On your phone, hold down a bottle to pour. There are four ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass.
+  title: Cosmopolitan
+  host: "On your phone, hold down a bottle to pour. There are four ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass."
   player: Pour the perfect cosmopolitan. Hold a bottle to pour. No undo!
 
 # Everyone answers in secret, then guesses how many said yes.

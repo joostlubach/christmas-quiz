@@ -87,11 +87,9 @@ Arrived at Central Station, they quickly realized their mistake; this was no pla
 
 As they cycled through Spuistraat, Mary noticed a pinkly lit terrace: hey, look "PRIK", she remarked. Joey was offended: "why are you calling me a prick?" The first cracks in their relationship started to appear. 
 
-They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. "Beer!?" a bear said. "Not beer, have a cosmopolitan."
+They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. "Beer!?" a bear said. "Not beer, have a cosmopolitan." Joey said he'd never heard of it. "Then, I'll teach you how to make one," the bear said as he dragged Joey inside.
 
-> **❓ Question: Not beer**
->
-> The bears wouldn't just hand Joey a cosmopolitan. They'd teach him how to make one.
+> **❓ Question: Cosmopolitan**
 >
 > On your phone, hold down a bottle to pour. There are four ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass.
 >
@@ -109,6 +107,8 @@ They decided to sit down. A bunch of bears at a table offered Joey a drink, flat
 > **Time limit:** 45 seconds
 
 It was the best drink Joey'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
+
+----
 
 Dear friends, this is the end of act 1. What will happen to Joey and Mary in Amsterdam? Who will they encounter, and what of the Christmas Miracle? We will continue after the first course.
 
@@ -300,7 +300,7 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 >
 > **Image:** ![Herengracht](web/public/images/herengracht.jpg)
 
-Meanwhile, Mary sat down on a bench at the nearby Herengracht. "Gentleman's Canal" some nerdy meddling local told her it meant without her asking. Joey was nothing like a gentleman to her, she whispered to herself, as she started crying silently. Under her breath, she finally voiced what she had been holding in for 8.5 months: I wish I had never become pregnant at all. I don't want this baby!
+Meanwhile, Mary sat down on a bench at the nearby Herengracht. "Gentleman's Canal" some nerdy local told her it meant without her asking. Joey was nothing like a gentleman to her, she whispered to herself, as she started crying silently. Under her breath, she finally voiced what she had been holding in for 8.5 months: I wish I had never become pregnant at all. I don't want this baby!
 
 Behind her, she heard a voice coming out of a window (Femke Halsema, audio met ondertitels in het Engels op het scherm).
 
@@ -310,9 +310,13 @@ Behind her, she heard a voice coming out of a window (Femke Halsema, audio met o
 
 "...de positie van vrouwen in Amsterd... wacht even hoor, ik hoor iets buiten. Hé hallo jij daar, je huilt een beetje door m'n interview heen. Je man heeft je in de steek gelaten terwijl je zwanger bent? Hoe durft-ie. Het is ook eigenlijk maar ouderwets hè, hoe vrouwen altijd de _burden_ van zwangerschap moeten dragen. Weet je wat? We doen het dit keer eens anders." 
 
-The lady snaps her fingers. (SPACE) "Simsalabim!" Mary, who had not understood a single word of what this crazy lady had been saying to her, felt a strange sensation in her belly. The strain she felt went away, and she realized this lady had granted her her wish. She was free! Free of Joey, free of the imprisonment of bearing a child. With the clarity of having this weight lifted off her shoulders, she turned to the lady and said: "Thank you, thank you", and decided to go back to Manchester forthwith. There would always be another McDonald's assistant manager called Joey or whatever, she decided.
+The lady snaps her fingers. (**&lt;SPACE&gt;**) "Simsalabim!"
 
-And thus we conclude Act 2 of our story. Mary has gone back to Manchester, but what of Joey? And what of the little baby? Where did the little baby go from Mary's belly? We will now fill our own bellies with the main course, and we will finally reach the conclusion of our story afterwards.
+Mary, who had not understood a single word of what this weird lady had been saying to her, felt a strange sensation in her abdomen. The strain she felt, both physical and mental, went away, and she realized this lady had granted her her wish. She was free! Free of Joey, free of the imprisonment of bearing a child. With the clarity of having this weight lifted off her shoulders, she turned to the lady and said: "Thank you, thank you", and decided to go back to Manchester forthwith. There would always be another McDonald's assistant manager called Joey or whatever, she decided.
+
+And thus we conclude Act 2 of our story. Mary has gone back to Manchester, but what of Joey? And what of the little baby? Where did the little baby go?
+
+We will now fill our own bellies with the main course, after which we'll welcome you back for the conclusion of our story.
 
 ## Act 3 - Everything falls into place
 
@@ -352,13 +356,19 @@ Joey felt conflicted - he always had his doubts about Mary, but the prospect of 
 
 Downstairs, he found a small dark cabin with a comfortable hammock, or at least it looked like a hammock. 
 
-As he lay down, Joey heard a faint voice (SPACE). and noticed his belly growing. Instinctively, he knew what had happened. Not the exact details with Fairy Halsema of course, but sort of the general idea that this was his baby.
+As he lay down, Joey heard a faint voice (**&lt;SPACE&gt;**). and noticed his belly growing. Instinctively, he knew what had happened. Not the exact details with Fairy Halsema of course, but sort of the general idea that this was his baby.
 
 > **🖼️ Slide: Penny Wise**
 >
 > **Image:** ![Penny Wise](web/public/images/penny-church.jpg)
 
-As he emerged from the small cabin, he found his friend Penny had arrived. He felt elated, but also worried; how would he raise this child? Penny said: damn honey, I left you alone for 10 minutes, and someone made you pregnant already? What are you gonna do? Hey you know what, I know! Have you ever had a chosen family? I know some great people who'd take you and the little one in.
+As he emerged from the small cabin, he found his friend Penny at the bar. 
+
+"Damn honey, I left you alone for 10 minutes, and someone made you pregnant already? What are you gonna do?", Penny said.
+
+"I'm not sure," Joey answered. He couldn't help but feel worried. "Mary is my cousin, you see? Her aunt & uncle are my parents. So I can't really go home anymore."
+
+Penny stared incredulously at Joey through stern, narrowed eyes. "Well that's just plain wrong. You need a new family. Have you ever tried a chosen family? I know some great people who'd take you and the little one in! I'll bring you to them!"
 
 "Penny indeed seems Wise", Joey thought. 
 
@@ -366,13 +376,7 @@ As he emerged from the small cabin, he found his friend Penny had arrived. He fe
 >
 > **Image:** ![Vondelpark](web/public/images/vondelpark.jpg)
 
-He tried to follow Penny as she pedalled in queer pace through Vondelpark.
-
-> **🖼️ Slide: Community**
->
-> **Image:** ![Community](web/public/images/community.jpg)
-
-Soon they'd arrive at 2e Schinkelstraat. Penny said: "Heya guys, this is Joey. He's preggie and I feel this kid's gonna be an important one. Can we keep him, please please please?"
+He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon they'd arrive at 2e Schinkelstraat. Penny said: "Heya guys, this is Joey. He's preggie and I feel this kid's gonna be an important one. Can we keep him, please please please?"
 
 > **❓ Question: Who's whose**
 >
@@ -392,15 +396,13 @@ Soon they'd arrive at 2e Schinkelstraat. Penny said: "Heya guys, this is Joey. H
 > **Scoring:** 250 per correct family  
 > **Time limit:** 60 seconds
 
+As it happened, everyone was gathered already for a random celebration dinner on December 27th. This had been a tradition, although there was not really anything to celebrate. 
+
 > **🖼️ Slide: Water breaking**
 >
 > **Image:** ![Water breaking](web/public/images/water-breaking.jpg)
 
-As it happened, everyone was gathered already for a random celebration dinner on December 27th. This had been a tradition, although there was not really anything to celebrate. As Joey entered the room, Penny noticed a stream of water emerging from between his legs. Damn, just in time baby, there's the baby! Joey was laid down on the boardroom table and Penny told him to start pushing.
-
-> **🖼️ Slide: Joey & Baby**
->
-> **Image:** ![Joey & Baby](web/public/images/joey-baby.jpg)
+As Joey entered the room, Penny noticed a stream of water emerging from between his legs. Damn, just in time baby, there's the baby! Joey was laid down on the boardroom table and Penny told him to start pushing.
 
 Meanwhile, dinner was nearing an end. There was a worry that the people who'd been tending to Joey and the baby would miss the cheese course. And it came to pass that exactly at the moment the baby emerged from Joey's womb, Bas came into the room and asked: "Cheeses?".
 
@@ -432,6 +434,10 @@ And thus it came to pass that the baby was named Cheeses. Penny Wise especially 
 > **Question type:** Swipe  
 > **Scoring:** 100 per name  
 > **Time limit:** 30 seconds
+
+> **🖼️ Slide: Joey & Baby**
+>
+> **Image:** ![Joey & Baby](web/public/images/joey-baby.jpg)
 
 From this day on, the community finally had something to celebrate on December 27th: the acceptance of Joey and baby Cheeses into their midst.
 
