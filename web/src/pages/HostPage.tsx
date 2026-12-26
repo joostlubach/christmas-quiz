@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, isStaleSession } from '../api'
 import { audio } from '../audio'
-import { GameMode, gameMode } from '../gameMode'
-import { useCreditsCue } from '../hooks/useCreditsCue'
-import { preloadReactionSounds } from '../reactions'
-import { MuteToggle } from '../components/MuteToggle'
 import { JoinQrCorner } from '../components/JoinQrCode'
 import { MusicNotes } from '../components/MusicNotes'
+import { MuteToggle } from '../components/MuteToggle'
 import { ReactionCallouts } from '../components/ReactionCallouts'
+import { GameMode, gameMode } from '../gameMode'
+import { useCreditsCue } from '../hooks/useCreditsCue'
 import { usePolling } from '../hooks/usePolling'
+import { preloadReactionSounds } from '../reactions'
 import { t } from '../texts'
 import { FAIRY_PHOTO } from './host/FairyPhoto'
 import { HostCategory } from './host/HostCategory'
@@ -32,7 +32,9 @@ const STORAGE_KEY = 'xmas_host';
 const RESTART_KEY = 'xmas_host_restart';
 const LOBBY_MUSIC_VOLUME = 0.6;
 // Kept well under the lobby music so it stays in the background.
-const QUIZ_MUSIC_VOLUME = 0.2;
+const QUIZ_MUSIC_VOLUME = 0.15;
+// The question music comes in louder, then slowly settles to that.
+const QUIZ_MUSIC_START_VOLUME = 0.45;
 // The screens that belong to the current question's category (for its backdrop).
 const IN_CATEGORY: string[] = ['category', 'story', 'intro', 'question', 'reveal'];
 
@@ -88,7 +90,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     else audio.stop('background');
     if (mode === 'story') audio.loop('storyMusic', QUIZ_MUSIC_VOLUME);
     else audio.stop('storyMusic');
-    if (mode === 'questions') audio.loop('quizMusic', QUIZ_MUSIC_VOLUME);
+    if (mode === 'questions') audio.loop('quizMusic', QUIZ_MUSIC_VOLUME, QUIZ_MUSIC_START_VOLUME);
     else audio.stop('quizMusic');
     if (mode === 'ending') audio.loop('ending', 1);
     else audio.stop('ending');

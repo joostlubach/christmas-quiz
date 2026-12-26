@@ -57,14 +57,15 @@ export const audio = {
     }
   },
 
-  // Fades in looping music, or keeps it going if it already is.
-  loop(key: SoundKey, volume: number) {
+  // Fades in looping music, or keeps it going if it already is. With a
+  // `startVolume`, it comes in at that and slowly settles to `volume`.
+  loop(key: SoundKey, volume: number, startVolume = volume) {
     loops.add(key);
     const el = getElement(key);
     el.loop = true;
     if (el.paused) el.volume = 0;
     if (!muted) el.play().catch(() => {});
-    fade(key, volume);
+    fade(key, startVolume, () => fade(key, volume, undefined, SETTLE_MS));
   },
 
   // Fades music out; together with loop() or play() that makes a crossfade.
@@ -112,11 +113,13 @@ export const audio = {
 };
 
 const REACH_CHECK_MS = 40;
-const FADE_MS = 2000;
+const FADE_MS = 500;
+// From a loop's start volume to its own.
+const SETTLE_MS = 4_000;
 const FADE_STEP_MS = 40;
 const fades = new Map<SoundKey, { to: number; timer: number }>();
 
-function fade(key: SoundKey, to: number, onDone?: () => void) {
+function fade(key: SoundKey, to: number, onDone?: () => void, durationMs = FADE_MS) {
   if (fades.get(key)?.to === to) return;
   cancelFade(key);
   const el = getElement(key);
@@ -127,7 +130,7 @@ function fade(key: SoundKey, to: number, onDone?: () => void) {
   }
   const start = performance.now();
   const timer = window.setInterval(() => {
-    const progress = Math.min(1, (performance.now() - start) / FADE_MS);
+    const progress = Math.min(1, (performance.now() - start) / durationMs);
     const angle = (progress * Math.PI) / 2;
     // Equal-power curves, so the music doesn't dip halfway a crossfade.
     const eased = to > from ? Math.sin(angle) : 1 - Math.cos(angle);
