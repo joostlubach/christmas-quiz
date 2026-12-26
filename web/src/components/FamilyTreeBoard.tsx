@@ -1,66 +1,79 @@
 import { PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from 'react';
-import { familyOf, motherOf, NO_TIE, tie } from '../familyTree';
+import {
+  FamilyNames,
+  flattenPlacement,
+  mothersIn,
+  NOWHERE,
+  Placement,
+  placeBaby,
+  placeCord,
+  placeMother,
+  toPlacement,
+} from '../familyTree';
 import { Cord, cordPath } from './Cord';
 import { BoardTray, TRAY_SCROLL_ZONE } from './BoardTray';
 import { useCountdown } from './Countdown';
-import { FamilyTree } from './FamilyTree';
+import { FamilyPiece, FamilyTree } from './FamilyTree';
 import { t } from '../texts';
 
-// Player drags each baby into a family, then drags the cord on the baby to
-// its birth mother.
+// Player drags the parents and babies into the families, then drags the cord on
+// each baby to its birth mother.
 export function FamilyTreeBoard({
-  families,
-  babies,
+  names,
   startedAt,
   timeLimitSec,
   onSubmit,
 }: {
-  families: { father: string; mothers: string[] }[];
-  babies: string[];
+  names: FamilyNames;
   startedAt: number | null;
   timeLimitSec: number;
-  onSubmit: (ties: number[]) => void;
+  onSubmit: (selection: number[]) => void;
 }) {
-  const [ties, setTies] = useState<number[]>(() => babies.map(() => NO_TIE));
+  const { mothers, babies } = names;
+  const [placement, setPlacement] = useState<Placement>(() => toPlacement([], names));
   const [drag, setDrag] = useState<DragState | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const tiesRef = useRef(ties);
+  const placementRef = useRef(placement);
   const submittedRef = useRef(false);
   const pointerRef = useRef({ x: 0, y: 0 });
-  tiesRef.current = ties;
+  placementRef.current = placement;
 
   const submit = () => {
     if (submittedRef.current) return;
     submittedRef.current = true;
     setSubmitted(true);
     setDrag(null);
-    onSubmit(tiesRef.current);
+    onSubmit(flattenPlacement(placementRef.current));
   };
   useCountdown(startedAt, timeLimitSec, submit);
 
-  const setTie = (baby: number, value: number) => setTies((prev) => prev.map((old, b) => (b === baby ? value : old)));
-
-  const drop = ({ kind, baby }: DragState, x: number, y: number) => {
+  const drop = ({ kind, index }: DragState, x: number, y: number) => {
     const target = document.elementFromPoint(x, y);
-    const current = tiesRef.current[baby];
     const familyEl = target?.closest<HTMLElement>('[data-family]');
-    const family = familyEl ? Number(familyEl.dataset.family) : null;
-    if (kind === 'baby') {
-      if (family !== null) {
-        // Back in its own family, it keeps its cord.
-        if (current < 0 || familyOf(current) !== family) setTie(baby, tie(family, null));
-      } else if (target?.closest('[data-baby-tray]')) setTie(baby, NO_TIE);
+    const family = familyEl ? Number(familyEl.dataset.family) : NOWHERE;
+    const current = placementRef.current;
+    if (kind === 'cord') {
+      const own = current.babies[index];
+      const mother = family === own ? nearestMother(mothersIn(current, own), x, y, SNAP_DISTANCE) : NOWHERE;
+      setPlacement((prev) => placeCord(prev, index, mother));
       return;
     }
-    const own = familyOf(current);
-    setTie(baby, tie(own, family === own ? nearestMother(own, x, y) : null));
+    if (family === NOWHERE && !target?.closest('[data-family-tray]')) return;
+    if (kind === 'baby') {
+      setPlacement((prev) => placeBaby(prev, index, family));
+      return;
+    }
+    // A full family swaps the nearest mother out.
+    const others = mothersIn(current, family).filter((m) => m !== index);
+    const swapWith = others.length < MOTHERS_PER_FAMILY ? undefined : nearestMother(others, x, y);
+    setPlacement((prev) => placeMother(prev, index, family, swapWith));
   };
 
-  const startDrag = (kind: DragState['kind'], baby: number, e: ReactPointerEvent) => {
+  const startDrag = ({ kind, index }: FamilyPiece, e: ReactPointerEvent) => {
     if (submittedRef.current) return;
     e.preventDefault();
     pointerRef.current = { x: e.clientX, y: e.clientY };
-    setDrag({ kind, baby, x: e.clientX, y: e.clientY });
+    setDrag({ kind, index, x: e.clientX, y: e.clientY });
   };
 
   useEffect(() => {
@@ -89,35 +102,46 @@ export function FamilyTreeBoard({
       window.removeEventListener('pointercancel', onUp);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drag?.kind, drag?.baby]);
+  }, [drag?.kind, drag?.index]);
 
-  const tray = babies.map((_, b) => b).filter((b) => ties[b] < 0);
-  const loose = ties.some((value) => motherOf(value) === null);
+  const allPlaced = [...placement.mothers, ...placement.babies].every((family) => family !== NOWHERE);
+  const loose = placement.cords.includes(NOWHERE);
   const cordEnd =
-    drag?.kind === 'cord' ? document.querySelector(`[data-cord-end="${drag.baby}"]`)?.getBoundingClientRect() : null;
+    drag?.kind === 'cord' ? document.querySelector(`[data-cord-end="${drag.index}"]`)?.getBoundingClientRect() : null;
 
   return (
     <div className="family-board tray-board">
-      <div className="baby-tray" data-baby-tray>
-        {tray.length === 0 && <span className="hint">{t(loose ? 'boards.familyTree.cords' : 'boards.familyTree.allDone')}</span>}
-        {tray.map((b) => (
-          <div
-            key={b}
-            className={`baby draggable ${drag?.baby === b ? 'dragging' : ''}`}
-            onPointerDown={submitted ? undefined : (e) => startDrag('baby', b, e)}
-          >
-            {babies[b]}
-          </div>
-        ))}
+      <div className="baby-tray" data-family-tray>
+        {allPlaced && <span className="hint">{t(loose ? 'boards.familyTree.cords' : 'boards.familyTree.allDone')}</span>}
+        {mothers.map((name, m) =>
+          placement.mothers[m] !== NOWHERE ? null : (
+            <span
+              key={`mother-${m}`}
+              className={`family-mother draggable ${drag?.kind === 'mother' && drag.index === m ? 'dragging' : ''}`}
+              onPointerDown={submitted ? undefined : (e) => startDrag({ kind: 'mother', index: m }, e)}
+            >
+              {name}
+            </span>
+          ),
+        )}
+        {babies.map((name, b) =>
+          placement.babies[b] !== NOWHERE ? null : (
+            <div
+              key={`baby-${b}`}
+              className={`baby draggable ${drag?.kind === 'baby' && drag.index === b ? 'dragging' : ''}`}
+              onPointerDown={submitted ? undefined : (e) => startDrag({ kind: 'baby', index: b }, e)}
+            >
+              {name}
+            </div>
+          ),
+        )}
       </div>
 
       <FamilyTree
-        families={families}
-        babies={babies}
-        ties={ties}
+        names={names}
+        placement={placement}
         dragging={drag}
-        onBabyPointerDown={submitted ? undefined : (b, e) => startDrag('baby', b, e)}
-        onCordPointerDown={submitted ? undefined : (b, e) => startDrag('cord', b, e)}
+        onPointerDown={submitted ? undefined : startDrag}
       />
 
       {!submitted && (
@@ -132,8 +156,13 @@ export function FamilyTreeBoard({
 
       {drag?.kind === 'baby' && (
         <div className="baby baby-drag-ghost" style={{ left: drag.x, top: drag.y }}>
-          {babies[drag.baby]}
+          {babies[drag.index]}
         </div>
+      )}
+      {drag?.kind === 'mother' && (
+        <span className="family-mother baby-drag-ghost" style={{ left: drag.x, top: drag.y }}>
+          {mothers[drag.index]}
+        </span>
       )}
       {drag && cordEnd && (
         <svg className="cord-drag-ghost">
@@ -144,9 +173,7 @@ export function FamilyTreeBoard({
   );
 }
 
-interface DragState {
-  kind: 'baby' | 'cord';
-  baby: number;
+interface DragState extends FamilyPiece {
   x: number;
   y: number;
 }
@@ -154,13 +181,15 @@ interface DragState {
 const EDGE_ZONE = 60;
 const SCROLL_SPEED = 8;
 const SNAP_DISTANCE = 44;
+const MOTHERS_PER_FAMILY = 2;
 
-// The family's mother whose name is closest, or null when none is near.
-function nearestMother(family: number, x: number, y: number): number | null {
-  let best: number | null = null;
-  let bestDistance = SNAP_DISTANCE;
-  document.querySelectorAll<HTMLElement>(`.family-board [data-mother^="${family}-"]`).forEach((el, m) => {
-    const rect = el.getBoundingClientRect();
+// Which of `mothers` has her name closest, or NOWHERE when none is within `maxDistance`.
+function nearestMother(mothers: number[], x: number, y: number, maxDistance = Infinity): number {
+  let best = NOWHERE;
+  let bestDistance = maxDistance;
+  mothers.forEach((m) => {
+    const rect = document.querySelector(`.family-board .family [data-mother="${m}"]`)?.getBoundingClientRect();
+    if (!rect) return;
     const dx = Math.max(rect.left - x, 0, x - rect.right);
     const dy = Math.max(rect.top - y, 0, y - rect.bottom);
     const distance = Math.hypot(dx, dy);

@@ -130,8 +130,9 @@ export interface PriceMapHotel {
   side?: 'left' | 'right';
 }
 
-// Player drags each baby to its family and ties the umbilical cord to the
-// birth mother. Scored per baby: half for the family, half for the cord.
+// Player drags the parents and the baby to the right father, and ties the
+// umbilical cord to the birth mother. Each parent, the baby and the cord are a
+// quarter of the family's points.
 export interface FamilyTreeQuestion extends QuestionBase {
   type: 'family_tree';
   families: Family[];
@@ -302,7 +303,7 @@ export type HostQuestionView = DistributiveOmit<
   | (Omit<PriceMapQuestion, 'hotels'> & { hotels: Omit<PriceMapHotel, 'price'>[]; prices: number[]; correctPrices?: number[] })
   | (Omit<NumberGuessQuestion, 'correctNumber'> & { correctNumber?: number })
   | (Omit<RouteBuildQuestion, 'routes'> & { routes?: number[][] })
-  | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[]; correctTies?: number[] })
+  | (Omit<FamilyTreeQuestion, 'families'> & { fathers: string[]; mothers: string[]; babies: string[]; correctSelection?: number[] })
   | StopClockQuestion
   | (Omit<PourQuestion, 'ingredients'> & { ingredients: Omit<PourIngredient, 'ml'>[]; recipe?: number[] })
   | (Omit<SwipeQuestion, 'cards'> & { cards: string[]; correctSides?: number[] })
@@ -364,7 +365,7 @@ export type PlayerQuestionView = DistributiveOmit<
   | (Omit<PriceMapQuestion, 'hotels'> & { hotels: Omit<PriceMapHotel, 'price'>[]; prices: number[] })
   | Omit<NumberGuessQuestion, 'correctNumber'>
   | Omit<RouteBuildQuestion, 'routes'>
-  | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[] })
+  | (Omit<FamilyTreeQuestion, 'families'> & { fathers: string[]; mothers: string[]; babies: string[] })
   | StopClockQuestion
   | (Omit<PourQuestion, 'ingredients'> & { ingredients: Omit<PourIngredient, 'ml'>[] })
   | (Omit<SwipeQuestion, 'cards'> & { cards: string[] })

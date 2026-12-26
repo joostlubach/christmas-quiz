@@ -2029,6 +2029,32 @@ a.btn {
   font-weight: 700;
 }
 
+.family-mothers {
+  min-height: 42px;
+  align-items: center;
+  border: 2px dashed rgba(200, 30, 40, 0.3);
+  border-radius: 999px;
+}
+
+.family-mother.draggable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.family-mother.dragging {
+  opacity: 0.3;
+}
+
+.family-mother.right {
+  background: #2c8a4d;
+}
+
+.family-mother.wrong {
+  background: #8a8a8a;
+}
+
 .family-kids {
   flex-wrap: wrap;
   min-height: 74px;
@@ -2053,13 +2079,13 @@ a.btn {
   background: var(--paper);
 }
 
-/* In reach while scrolling, below the countdown. Room for two rows, so the
+/* In reach while scrolling, below the countdown. Room for three rows, so the
    families don't jump as it empties. */
 .family-board .baby-tray {
   position: sticky;
   top: 64px;
   z-index: 5;
-  min-height: 94px;
+  min-height: 140px;
 }
 
 .baby {

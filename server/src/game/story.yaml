@@ -74,11 +74,10 @@ whosWho:
     - /images/hammock.jpg # The hammock, "Simsalabim!", the baby
     - /images/penny-church.jpg # Penny at the bar in Church
     - /images/vondelpark.jpg # Penny races through Vondelpark, Joey barely follows
-  after:
-    - /images/vondelpark.jpg # Vondelpark (repeated)
 
 queenOrCheese:
   before:
+    - /images/community.jpg # The community takes Joey in
     - /images/water-breaking.jpg # Joey's waters break
     - /images/cheese-platter.jpg # Bas in the doorway: "Cheeses?"
 

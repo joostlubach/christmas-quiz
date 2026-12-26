@@ -2,7 +2,7 @@ import { AVATAR_KEYS, avatarName } from './avatars';
 import { isCorrectOption, newToken, rankOptions, scoreForAnswer, scoreRank } from './room.util';
 import { AnswerEntry } from '../storage/room-parts';
 import { countCorrectPrices, priceOptions } from './price-map';
-import { correctTies, countRightTies, tie } from './family-tree';
+import { correctPlacement, countRightPlacements, flattenPlacement } from './family-tree';
 import { scoreNumberGuess } from './number-guess';
 import { scoreRoute } from './route-build';
 import { randomTopFive, topFiveCandidates } from './top-five';
@@ -120,14 +120,19 @@ function randomAnswer(question: Question, answeredAtMs: number): PlayerAnswer {
     return { ...withShare(share, exact, share === 1), selection: route };
   }
   if (question.type === 'family_tree') {
-    const ties = correctTies(question.families).map((right) => {
-      if (Math.random() < NPC_RIGHT_CHANCE) return right;
-      const f = Math.floor(Math.random() * question.families.length);
-      return tie(f, Math.floor(Math.random() * question.families[f].mothers.length));
+    const right = correctPlacement(question.families);
+    const mothers = [...right.mothers];
+    if (Math.random() > NPC_RIGHT_CHANCE) mothers.reverse();
+    const babies = right.babies.map((family) =>
+      Math.random() < NPC_RIGHT_CHANCE ? family : Math.floor(Math.random() * question.families.length),
+    );
+    const cords = babies.map((family, b) => {
+      if (mothers[right.cords[b]] === family && Math.random() < NPC_RIGHT_CHANCE) return right.cords[b];
+      return Math.random() < 0.5 ? mothers.indexOf(family) : mothers.lastIndexOf(family);
     });
-    const count = countRightTies(ties, question.families);
-    const total = ties.length * 2;
-    return { ...withShare(count / total, count, count === total), selection: ties };
+    const selection = flattenPlacement({ babies, cords, mothers });
+    const count = countRightPlacements(selection, question.families);
+    return { ...withShare(count / selection.length, count, count === selection.length), selection };
   }
   if (question.type === 'stop_clock') {
     const value = Math.round((question.targetSec + (Math.random() - 0.6) * question.maxEarlySec) * 1000);

@@ -1,32 +1,27 @@
 import { PointerEvent as ReactPointerEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { familyOf, motherOf, TieMark } from '../familyTree';
+import { FamilyNames, mothersIn, NOWHERE, Placement, PlacementMarks } from '../familyTree';
 import { Cord, cordPath } from './Cord';
 
-// The families as cards, with the babies placed in them and their umbilical
-// cords. Cards and mothers carry data attributes for FamilyTreeBoard's drops.
+// The families as cards, with the parents and babies placed in them and their
+// umbilical cords. Cards and mothers carry data attributes for FamilyTreeBoard's drops.
 export function FamilyTree({
-  families,
-  babies,
-  ties,
+  names: { fathers, mothers, babies },
+  placement,
   marks,
   notes,
   large,
   dragging,
-  onBabyPointerDown,
-  onCordPointerDown,
+  onPointerDown,
 }: {
-  families: { father: string; mothers: string[] }[];
-  babies: string[];
-  // Per baby (see familyTree.ts), -1 for not placed.
-  ties: number[];
-  marks?: TieMark[];
+  names: FamilyNames;
+  placement: Placement;
+  marks?: PlacementMarks;
   // Shown behind each baby's name.
   notes?: string[];
   large?: boolean;
-  // The baby or cord being dragged, drawn elsewhere meanwhile.
-  dragging?: { kind: 'baby' | 'cord'; baby: number } | null;
-  onBabyPointerDown?: (baby: number, e: ReactPointerEvent) => void;
-  onCordPointerDown?: (baby: number, e: ReactPointerEvent) => void;
+  // What's being dragged, drawn elsewhere meanwhile.
+  dragging?: FamilyPiece | null;
+  onPointerDown?: (piece: FamilyPiece, e: ReactPointerEvent) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [cords, setCords] = useState<{ baby: number; path: string }[]>([]);
@@ -36,11 +31,10 @@ export function FamilyTree({
     const root = ref.current;
     if (!root) return;
     const origin = root.getBoundingClientRect();
-    const next = ties.flatMap((tie, baby) => {
-      const mother = motherOf(tie);
+    const next = placement.cords.flatMap((cord, baby) => {
       const from = root.querySelector(`[data-cord-end="${baby}"]`)?.getBoundingClientRect();
-      const to = root.querySelector(`[data-mother="${familyOf(tie)}-${mother}"]`)?.getBoundingClientRect();
-      if (mother === null || !from || !to) return [];
+      const to = root.querySelector(`[data-mother="${cord}"]`)?.getBoundingClientRect();
+      if (cord === NOWHERE || !from || !to) return [];
       return [
         {
           baby,
@@ -61,36 +55,51 @@ export function FamilyTree({
     return () => observer.disconnect();
   }, []);
 
+  const isDragged = (kind: FamilyPiece['kind'], index: number) => dragging?.kind === kind && dragging.index === index;
+  const cordHidden = (baby: number) =>
+    isDragged('baby', baby) || isDragged('cord', baby) || (placement.cords[baby] !== NOWHERE && isDragged('mother', placement.cords[baby]));
+
   return (
     <div className={`family-tree ${large ? 'large' : ''}`} ref={ref}>
-      {families.map((family, f) => (
+      {fathers.map((father, f) => (
         <div key={f} className="family" data-family={f}>
-          <div className="family-father">🧬 {family.father}</div>
+          <div className="family-father">🧬 {father}</div>
           <div className="family-mothers">
-            {family.mothers.map((mother, m) => (
-              <span key={m} className="family-mother" data-mother={`${f}-${m}`}>
-                {mother}
-              </span>
-            ))}
+            {mothers.map((name, m) =>
+              placement.mothers[m] !== f ? null : (
+                <span
+                  key={m}
+                  className={`family-mother ${isDragged('mother', m) ? 'dragging' : ''} ${
+                    marks ? (marks.mothers[m] ? 'right' : 'wrong') : ''
+                  } ${onPointerDown ? 'draggable' : ''}`}
+                  data-mother={m}
+                  onPointerDown={onPointerDown && ((e) => onPointerDown({ kind: 'mother', index: m }, e))}
+                >
+                  {name}
+                </span>
+              ),
+            )}
           </div>
           <div className="family-kids">
             {babies.map((name, b) =>
-              ties[b] < 0 || familyOf(ties[b]) !== f ? null : (
+              placement.babies[b] !== f ? null : (
                 <div
                   key={b}
-                  className={`baby placed ${dragging?.kind === 'baby' && dragging.baby === b ? 'dragging' : ''} ${
-                    marks ? (marks[b].family ? 'right' : 'wrong') : ''
-                  } ${onBabyPointerDown ? 'draggable' : ''}`}
-                  onPointerDown={onBabyPointerDown && ((e) => onBabyPointerDown(b, e))}
+                  className={`baby placed ${isDragged('baby', b) ? 'dragging' : ''} ${
+                    marks ? (marks.babies[b] ? 'right' : 'wrong') : ''
+                  } ${onPointerDown ? 'draggable' : ''}`}
+                  onPointerDown={onPointerDown && ((e) => onPointerDown({ kind: 'baby', index: b }, e))}
                 >
                   <span
-                    className={`cord-end ${motherOf(ties[b]) === null ? 'loose' : ''} ${onCordPointerDown ? 'draggable' : ''}`}
+                    className={`cord-end ${
+                      placement.cords[b] === NOWHERE && mothersIn(placement, placement.babies[b]).length > 0 ? 'loose' : ''
+                    } ${onPointerDown ? 'draggable' : ''}`}
                     data-cord-end={b}
                     onPointerDown={
-                      onCordPointerDown &&
+                      onPointerDown &&
                       ((e) => {
                         e.stopPropagation();
-                        onCordPointerDown(b, e);
+                        onPointerDown({ kind: 'cord', index: b }, e);
                       })
                     }
                   />
@@ -104,11 +113,17 @@ export function FamilyTree({
       ))}
       <svg className="cords">
         {cords
-          .filter(({ baby }) => dragging?.baby !== baby)
+          .filter(({ baby }) => !cordHidden(baby))
           .map(({ baby, path }) => (
-            <Cord key={baby} path={path} wrong={marks && !marks[baby].cord} />
+            <Cord key={baby} path={path} wrong={marks && !marks.cords[baby]} />
           ))}
       </svg>
     </div>
   );
+}
+
+// `index` is the mother's, or the baby's (for its cord too).
+export interface FamilyPiece {
+  kind: 'mother' | 'baby' | 'cord';
+  index: number;
 }

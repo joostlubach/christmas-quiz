@@ -395,7 +395,11 @@ He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon 
 > Nico  | Elim   | Dyane            | Marloes  |
 > 
 > **Scoring:** 250 per correct family  
-> **Time limit:** 60 seconds
+> **Time limit:** 90 seconds
+
+> **🖼️ Slide: Community**
+>
+> **Image:** ![Community](web/public/images/community.jpg)
 
 As it happened, everyone was gathered already for a random celebration dinner on December 27th. This had been a tradition, although there was not really anything to celebrate. 
 
@@ -427,10 +431,10 @@ And thus it came to pass that the baby was named Cheeses. Penny Wise especially 
 > | Kate Butch       | Queen           |
 > | Drunken Goat     | Cheese          |
 > | Cheddar Gorgeous | Queen           |
-> | Fat Bottom Girl  | Cheese          |
 > | Baga Chipz       | Queen           |
-> | Red Dragon       | Cheese          |
 > | DeDeLicious      | Queen           |
+> | Fat Bottom Girl  | Cheese          |
+> | Red Dragon       | Cheese          |
 >
 > **Question type:** Swipe  
 > **Scoring:** 100 per name  

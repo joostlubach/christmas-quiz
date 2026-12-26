@@ -194,8 +194,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     points: 1000,
   },
   {
-    // 250 per family: half for the right mothers, half for the birth mother.
-    // The mothers' order is mixed, so it doesn't give the birth mother away.
+    // 250 per family: a quarter each for both mothers, the baby and the birth mother.
     type: 'family_tree',
     ...texts('whosWho'),
     ...story('whosWho'),
@@ -206,7 +205,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
       { father: 'Joost', mothers: ['Hotra', 'Barbara'], kids: [{ name: 'Nora', birthMother: 1 }] },
       { father: 'Nico', mothers: ['Dyane', 'Marloes'], kids: [{ name: 'Elim', birthMother: 0 }] },
     ],
-    timeLimitSec: 60,
+    timeLimitSec: 90,
     points: 1000,
   },
   {
@@ -223,10 +222,10 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
       { name: 'Kate Butch', side: 0 },
       { name: 'Drunken Goat', side: 1 },
       { name: 'Cheddar Gorgeous', side: 0 },
-      { name: 'Fat Bottom Girl', side: 1 },
       { name: 'Baga Chipz', side: 0 },
-      { name: 'Red Dragon', side: 1 },
       { name: 'DeDeLicious', side: 0 },
+      { name: 'Fat Bottom Girl', side: 1 },
+      { name: 'Red Dragon', side: 1 },
     ],
     timeLimitSec: 30,
     points: 1000,

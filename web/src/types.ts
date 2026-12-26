@@ -202,13 +202,14 @@ export type HostQuestionView = (
       type: 'family_tree';
       title: string;
       text: string;
-      families: { father: string; mothers: string[] }[];
-      // Alphabetical.
+      fathers: string[];
+      // Both alphabetical.
+      mothers: string[];
       babies: string[];
       timeLimitSec: number;
       points: number;
-      // Per baby (see familyTree.ts), once revealed.
-      correctTies?: number[];
+      // A flattened Placement (see familyTree.ts), once revealed.
+      correctSelection?: number[];
     }
   | {
       id: string;
@@ -413,8 +414,9 @@ export type PlayerQuestionView =
       type: 'family_tree';
       title: string;
       text: string;
-      families: { father: string; mothers: string[] }[];
-      // Alphabetical.
+      fathers: string[];
+      // Both alphabetical.
+      mothers: string[];
       babies: string[];
       timeLimitSec: number;
       points: number;

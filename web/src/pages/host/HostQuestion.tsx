@@ -3,7 +3,7 @@ import { AnswerOption } from '../../components/AnswerOption';
 import { Countdown } from '../../components/Countdown';
 import { QuestionText } from '../../components/QuestionText';
 import { FamilyTree } from '../../components/FamilyTree';
-import { NO_TIE } from '../../familyTree';
+import { toPlacement } from '../../familyTree';
 import { PriceMap } from '../../components/PriceMap';
 import { RouteStepIcon } from '../../components/RouteStepIcon';
 import { formatPrice } from '../../priceMap';
@@ -81,6 +81,11 @@ export function HostQuestion({
         <>
           <p className="subtitle">{t('host.question.family_tree')}</p>
           <div className="baby-tray">
+            {question.mothers.map((name) => (
+              <span key={name} className="family-mother">
+                {name}
+              </span>
+            ))}
             {question.babies.map((name) => (
               <span key={name} className="baby">
                 {name}
@@ -88,9 +93,8 @@ export function HostQuestion({
             ))}
           </div>
           <FamilyTree
-            families={question.families}
-            babies={question.babies}
-            ties={question.babies.map(() => NO_TIE)}
+            names={question}
+            placement={toPlacement([], question)}
             large
           />
         </>

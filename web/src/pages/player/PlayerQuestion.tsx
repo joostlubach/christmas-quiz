@@ -142,8 +142,7 @@ export function PlayerQuestion({
 
       {question.type === 'family_tree' && (
         <FamilyTreeBoard
-          families={question.families}
-          babies={question.babies}
+          names={question}
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
           onSubmit={onAnswer}

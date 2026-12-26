@@ -18,7 +18,7 @@ import { DeckCard, deckCards } from './deck-cards';
 import { cleanTopFive, groupTopFive, scoreTopFives, tallyTopFive, topFiveCandidates } from './top-five';
 import { multiSelectTotal, scoreMultiSelect } from './multi-select';
 import { scoreNumberGuess } from './number-guess';
-import { babyNames, correctTies, countRightTies } from './family-tree';
+import { correctSelection, countRightPlacements, familyNames, rightFamilies } from './family-tree';
 import { scoreRoute } from './route-build';
 import { scoreStopClock } from './stop-clock';
 import { scorePour } from './pour';
@@ -283,12 +283,12 @@ export class GameService {
       if (!Array.isArray(answer)) {
         throw new ForbiddenException('Wrong answer shape for this question');
       }
-      const total = correctTies(question.families).length;
+      const total = correctSelection(question.families).length;
       selection = answer.slice(0, total);
-      value = countRightTies(selection, question.families);
-      correct = value === total * 2;
+      value = countRightPlacements(selection, question.families);
+      correct = value === total;
       pointsAwarded =
-        value > 0 ? scoreForAnswer(Math.round((question.points * value) / (total * 2)), question.timeLimitSec, elapsedMs) : 0;
+        value > 0 ? scoreForAnswer(Math.round((question.points * value) / total), question.timeLimitSec, elapsedMs) : 0;
     } else if (question.type === 'top_five') {
       if (!Array.isArray(answer)) {
         throw new ForbiddenException('Wrong answer shape for this question');
@@ -457,9 +457,11 @@ export class GameService {
               }).length,
           )
         : question.type === 'family_tree'
-        ? correctTies(question.families).map(
-            (right, b) =>
-              Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.[b] === right).length,
+        ? familyNames(question.families).babies.map(
+            (_, b) =>
+              Object.values(room.players).filter(
+                (p) => rightFamilies(p.answers[question.id]?.selection ?? [], question.families)[b],
+              ).length,
           )
         : question.type === 'top_five'
         ? tallyTopFive(room, question.id)
@@ -593,8 +595,7 @@ export class GameService {
           type: 'family_tree',
           title: question.title,
           text: question.playerText ?? question.text,
-          families: question.families.map(({ kids: _, ...family }) => family),
-          babies: babyNames(question.families),
+          ...familyNames(question.families),
           timeLimitSec: question.timeLimitSec,
           points: question.points,
         };
@@ -666,7 +667,7 @@ export class GameService {
       else if (question.type === 'multi_select') correctValue = multiSelectTotal(question);
       else if (question.type === 'number_guess') correctValue = question.correctNumber;
       else if (question.type === 'route_build') correctValue = Math.max(...question.routes.map((r) => r.length));
-      else if (question.type === 'family_tree') correctValue = correctTies(question.families).length * 2;
+      else if (question.type === 'family_tree') correctValue = correctSelection(question.families).length;
       else if (question.type === 'rank_order') correctValue = question.items.length;
       else if (question.type === 'price_map') correctValue = question.hotels.length;
       else if (question.type === 'swipe') correctValue = question.cards.length;

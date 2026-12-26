@@ -12,7 +12,7 @@ import { MultiSelectBoard } from '../../components/MultiSelectBoard';
 import { RankOrderBoard } from '../../components/RankOrderBoard';
 import { FamilyTree } from '../../components/FamilyTree';
 import { FamilyTreeBoard } from '../../components/FamilyTreeBoard';
-import { babyNames, correctTies, countRightTies, markTie } from '../../familyTree';
+import { correctSelection, countRightPlacements, familyNames, markPlacement, toPlacement } from '../../familyTree';
 import { PriceMapBoard } from '../../components/PriceMapBoard';
 import { PriceMap } from '../../components/PriceMap';
 import { PriceList } from '../../components/PriceList';
@@ -66,7 +66,7 @@ export function QuestionTry({
       : question.type === 'route_build'
       ? Math.max(...question.routes.map((route) => route.length))
       : question.type === 'family_tree'
-      ? correctTies(question.families).length * 2
+      ? correctSelection(question.families).length
       : question.type === 'rank_order'
       ? question.items.length
       : question.type === 'stop_clock'
@@ -79,7 +79,7 @@ export function QuestionTry({
 
   const [rankOrder, setRankOrder] = useState<number[]>([]);
   const [given, setGiven] = useState<number[]>([]);
-  const [ties, setTies] = useState<number[]>([]);
+  const [placed, setPlaced] = useState<number[]>([]);
   const [pricePicks, setPricePicks] = useState<number[]>([]);
 
   const finish = (answer: Answer) => {
@@ -110,8 +110,8 @@ export function QuestionTry({
       value = answer;
       hitShare = scoreNumberGuess(answer, question.correctNumber, question.maxOff);
     } else if (Array.isArray(answer) && question.type === 'family_tree') {
-      setTies(answer);
-      value = countRightTies(answer, question.families);
+      setPlaced(answer);
+      value = countRightPlacements(answer, question.families);
     } else if (Array.isArray(answer) && question.type === 'price_map') {
       setPricePicks(answer);
       value = countCorrectPrices(answer, question.hotels);
@@ -227,16 +227,17 @@ export function QuestionTry({
               {result.value} / {correctValue} right · +{result.pointsAwarded} points
             </p>
             <FamilyTree
-              families={question.families}
-              babies={babyNames(question.families)}
-              ties={ties}
-              marks={correctTies(question.families).map((right, b) => markTie(ties[b], right))}
+              names={familyNames(question.families)}
+              placement={toPlacement(placed, familyNames(question.families))}
+              marks={markPlacement(
+                toPlacement(placed, familyNames(question.families)),
+                toPlacement(correctSelection(question.families), familyNames(question.families)),
+              )}
             />
             <h2 className="subtitle label">The right answer</h2>
             <FamilyTree
-              families={question.families}
-              babies={babyNames(question.families)}
-              ties={correctTies(question.families)}
+              names={familyNames(question.families)}
+              placement={toPlacement(correctSelection(question.families), familyNames(question.families))}
             />
           </div>
         ) : question.type === 'rank_order' && result.value !== null ? (
@@ -333,8 +334,7 @@ export function QuestionTry({
 
       {!result && question.type === 'family_tree' && (
         <FamilyTreeBoard
-          families={question.families}
-          babies={babyNames(question.families)}
+          names={familyNames(question.families)}
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
           onSubmit={finish}
