@@ -82,7 +82,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   useEffect(() => {
     if (!view || view.deckIndex === lastDeckIndex.current) return;
     lastDeckIndex.current = view.deckIndex;
-    if (view.slide?.imageUrl === FAIRY_PHOTO) audio.play('angels');
+    if (view.slide?.imageUrl === FAIRY_PHOTO) audio.play('angels', 0.3);
     else audio.stop('angels');
   }, [view]);
 

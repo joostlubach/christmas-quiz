@@ -1422,6 +1422,15 @@ textarea.json-editor {
   height: 100vh;
   aspect-ratio: 3 / 4;
   overflow: hidden;
+  position: relative;
+}
+
+/* Over the photo rather than on it, so the edges don't fade out. */
+.fairy-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  animation: fairy-unblur 5s ease-in-out both;
 }
 
 .fairy-photo img {
@@ -1430,7 +1439,8 @@ textarea.json-editor {
   height: 100%;
   object-fit: cover;
   transform-origin: 51% 50%; /* her face */
-  animation: fairy-zoom 30s ease-in-out 2s forwards;
+  /* Starts a second before the photo is sharp. */
+  animation: fairy-zoom 30s ease-in-out 4s forwards;
 }
 
 .story-caption {
@@ -1440,6 +1450,15 @@ textarea.json-editor {
   color: var(--xmas-dark);
   margin: 0;
   text-align: center;
+}
+
+@keyframes fairy-unblur {
+  from {
+    backdrop-filter: blur(40px);
+  }
+  to {
+    backdrop-filter: blur(0);
+  }
 }
 
 @keyframes fairy-zoom {

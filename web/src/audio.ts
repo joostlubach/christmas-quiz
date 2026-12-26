@@ -32,12 +32,12 @@ function getElement(key: SoundKey): HTMLAudioElement {
 }
 
 export const audio = {
-  play(key: SoundKey) {
+  play(key: SoundKey, volume = 1) {
     if (muted) return;
     const el = getElement(key);
     cancelFade(key);
     el.loop = false;
-    el.volume = 1;
+    el.volume = volume;
     el.currentTime = 0;
     el.play().catch(() => {
       // Autoplay can be blocked, or the file may be missing — fail silently.
