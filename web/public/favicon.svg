@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <clipPath id="tree"><path d="M32 11 45 27H40L51 41H45L57 56H7L19 41H13L24 27H19Z"/></clipPath>
+  <rect width="64" height="64" rx="14" fill="#0f3d24"/>
+  <g clip-path="url(#tree)">
+    <path fill="#e5243b" d="M0 0h64v26H0z"/>
+    <path fill="#ff8c1a" d="M0 26h64v6H0z"/>
+    <path fill="#ffe03a" d="M0 32h64v6H0z"/>
+    <path fill="#2fb457" d="M0 38h64v6H0z"/>
+    <path fill="#2f7bea" d="M0 44h64v6H0z"/>
+    <path fill="#a044c9" d="M0 50h64v6H0z"/>
+  </g>
+  <path fill="#e8b923" stroke="#0f3d24" stroke-width="1.5" d="m32 2 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L32 17l-5.9 3.2 1.2-6.6L22.5 9l6.6-.9Z"/>
+</svg>
