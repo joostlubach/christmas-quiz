@@ -52,15 +52,4 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M4 42 Q8 38 12 42 T20 42 T28 42 T36 42 T44 42" strokeWidth={3} />
     </>
   ),
-  'cross the street': (
-    <>
-      <path d="M4 10 H44 M4 38 H44" strokeWidth={3} />
-      <g fill="currentColor" stroke="none">
-        <rect x="8" y="15" width="5" height="18" rx="1" />
-        <rect x="17" y="15" width="5" height="18" rx="1" />
-        <rect x="26" y="15" width="5" height="18" rx="1" />
-        <rect x="35" y="15" width="5" height="18" rx="1" />
-      </g>
-    </>
-  ),
 };

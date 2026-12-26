@@ -188,7 +188,7 @@ function hostApi(base: '/room') {
       return request<void>(`${base}/restart?token=${encodeURIComponent(token)}`, { method: 'POST' });
     },
 
-    // A slide back or forward; back goes to a question's title first.
+    // A slide back or forward; back opens a question at its results, if it has any.
     step(token: string, by: 1 | -1) {
       return request<void>(`${base}/step?token=${encodeURIComponent(token)}&by=${by}`, { method: 'POST' });
     },

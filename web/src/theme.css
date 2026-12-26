@@ -66,11 +66,6 @@ body {
   padding-bottom: max(24px, env(safe-area-inset-bottom));
 }
 
-.player-mode .mute-toggle {
-  top: calc(14px + env(safe-area-inset-top));
-  right: calc(14px + env(safe-area-inset-right));
-}
-
 .player-mode .countdown.floating {
   top: calc(10px + env(safe-area-inset-top));
   left: calc(10px + env(safe-area-inset-left));
@@ -685,7 +680,7 @@ textarea.json-editor {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 70px 10px 14px;
+  padding: 10px 14px;
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
@@ -995,16 +990,6 @@ textarea.json-editor {
   font-weight: 700;
 }
 
-.player-verdict {
-  flex-direction: column;
-  gap: 4px;
-  text-align: center;
-}
-
-.player-verdict h1 {
-  margin: 0;
-}
-
 .celebration {
   position: fixed;
   inset: 0;
@@ -1012,11 +997,6 @@ textarea.json-editor {
   height: 100vh;
   pointer-events: none;
   z-index: 900;
-}
-
-.sound-notice {
-  font-weight: 600;
-  text-align: center;
 }
 
 .pin-map-rankings {
@@ -1485,42 +1465,10 @@ textarea.json-editor {
 
 /* Route build */
 
-.route-board {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  max-width: 520px;
-}
-
-.route-steps {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
-  width: 100%;
-}
-
-.route-step-button {
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  border-radius: 12px;
-  border: 2px solid var(--xmas-dark);
-  background: white;
-  color: var(--xmas-dark);
-  cursor: pointer;
-}
-
-.route-step-button:active {
-  background: rgba(0, 140, 69, 0.15);
-}
-
 .route-step-icon {
   width: 100%;
-  height: 100%;
+  /* Not 100%: WebKit then sizes the surrounding square wrong. */
+  height: auto;
   display: block;
 }
 
@@ -1552,18 +1500,6 @@ textarea.json-editor {
   color: var(--xmas-dark);
 }
 
-.route-board .route-list li {
-  cursor: pointer;
-}
-
-.route-list li.empty {
-  grid-column: 1 / -1;
-  aspect-ratio: auto;
-  color: var(--ink);
-  opacity: 0.7;
-  cursor: default;
-}
-
 .route-list li.correct {
   background: rgba(38, 137, 12, 0.18);
 }
@@ -1586,14 +1522,6 @@ textarea.json-editor {
   color: white;
   font-size: 0.7rem;
   font-weight: 600;
-}
-
-.route-remove {
-  position: absolute;
-  top: 2px;
-  right: 5px;
-  font-size: 0.7rem;
-  opacity: 0.5;
 }
 
 .route-legend {

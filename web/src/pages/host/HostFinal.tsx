@@ -4,8 +4,7 @@ import { QuizTitle } from '../../components/QuizTitle';
 import { Celebration } from '../../components/Celebration';
 import { t } from '../../texts';
 
-export function HostFinal({ view, onNext }: { view: HostRoomView; onNext: () => void }) {
-  const hasNext = view.deckIndex < view.deck.length - 1;
+export function HostFinal({ view }: { view: HostRoomView }) {
   return (
     <div className="page">
       <QuizTitle />
@@ -19,11 +18,6 @@ export function HostFinal({ view, onNext }: { view: HostRoomView; onNext: () => 
           </li>
         ))}
       </ol>
-      {hasNext && (
-        <button className="btn btn-primary btn-lg" onClick={onNext}>
-          {t('host.final.toPhoto')}
-        </button>
-      )}
       <Celebration />
     </div>
   );

@@ -1,16 +1,12 @@
 import { HostRoomView } from '../../types';
-import { t } from '../../texts';
 import { FAIRY_PHOTO, FairyPhoto } from './FairyPhoto';
 import { HostGroupPhoto } from './HostGroupPhoto';
 import { HostGroupPhotoWaiting } from './HostGroupPhotoWaiting';
 
 // One photo of the story; the host does the talking.
-export function HostStory({ view, creditsCued, onNext }: { view: HostRoomView; creditsCued?: boolean; onNext: () => void }) {
+export function HostStory({ view, creditsCued }: { view: HostRoomView; creditsCued?: boolean }) {
   const slide = view.slide;
   if (!slide) return null;
-  const next = view.deck[view.deckIndex + 1];
-  // Space goes on from there.
-  const justPhoto = slide.groupPhoto && slide.groupPhoto !== 'waiting';
 
   return (
     <div className="page story">
@@ -27,11 +23,6 @@ export function HostStory({ view, creditsCued, onNext }: { view: HostRoomView; c
           )}
           {slide.caption && <p className="story-caption">{slide.caption}</p>}
         </>
-      )}
-      {next && !justPhoto && (
-        <button className="btn btn-primary" onClick={onNext}>
-          {next.kind === 'final' ? t('host.reveal.toFinale') : next.kind === 'image' ? t('host.story.next') : t('host.story.done')}
-        </button>
       )}
     </div>
   );

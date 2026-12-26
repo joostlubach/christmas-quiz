@@ -11,7 +11,7 @@ export function PlayerTopFive({ view }: { view: PlayerRoomView }) {
   return (
     <div className="page">
       <h1 className="title">{t('player.lookUp.title')}</h1>
-      <h2 className="subtitle label">{t(picks.length > 0 ? 'player.topFive.yours' : 'player.topFive.none')}</h2>
+      <h2 className="hint">{t(picks.length > 0 ? 'player.topFive.yours' : 'player.topFive.none')}</h2>
       <ol className="tally-list own-top-five">
         {picks.map((pick, place) => (
           <li key={pick}>
@@ -25,12 +25,12 @@ export function PlayerTopFive({ view }: { view: PlayerRoomView }) {
         ))}
       </ol>
       {picks.length > 0 && (
-        <div className="featured-answer player-verdict after-reveal">
-          <h2 className="featured-answer-text">
+        <>
+          <p className="subtitle label after-reveal">
             {points > 0 ? t('player.reveal.points', { points }) : t('player.reveal.noPoints')}
-          </h2>
-          <div className="hint">{t('player.topFive.legend')}</div>
-        </div>
+          </p>
+          <p className="hint after-reveal">{t('player.topFive.legend')}</p>
+        </>
       )}
     </div>
   );

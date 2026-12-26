@@ -131,7 +131,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     ...texts('directions'),
     ...story('directions'),
     category: 'act2',
-    steps: ['First right', 'First left', "It's on your right", "It's on your left", 'Cross the bridge', 'Cross the street'],
+    steps: ['First right', 'First left', "It's on your right", "It's on your left", 'Cross the bridge'],
     routes: [
       [0, 1, 4, 0, 4, 1, 4, 1, 4, 1, 0, 2],
       [0, 1, 4, 1, 0, 4, 0, 3],

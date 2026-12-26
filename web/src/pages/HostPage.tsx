@@ -55,6 +55,11 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   const [jumping, setJumping] = useState(false);
 
   useEffect(() => {
+    document.documentElement.classList.add('host-mode');
+    return () => document.documentElement.classList.remove('host-mode');
+  }, []);
+
+  useEffect(() => {
     audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'ending', 'credits', 'angels');
     preloadReactionSounds();
   }, []);
@@ -192,21 +197,23 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
         <>
           {view.category?.backdrop === 'music' && IN_CATEGORY.includes(view.status) && <MusicNotes />}
           {view.status === 'lobby' && <HostLobby view={view} hostToken={session.hostToken} onStart={start} />}
-          {view.status === 'category' && <HostCategory view={view} onNext={advance} />}
-          {view.status === 'story' && <HostStory view={view} creditsCued={creditsCued} onNext={advance} />}
-          {view.status === 'intro' && <HostIntro view={view} onStart={advance} />}
+          {view.status === 'category' && <HostCategory view={view} />}
+          {view.status === 'story' && <HostStory view={view} creditsCued={creditsCued} />}
+          {view.status === 'intro' && <HostIntro view={view} />}
           {view.status === 'question' && (
-            <HostQuestion view={view} onRestart={restartQuestion} onNext={advance} />
+            <HostQuestion view={view} onRestart={restartQuestion} />
           )}
-          {view.status === 'reveal' && view.question?.type === 'top_five' && <HostTopFive view={view} onNext={advance} />}
+          {view.status === 'reveal' && view.question?.type === 'top_five' && (
+            <HostTopFive view={view} onRestart={restartQuestion} />
+          )}
           {view.status === 'reveal' && view.question?.type !== 'top_five' && (
             <HostReveal
               view={view}
-              onNext={advance}
               loadAnswer={(playerId) => host.getPlayerAnswer(session!.hostToken, playerId)}
+              onRestart={restartQuestion}
             />
           )}
-          {view.status === 'ended' && <HostFinal view={view} onNext={advance} />}
+          {view.status === 'ended' && <HostFinal view={view} />}
           <ReactionCallouts reactions={view.reactions ?? []} />
           {view.status !== 'lobby' && <SlideNumber index={view.deckIndex} status={view.status} />}
           {view.status !== 'lobby' && !over && <JoinQrCorner />}

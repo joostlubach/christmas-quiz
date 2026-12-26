@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
-import { keepAudioUnlocked } from '../audioUnlock';
 import { QuestionInput } from '../types';
-import { MuteToggle } from '../components/MuteToggle';
 import { QuestionNavigator } from './questions/QuestionNavigator';
 import { QuestionTry, TryResult } from './questions/QuestionTry';
 
@@ -12,10 +10,6 @@ export function QuestionsPage() {
   const [index, setIndex] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const [results, setResults] = useState<Record<number, TryResult>>({});
-
-  useEffect(() => {
-    keepAudioUnlocked();
-  }, []);
 
   useEffect(() => {
     api.getQuestions().then(setQuestions, (err) => setError((err as Error).message));
@@ -59,7 +53,6 @@ export function QuestionsPage() {
 
   return (
     <>
-      <MuteToggle />
       <QuestionNavigator
         questions={questions}
         index={index}

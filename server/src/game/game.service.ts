@@ -126,10 +126,11 @@ export class GameService {
   // Has the question answered again: its answers are wiped, points included.
   async restartQuestion(hostToken: string): Promise<void> {
     const room = await this.requireHost(hostToken);
-    if (!isReplay(room)) return;
+    if (!(isReplay(room) || room.status === 'reveal') || !hasAnswers(room)) return;
     const question = room.questions[room.currentQuestionIndex];
     const answered = Object.values(room.players).filter((p) => p.answers[question.id]);
     await this.store.deleteAnswers(question.id, answered.map((p) => p.id));
+    room.status = 'question';
     this.openQuestion(room);
     await this.store.set(room);
   }
@@ -144,15 +145,16 @@ export class GameService {
     await this.store.set(room);
   }
 
-  // Host shortcut: a slide back or forward, a question counting as one. Back goes
-  // to the question's title first, like rewinding a song.
+  // Host shortcut: a slide back or forward, a question counting as one. Back opens
+  // a question at its results, or at its title if nobody has answered it.
   async step(hostToken: string, by: 1 | -1): Promise<void> {
     const room = await this.requireHost(hostToken);
     if (room.status === 'lobby') return;
-    const pastTitle = room.status === 'question' || room.status === 'reveal';
-    const index = by < 0 && pastTitle ? room.deckIndex : room.deckIndex + by;
+    const rewinds = room.status === 'question' || (room.status === 'reveal' && !hasAnswers(room));
+    const index = by < 0 && rewinds ? room.deckIndex : room.deckIndex + by;
     if (!buildDeck(room.questions)[index]) return;
     this.enterSlide(room, index);
+    if (by < 0 && room.status === 'intro' && hasAnswers(room)) room.status = 'reveal';
     await this.store.set(room);
   }
 

@@ -17,21 +17,19 @@ export function PlayerReveal({ view, question }: { view: PlayerRoomView; questio
 
   return (
     <div className="page">
-      <div className={`featured-answer player-verdict ${verdict === 'correct' ? 'correct' : ''}`}>
-        <h1 className="featured-answer-text">{t(`player.reveal.${verdict}`)}</h1>
-        <div>
-          {points > 0 ? t('player.reveal.points', { points }) : t('player.reveal.noPoints')}
-        </div>
-      </div>
+      <h1 className={`title ${verdict === 'correct' ? 'correct' : ''}`}>{t(`player.reveal.${verdict}`)}</h1>
+      <p className="subtitle label">
+        {points > 0 ? t('player.reveal.points', { points }) : t('player.reveal.noPoints')}
+      </p>
       {answer && (
         <>
-          <h2 className="subtitle label">{t('player.reveal.yourAnswer')}</h2>
+          <h2 className="hint">{t('player.reveal.yourAnswer')}</h2>
           <AnswerBody question={question} answer={answer} />
         </>
       )}
       {(!answer || (verdict !== 'correct' && !SHOWS_RIGHT_ANSWER.includes(question.type))) && (
         <>
-          <h2 className="subtitle label">{t('player.reveal.rightAnswer')}</h2>
+          <h2 className="hint">{t('player.reveal.rightAnswer')}</h2>
           <RightAnswer question={question} />
         </>
       )}

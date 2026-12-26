@@ -11,7 +11,6 @@ const SOUND_FILES: Record<'background' | 'quizMusic' | 'storyMusic' | 'ending' |
 export type SoundKey = keyof typeof SOUND_FILES;
 
 const elements = new Map<SoundKey, HTMLAudioElement>();
-let context: AudioContext | null = null;
 let muted = localStorage.getItem('xmas_muted') === 'true';
 // Music that should be playing right now, so unmuting can pick it back up.
 const loops = new Set<SoundKey>();
@@ -146,19 +145,4 @@ function fade(key: SoundKey, to: number, onDone?: () => void, durationMs = FADE_
 function cancelFade(key: SoundKey) {
   window.clearInterval(fades.get(key)?.timer);
   fades.delete(key);
-}
-
-// Shared Web Audio context. Resuming only works during a user gesture, so
-// callers from gesture handlers unlock it for everyone.
-export function audioContext(): AudioContext {
-  if (!context) {
-    // iOS plays Web Audio like a ringtone, silenced by the mute switch, unless
-    // the page says it's media. <audio> elements play either way.
-    const session = (navigator as { audioSession?: { type: string } }).audioSession;
-    if (session) session.type = 'playback';
-    context = new AudioContext();
-  }
-  // Not just 'suspended': iOS also has 'interrupted' (a call, Siri, locking the phone).
-  if (context.state !== 'running') context.resume().catch(() => {});
-  return context;
 }

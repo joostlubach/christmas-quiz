@@ -212,7 +212,6 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 > - It's on your right
 > - It's on your left
 > - Cross the bridge
-> - Cross the street
 >
 > **Correct answers:**
 >

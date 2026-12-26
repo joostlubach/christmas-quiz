@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 import { LeaderboardEntry } from '../../types';
 import { avatarSrc } from '../../avatar';
 import { t } from '../../texts';
@@ -9,16 +9,20 @@ export function PlayerPicker({
   players,
   selectedId,
   onSelect,
+  children,
 }: {
   players: LeaderboardEntry[];
   selectedId: string | null;
   onSelect: (playerId: string | null) => void;
+  // More buttons, left of its own.
+  children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const sorted = [...players].sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <div className="player-picker">
+      {children}
       {selectedId && (
         <button className="btn" onClick={() => onSelect(null)}>
           {t('host.reveal.showAll')}

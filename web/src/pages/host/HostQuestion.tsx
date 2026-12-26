@@ -8,6 +8,7 @@ import { PriceMap } from '../../components/PriceMap';
 import { RouteStepIcon } from '../../components/RouteStepIcon';
 import { formatPrice } from '../../priceMap';
 import { t } from '../../texts';
+import { RestartQuestion } from './RestartQuestion';
 import { topFiveHeader } from './topFiveHeader';
 
 // Answering is open; the server moves on to the reveal once time is up or everyone has answered.
@@ -16,22 +17,18 @@ import { topFiveHeader } from './topFiveHeader';
 export function HostQuestion({
   view,
   onRestart,
-  onNext,
 }: {
   view: HostRoomView;
   onRestart: () => void;
-  onNext: () => void;
 }) {
   const question = view.question!;
   const closed = view.questionStartedAt === null;
 
   return (
-    <div className="page">
+    <div className={`page ${WITH_FIGURE.includes(question.type) ? 'with-figure' : ''}`}>
       {closed && (
         <div className="question-restart">
-          <button className="btn btn-gold" onClick={onRestart}>
-            {t('host.question.restart')}
-          </button>
+          <RestartQuestion onRestart={onRestart} />
         </div>
       )}
       <div className="hint">
@@ -130,11 +127,9 @@ export function HostQuestion({
           </div>
         </>
       ) : null}
-      {closed && (
-        <button className="btn btn-primary btn-lg" onClick={onNext}>
-          {t('host.question.toResults')}
-        </button>
-      )}
     </div>
   );
 }
+
+// Types with something big to look at, which goes next to the question.
+const WITH_FIGURE = ['price_map', 'family_tree'];

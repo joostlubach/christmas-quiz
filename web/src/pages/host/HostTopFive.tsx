@@ -2,16 +2,22 @@ import { avatarSrc } from '../../avatar';
 import { QuestionText } from '../../components/QuestionText';
 import { t } from '../../texts';
 import { HostRoomView } from '../../types';
+import { RestartQuestion } from './RestartQuestion';
 import './HostTopFive.css';
 
 // A conundrum's results: everyone's top fives added up, from number five to the winner.
-export function HostTopFive({ view, onNext }: { view: HostRoomView; onNext: () => void }) {
+export function HostTopFive({ view, onRestart }: { view: HostRoomView; onRestart: () => void }) {
   const question = view.question!;
   const top = view.topFive.map((i) => ({ ...view.candidates[i], points: view.optionCounts[i] ?? 0 }));
   const most = top[0]?.points ?? 1;
 
   return (
     <div className="page">
+      {view.guesses.length > 0 && (
+        <div className="question-restart">
+          <RestartQuestion onRestart={onRestart} />
+        </div>
+      )}
       <h1 className="title">{t('host.topFive.revealTitle')}</h1>
       <p className="subtitle"><QuestionText text={question.playerText ?? question.text} /></p>
       {top.length === 0 && <p className="hint">{t('host.topFive.noAnswers')}</p>}
@@ -27,9 +33,6 @@ export function HostTopFive({ view, onNext }: { view: HostRoomView; onNext: () =
           </li>
         ))}
       </ol>
-      <button className="btn btn-primary btn-lg" onClick={onNext}>
-        {view.afterReveal === 'intro' ? t('host.topFive.next') : t('host.reveal.toStory')}
-      </button>
     </div>
   );
 }

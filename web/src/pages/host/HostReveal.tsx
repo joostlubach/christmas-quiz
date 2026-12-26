@@ -10,17 +10,18 @@ import { FamilyTree } from '../../components/FamilyTree';
 import { PriceMap } from '../../components/PriceMap';
 import { PriceList } from '../../components/PriceList';
 import { NumberGuessReveal } from './NumberGuessReveal';
+import { RestartQuestion } from './RestartQuestion';
 import { RouteReveal } from './RouteReveal';
 import { t } from '../../texts';
 
 export function HostReveal({
   view,
-  onNext,
   loadAnswer,
+  onRestart,
 }: {
   view: HostRoomView;
-  onNext: () => void;
   loadAnswer: (playerId: string) => Promise<HostPlayerAnswer>;
+  onRestart: () => void;
 }) {
   const question = view.question!;
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -46,7 +47,9 @@ export function HostReveal({
 
   return (
     <div className="page">
-      <PlayerPicker players={view.players} selectedId={selectedId} onSelect={setSelectedId} />
+      <PlayerPicker players={view.players} selectedId={selectedId} onSelect={setSelectedId}>
+        {view.guesses.length > 0 && <RestartQuestion onRestart={onRestart} />}
+      </PlayerPicker>
       <h1 className="title">{t('host.reveal.title')}</h1>
       {question.type === 'multiple_choice' && question.imageUrl && (
         <img className="question-image" src={question.imageUrl} alt="" />
@@ -132,19 +135,11 @@ export function HostReveal({
           {correctTally}
         </>
       ) : null}
-
-      <button className="btn btn-primary btn-lg" onClick={onNext}>
-        {view.afterReveal === 'story'
-          ? t('host.reveal.toStory')
-          : view.afterReveal === 'finale'
-            ? t('host.reveal.toFinale')
-            : t('host.reveal.toNextQuestion')}
-      </button>
     </div>
   );
 }
 
-// The correct options in one list, the wrong ones in a second list below it.
+// The correct options in one list, the wrong ones in a second list next to it.
 function MultiSelectTally({
   options,
   counts,
@@ -170,9 +165,9 @@ function MultiSelectTally({
     );
   };
   return (
-    <>
+    <div className="tally-columns">
       {list(true)}
       {list(false)}
-    </>
+    </div>
   );
 }

@@ -1,0 +1,271 @@
+/* The big screen. Sizes are in rem, which follows the window, so every slide
+   keeps its proportions: 1rem is 16px at 1564 × 958. */
+
+html.host-mode {
+  font-size: clamp(9px, min(1.023vw, 1.67vh), 48px);
+  /* Content is centred below the string of lights, with the same margin above and below. */
+  --margin: 1.5rem;
+  --top: calc(4.2rem + var(--margin));
+  --room: calc(100vh - var(--top) - var(--margin));
+}
+
+.host-mode body::before {
+  height: 4.7rem;
+}
+
+.host-mode .page {
+  gap: 1.25rem;
+  padding: var(--top) 1.5rem var(--margin);
+}
+
+.host-mode .title {
+  font-size: 3.4rem;
+}
+
+.host-mode .question-text {
+  max-width: 75rem;
+  margin: 0;
+  font-size: 2.6rem;
+}
+
+.host-mode .subtitle {
+  font-size: 1.3rem;
+}
+
+.host-mode .btn {
+  padding: 0.85rem 1.75rem;
+  border-radius: 0.85rem;
+}
+
+.host-mode .btn-lg {
+  padding: 1.25rem 2.5rem;
+}
+
+.host-mode .player-picker,
+.host-mode .question-restart {
+  top: 0.9rem;
+  right: 4.6rem;
+}
+
+.host-mode .player-picker > .btn,
+.host-mode .question-restart > .btn {
+  padding: 0.5rem 0.9rem;
+}
+
+.host-mode .mute-toggle {
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.3rem;
+}
+
+.host-mode .join-qr-corner img {
+  width: 6rem;
+  height: 6rem;
+}
+
+/* Story photos */
+
+.host-mode .page.story {
+  justify-content: center;
+  padding: var(--top) 2rem var(--margin);
+}
+
+.host-mode .page.story .story-photo {
+  flex: 0 1 auto;
+  max-height: var(--room);
+  border-width: 0.85rem;
+}
+
+.host-mode .page.story:has(.story-caption) .story-photo {
+  max-height: calc(var(--room) - 5.7rem);
+}
+
+.host-mode .story-caption {
+  font-size: 2.2rem;
+}
+
+/* Questions and their results */
+
+.host-mode .countdown,
+.host-mode .answer-tally-count {
+  font-size: 3.2rem;
+}
+
+.host-mode .option-grid {
+  gap: 0.75rem;
+  max-width: 56rem;
+}
+
+.host-mode .shape-btn {
+  min-height: 4rem;
+  padding: 1.25rem;
+  font-size: 1.5rem;
+}
+
+.host-mode .question-image {
+  max-height: 34vh;
+}
+
+.host-mode .tally-list {
+  max-width: 38rem;
+}
+
+.host-mode .tally-list li {
+  margin-bottom: 0.5rem;
+  padding: 0.52rem 1rem;
+  font-size: 1.15rem;
+}
+
+/* The right and the wrong ones next to each other. */
+.tally-columns {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  width: 100%;
+}
+
+.host-mode .price-map.large {
+  --map-height: calc(var(--room) - 13.5rem);
+}
+
+.host-mode .price-reveal {
+  flex-wrap: nowrap;
+  gap: 2rem;
+}
+
+.host-mode .price-list {
+  max-width: 30rem;
+}
+
+.host-mode .family-tree.large {
+  max-width: 60rem;
+  gap: 1.1rem;
+}
+
+.host-mode .family-tree.large .family {
+  width: calc(50% - 0.55rem);
+  padding: 0.9rem;
+}
+
+/* What the question is about on the left, the question itself on the right. */
+@media (min-width: 900px) {
+  .host-mode .page.with-figure {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+    align-content: center;
+    justify-items: center;
+    align-items: center;
+    column-gap: 2.5rem;
+    height: 100vh;
+    padding: var(--top) 2.5rem var(--margin);
+  }
+
+  .host-mode .with-figure > * {
+    grid-column: 2;
+  }
+
+  .host-mode .with-figure > .price-map,
+  .host-mode .with-figure > .family-tree {
+    --map-height: var(--room);
+    grid-column: 1;
+    grid-row: 1 / span 6;
+  }
+
+  .host-mode .with-figure > .question-text {
+    font-size: 2.3rem;
+  }
+}
+
+/* The way to Church: the routes to pick from, their map and its steps. */
+.host-mode .route-reveal {
+  display: grid;
+  grid-template: auto 1fr / 9rem auto;
+  justify-content: center;
+  align-items: start;
+  gap: 1rem 1.5rem;
+  max-width: none;
+}
+
+.host-mode .route-reveal-tabs {
+  flex-direction: column;
+}
+
+.host-mode .route-reveal > .hint {
+  grid-row: 2;
+}
+
+.host-mode .route-reveal > .route-map {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.host-mode .route-map-canvas {
+  width: calc((var(--room) - 13.5rem) * 1200 / 1053);
+}
+
+/* Final standings */
+
+.host-mode .podium-place {
+  min-width: 8rem;
+  padding: 0.75rem;
+  font-size: 1.2rem;
+}
+
+.host-mode .podium-place.first {
+  height: 11rem;
+}
+
+.host-mode .podium-place.second {
+  height: 8.5rem;
+}
+
+.host-mode .podium-place.third {
+  height: 6.5rem;
+}
+
+.host-mode .leaderboard-list {
+  max-width: 34rem;
+}
+
+.host-mode .leaderboard-list li {
+  margin-bottom: 0.4rem;
+  padding: 0.5rem 1rem;
+}
+
+/* Lobby */
+
+@media (min-width: 1000px) {
+  .host-mode .page.lobby {
+    grid-template-columns: auto minmax(20rem, 29rem);
+    gap: 1.25rem 2.25rem;
+    padding: var(--top) 2.25rem var(--margin);
+  }
+
+  .host-mode .lobby .collage img {
+    max-width: calc(100vw - 28rem);
+    max-height: var(--room);
+  }
+}
+
+.host-mode .lobby .card {
+  max-width: 29rem;
+  padding: 1.1rem 1.4rem;
+}
+
+.host-mode .lobby-join .qr-box img {
+  width: 11rem;
+  height: 11rem;
+}
+
+.host-mode .lobby .lobby-player {
+  font-size: 0.75rem;
+}
+
+.host-mode .lobby .lobby-player .avatar-img {
+  width: 3.4rem;
+  height: 3.4rem;
+}

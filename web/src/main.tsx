@@ -4,6 +4,8 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import './theme.css';
 import './cork.css';
+import './host.css';
+import './player.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

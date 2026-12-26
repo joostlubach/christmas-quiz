@@ -1,0 +1,93 @@
+/* Phones, in the big screen's look: paper cut-outs on cork. */
+
+.player-mode .title {
+  max-width: 94%;
+  font-size: 2rem;
+}
+
+.player-mode .title.correct {
+  color: var(--xmas-green);
+  outline-color: var(--xmas-green);
+}
+
+.player-mode .page > .question-text {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.player-mode .page > .hint {
+  margin: 8px 0 -8px;
+}
+
+.player-mode .tally-list li,
+.player-mode .rank-order-item,
+.player-mode .multi-select-option,
+.player-mode .route-list li,
+.player-mode .family {
+  border-radius: 3px;
+  box-shadow: 1px 2px 6px rgba(20, 10, 0, 0.4);
+}
+
+.player-mode .tally-list li,
+.player-mode .rank-order-item {
+  font-weight: 600;
+}
+
+.player-mode .multi-select-option,
+.player-mode .route-list li:not(.correct, .wrong),
+.player-mode .coffin-pile .coffin-name {
+  background: var(--paper);
+}
+
+.player-mode .multi-select-option.selected {
+  background: #d9efe0;
+}
+
+.player-mode .route-list li.correct {
+  background: #d2ebd0;
+}
+
+.player-mode .route-list li.wrong {
+  background: #f3cdcd;
+}
+
+.player-mode .page .hint {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Little polaroids, as in the lobby. */
+.player-mode .avatar-option {
+  gap: 4px;
+  padding: 5px 5px 4px;
+  border-radius: 0;
+  background: white;
+  box-shadow: 1px 2px 6px rgba(20, 10, 0, 0.4);
+}
+
+.player-mode .avatar-option:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.player-mode .avatar-option:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.player-mode .avatar-option.selected {
+  background: #d9efe0;
+}
+
+.player-mode .avatar-option .avatar-img {
+  max-width: none;
+  border-radius: 0;
+}
+
+.player-mode .reaction-bar {
+  background: var(--paper);
+  box-shadow: 0 -4px 12px rgba(20, 10, 0, 0.4);
+}
+
+.player-mode .reaction-btn {
+  font-weight: 700;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}

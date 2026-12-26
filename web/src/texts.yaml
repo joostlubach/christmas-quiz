@@ -47,24 +47,14 @@ host:
       close: "Close"
       remove: "Remove {name}"
 
-  category:
-    next: "Let's go! ▶"
-
-  # The slides of the story told between the questions.
-  story:
-    next: "Next ▶"
-    done: "Continue ▶"
-
   intro:
     header: "Question {number}"
-    start: "Go!"
 
   question:
     answered: "answered"
     # On a question that was answered before. Restarting wipes its answers.
     restart: "🔄 Restart question"
     confirmRestart: "Restart this question? Everyone's answers and points for it are lost."
-    toResults: "The right answer ▶"
     # Shown under the question while players answer, per question type.
     multi_select: "Select all that apply -- more than one answer may be correct!"
     price_map: "Drag each price to the right hotel on your phone!"
@@ -81,7 +71,6 @@ host:
     revealTitle: "Our top 5"
     votes: "❤️ {points}"
     noAnswers: "Nobody picked anyone. Poor Cheeses!"
-    next: "➡️ Next conundrum"
 
   reveal:
     title: "The right answer"
@@ -103,14 +92,10 @@ host:
     routeCount: "{count} got this one exactly"
     routeTab: "Route {n}"
     routeOf: "{name}'s route"
-    toStory: "📖 Continue the story"
-    toFinale: "🏆 Final standings"
-    toNextQuestion: "➡️ Next Question"
 
   # The title above it comes from credits.yaml.
   final:
     subtitle: "Final results"
-    toPhoto: "📸 Group photo"
 
   jump:
     label: "Go to slide (1–{total})"
@@ -158,7 +143,6 @@ player:
   lobby:
     title: "You're in! 🎅"
     subtitle: "Sit tight, the host will start soon..."
-    soundOn: "🔊 Turn the sound on your phone on for the full jingle!"
     playersInRoom: "{count} players in the room"
     playersInRoom_one: "{count} player in the room"
 
@@ -204,7 +188,7 @@ boards:
     placeholder: "Your guess..."
     done: "✅ Send"
   routeBuild:
-    hint: "Tap the steps in order. Steps can be used more than once."
+    hint: "Tap the steps in order, as often as you need. Drag to reorder, tap to remove."
     empty: "Your route is still empty"
     undo: "↩️ Undo"
     clear: "🗑️ Clear"

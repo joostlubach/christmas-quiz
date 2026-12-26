@@ -31,7 +31,7 @@ export function PriceMap({
       className={`price-map ${large ? 'large' : ''}`}
       style={{
         aspectRatio: String(aspectRatio),
-        width: `min(100%, calc(${large ? 70 : 58}vh * ${aspectRatio}))`,
+        width: `min(100%, calc(var(--map-height, ${large ? 70 : 58}vh) * ${aspectRatio}))`,
         backgroundImage: `url(${mapUrl})`,
       }}
       data-price-map

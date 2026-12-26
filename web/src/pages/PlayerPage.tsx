@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, isStaleSession } from '../api';
-import { keepAudioUnlocked } from '../audioUnlock';
 import { usePolling } from '../hooks/usePolling';
 import { canReact } from '../reactions';
-import { MuteToggle } from '../components/MuteToggle';
 import { ReactionBar } from '../components/ReactionBar';
 import { PlayerJoin } from './player/PlayerJoin';
 import { PlayerLobby } from './player/PlayerLobby';
@@ -40,10 +38,6 @@ export function PlayerPage() {
   }, []);
 
   useEffect(() => {
-    keepAudioUnlocked();
-  }, []);
-
-  useEffect(() => {
     if (isStaleSession(error)) {
       localStorage.removeItem(STORAGE_KEY);
       setSession(null);
@@ -62,7 +56,6 @@ export function PlayerPage() {
 
   return (
     <>
-      <MuteToggle />
       {session && !view ? (
         <div className="page">{t('common.loading')}</div>
       ) : !session || !view ? (
