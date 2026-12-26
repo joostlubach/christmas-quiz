@@ -383,9 +383,9 @@ He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon 
 >
 > It was quickly decided that the community would take in Joey and the baby. After all, there were already some who had put in their two (hundred million) cells. But: who's who?
 >
-> On your phone, drag the correct baby to the correct parents, and connect the umbilical cord to the actual birth parent.
+> On your phone, drag the right parents and baby to the right bonus parent, and connect the umbilical cord to the actual birth parent.
 >
-> **Short:** Drag each baby to the right parents, then connect the umbilical cord to the birth parent.
+> **Short:** Drag parents & babies into the correct box, then connect the umbilical cord to the birth parent.
 >
 > Who   | Child  | Parent 1 (birth) | Parent 2 |
 > ------|--------|------------------|----------|
