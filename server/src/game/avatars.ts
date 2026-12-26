@@ -1,10 +1,10 @@
 // Filenames (without extension) of images in web/public/players/ that players
-// can pick from. Joost has an image too (he shows up in questions) but hosts,
-// so he can't join. The host can add more in the lobby (see extra-players.store.ts).
+// can pick from. The host can add more in the lobby (see extra-players.store.ts).
 export const AVATAR_KEYS = [
   'bas',
-  'casper',
+  'bowie',
   'delta',
+  'gerald',
   'gokhan',
   'guus',
   'jaro',
@@ -25,6 +25,9 @@ export const AVATAR_KEYS = [
   'sven-v',
   'waldemar',
 ];
+
+// They have an image too, but don't join as players. They can be picked in a top_five.
+export const HOST_KEYS = ['casper', 'joost'];
 
 export interface AvatarView {
   key: string;

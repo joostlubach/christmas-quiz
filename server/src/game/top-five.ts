@@ -1,12 +1,15 @@
+import { AVATAR_KEYS, HOST_KEYS, avatarName } from './avatars';
 import { POINT_FACTORS } from './point-factors';
 import { scoreForAnswer } from './room.util';
 import { Candidate, Question, Room } from './types';
 
-// Who can be picked in a top_five: the host, then everyone in the room.
-// Answers are indexes into this, so whoever joins late has to come last.
+// Who can be picked in a top_five: every guest, joined or not, then whoever the
+// host added. Answers are indexes into this, so whoever joins late has to come last.
 export function topFiveCandidates(room: Room): Candidate[] {
-  const players = Object.values(room.players).sort((a, b) => a.joinedAt - b.joinedAt || a.id.localeCompare(b.id));
-  return [HOST, ...players.map(({ avatar, name }) => ({ avatar, name }))];
+  const extras = Object.values(room.players)
+    .filter(({ avatar }) => !GUESTS.some((guest) => guest.avatar === avatar))
+    .sort((a, b) => a.joinedAt - b.joinedAt || a.id.localeCompare(b.id));
+  return [...GUESTS, ...extras.map(({ avatar, name }) => ({ avatar, name }))];
 }
 
 // Drops doubles and unknown candidates.
@@ -74,5 +77,4 @@ export function randomTopFive(candidateCount: number): number[] {
 }
 
 export const TOP_SIZE = 5;
-// Doesn't join as a player, but is one of the parents.
-const HOST: Candidate = { avatar: 'joost', name: 'Joost' };
+const GUESTS: Candidate[] = [...HOST_KEYS, ...AVATAR_KEYS].map((avatar) => ({ avatar, name: avatarName(avatar) }));
