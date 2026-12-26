@@ -1,0 +1,53 @@
+.pour-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.pour-glass {
+  width: min(62vw, 34vh);
+}
+
+.pour-bottles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.pour-bottle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border: none;
+  border-left: 14px solid var(--pour-color);
+  border-radius: 3px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 1px 2px 6px rgba(20, 10, 0, 0.4);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+  touch-action: none;
+}
+
+.pour-bottle span {
+  transition: transform 0.15s;
+}
+
+.pour-bottle.pouring {
+  background: #d9efe0;
+}
+
+.pour-bottle.pouring span {
+  transform: rotate(-60deg);
+}
+
+.pour-bottle:disabled {
+  opacity: 0.5;
+}

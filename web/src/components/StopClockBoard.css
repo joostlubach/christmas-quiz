@@ -1,0 +1,48 @@
+.stop-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.stop-clock-bike {
+  font-size: 6rem;
+  line-height: 1;
+}
+
+.stop-clock-start {
+  padding: 26px 40px;
+  font-size: 1.5rem;
+}
+
+/* Covers the whole phone, so anywhere will do to stop. */
+.stop-clock-running {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  border: none;
+  color: white;
+  background: var(--xmas-dark);
+  font-family: var(--font-sans);
+  font-size: 1.3rem;
+  font-weight: 700;
+  transition: background 1s;
+  touch-action: manipulation;
+}
+
+.stop-clock-running.dark {
+  color: #777;
+  background: black;
+}
+
+.stop-clock-time {
+  font-size: 5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}

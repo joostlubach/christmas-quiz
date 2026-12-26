@@ -153,6 +153,50 @@ export interface TopFiveQuestion extends QuestionBase {
   rounds: number;
 }
 
+// Player stops a clock they can't see at `targetSec`. Past it scores nothing;
+// before it, points slide down to nothing at `maxEarlySec` early. No time factor.
+export interface StopClockQuestion extends QuestionBase {
+  type: 'stop_clock';
+  targetSec: number;
+  maxEarlySec: number;
+}
+
+// Player mixes a drink by holding down bottles. The answer is ml per ingredient.
+export interface PourQuestion extends QuestionBase {
+  type: 'pour';
+  glassMl: number;
+  ingredients: PourIngredient[];
+}
+
+export interface PourIngredient {
+  name: string;
+  color: string;
+  ml: number;
+}
+
+// Player swipes each card left (0) or right (1). Scored per card.
+export interface SwipeQuestion extends QuestionBase {
+  type: 'swipe';
+  // Left, right.
+  sides: [string, string];
+  cards: SwipeCard[];
+}
+
+export interface SwipeCard {
+  name: string;
+  side: 0 | 1;
+}
+
+// Everyone secretly answers yes (1) or no (0), then guesses how many said yes
+// (see taboo.ts). The answer is both, in that order.
+export interface TabooQuestion extends QuestionBase {
+  type: 'taboo';
+  maxOff: number;
+  // Which one it is, out of how many in a row.
+  round: number;
+  rounds: number;
+}
+
 export interface Candidate {
   avatar: string;
   name: string;
@@ -166,7 +210,11 @@ export type Question =
   | PriceMapQuestion
   | NumberGuessQuestion
   | RouteBuildQuestion
-  | TopFiveQuestion;
+  | TopFiveQuestion
+  | StopClockQuestion
+  | PourQuestion
+  | SwipeQuestion
+  | TabooQuestion;
 
 // Plain `Omit<Question, K>` doesn't distribute over the union and collapses
 // to the shared shape, losing the type-specific fields -- this does.
@@ -253,6 +301,10 @@ export type HostQuestionView = DistributiveOmit<
   | (Omit<NumberGuessQuestion, 'correctNumber'> & { correctNumber?: number })
   | (Omit<RouteBuildQuestion, 'routes'> & { routes?: number[][] })
   | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[]; correctTies?: number[] })
+  | StopClockQuestion
+  | (Omit<PourQuestion, 'ingredients'> & { ingredients: Omit<PourIngredient, 'ml'>[]; recipe?: number[] })
+  | (Omit<SwipeQuestion, 'cards'> & { cards: string[]; correctSides?: number[] })
+  | TabooQuestion
   | TopFiveQuestion,
   'category' | 'story' | 'storyAfter'
 >;
@@ -264,6 +316,8 @@ export interface HostGuess {
   value: number;
   correct: boolean;
   pointsAwarded: number;
+  // Only for a pour, to show everyone's glass.
+  selection?: number[];
 }
 
 // `intro` stands for the next question or act; `finale` for the final standings.
@@ -309,6 +363,10 @@ export type PlayerQuestionView = DistributiveOmit<
   | Omit<NumberGuessQuestion, 'correctNumber'>
   | Omit<RouteBuildQuestion, 'routes'>
   | (Omit<FamilyTreeQuestion, 'families'> & { families: Omit<Family, 'kids'>[]; babies: string[] })
+  | StopClockQuestion
+  | (Omit<PourQuestion, 'ingredients'> & { ingredients: Omit<PourIngredient, 'ml'>[] })
+  | (Omit<SwipeQuestion, 'cards'> & { cards: string[] })
+  | TabooQuestion
   | TopFiveQuestion,
   'category' | 'story' | 'storyAfter'
 >;

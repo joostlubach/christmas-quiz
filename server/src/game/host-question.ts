@@ -94,6 +94,53 @@ export function hostQuestionView(question: Question | null, revealed: boolean): 
         timeLimitSec: question.timeLimitSec,
         points: question.points,
       };
+    } else if (question.type === 'stop_clock') {
+      hostQuestion = {
+        id: question.id,
+        type: 'stop_clock',
+        title: question.title,
+        text: question.text,
+        targetSec: question.targetSec,
+        maxEarlySec: question.maxEarlySec,
+        timeLimitSec: question.timeLimitSec,
+        points: question.points,
+      };
+    } else if (question.type === 'pour') {
+      hostQuestion = {
+        id: question.id,
+        type: 'pour',
+        title: question.title,
+        text: question.text,
+        glassMl: question.glassMl,
+        ingredients: question.ingredients.map(({ ml: _, ...ingredient }) => ingredient),
+        timeLimitSec: question.timeLimitSec,
+        points: question.points,
+        ...(revealed ? { recipe: question.ingredients.map(({ ml }) => ml) } : {}),
+      };
+    } else if (question.type === 'swipe') {
+      hostQuestion = {
+        id: question.id,
+        type: 'swipe',
+        title: question.title,
+        text: question.text,
+        sides: question.sides,
+        cards: question.cards.map(({ name }) => name),
+        timeLimitSec: question.timeLimitSec,
+        points: question.points,
+        ...(revealed ? { correctSides: question.cards.map(({ side }) => side) } : {}),
+      };
+    } else if (question.type === 'taboo') {
+      hostQuestion = {
+        id: question.id,
+        type: 'taboo',
+        title: question.title,
+        text: question.text,
+        maxOff: question.maxOff,
+        round: question.round,
+        rounds: question.rounds,
+        timeLimitSec: question.timeLimitSec,
+        points: question.points,
+      };
     } else {
       hostQuestion = {
         id: question.id,

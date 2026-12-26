@@ -37,43 +37,41 @@ To prepare for their Stag & Doe Party, Joey (17) and Mary (14) decided to head o
 
 This was all way too expensive for Joey and Mary. Sure, Joey had just been promoted to assistant manager at McDonald's, but even with his grandiose salary, he could not afford any of these hotels in Amsterdam. Not even the citizenM South hotel. So they did what anybody in 2026 would do. They turned to Claude for alternatives.
 
-> **❓ Question: Claude will know**
+> **❓ Question: Hallucinaitions**
 >
-> Joey and Mary aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. In 2025, 19% of Dutch people of Mary's age or older used some form of generative AI at least once a week. What was this figure in 2026?
+> Joey and Mary aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. But as we all know, AI is not always to be trusted. Claude came up with some tips for things to do in Amsterdam. Tick the _real_ ones. A wrong one cancels out a right one!
 >
-> **Short:** In 2025, 19% of Dutch people aged 14 or older used generative AI at least once a week. What was it in 2026?
+> **Short:** Which of these AI generated things to do in Amsterdam is real, and which ones are hallucinated? Tick the _real_ ones.
 >
-> - 27%
-> - 33%
-> - 40% [correct]
-> - 52%
+> - A boat full of stray cats [correct]
+> - A canal lane reserved for swans
+> - A bronze breast in the pavement by the Oude Kerk [correct]
+> - A tram with a sauna on board
+> - A museum in honour of a dead ginger cat [correct]
+> - A statue of a stroopwafel on Dam Square
+> - A tunnel under the IJ, built for cheese carts
+> - A cellar museum of art that glows in the dark [correct]
 >
-> **Scoring:** 500 for correct answer  
-> **Time limit:** 20 seconds
+> **Scoring:** 250 for each correct answer, a wrong one cancels out a right one  
+> **Time limit:** 45 seconds
 
 > **🖼️ Slide: Bike parking**
 >
 > **Image:** ![Bike parking](web/public/images/bike-parking.jpg)
 
-As Joey and Mary had never learned to spell, and Claude is not the type of entity to say things like "wtf do you mean?", Claude had mistaken their query as one for a place to store their bikes, and suggested to them the underground fietsenstalling at Centraal Station. They read "the first 24 hours are free" and they immediately decided that this is where they'd be staying.
+As Joey and Mary had never learned to spell properly, and Claude is not the type of entity to say things like "wtf do you mean?", Claude had mistaken their query for lodging as one for a place to store their bikes, and suggested to them the underground fietsenstalling at Centraal Station. They read "the first 24 hours are free" and they immediately decided that this is where they'd be staying.
 
-> **❓ Question: There's always place in the stalling**
+> **❓ Question: The first 24 hours are free**
 >
-> How many bikes fit in the bike parking?
+> Let's see how good you are in estimating time. We don't have 24 hours, so we'll do 24 seconds.
+> Park your bike on your phone, and the clock starts. After a few seconds, your screen goes dark. Get your bike out as close to 24 seconds as you can. But stay even a moment too long, and you get nothing.
 >
-> **Short:** How many bikes fit in the bike parking at Centraal Station?
+> **Short:** Get your bike out as close to 24 seconds as you can. Too late? No points!
 >
-> - 7000 [correct]
-> - 5000
-> - 2000
-> - 500
->
-> **Scoring:** 500 for correct answer  
-> **Time limit:** 20 seconds
-
-Dear friends, this is the end of act 1. What will happen to Joey and Mary in Amsterdam? Who will they encounter, and what of the Christmas Miracle? We will continue after the first course.
-
-## Act 2 - Amsterdam's harsh
+> **Question type:** Stop the clock  
+> **Correct answer:** 24 seconds  
+> **Scoring:** 1000 if spot on, then -100 for every second too early. Too late? 0 points. Being quick doesn't earn extra.  
+> **Time limit:** 45 seconds
 
 > **🖼️ Slide: Flixbus**
 >
@@ -83,27 +81,38 @@ As the Flixbus with Joey (18, he had his birthday in November) and Mary (still 1
 
 Arrived at Central Station, they quickly realized their mistake; this was no place to stay for the weekend. Disillusioned, Joey and Mary decided to rent a bicycle and head into town.
 
-> **❓ Question: Bike rentals**
->
-> Which of these bicycle rental places can _not_ be found at Amsterdam Central Station?
->
-> **Short:** Which of these bike rentals is _not_ at Amsterdam Central Station?
->
-> - Yellow Bike
-> - Black Bikes
-> - A-Bike
-> - Bike City [correct]
->
-> **Scoring:** 500 for correct answer  
-> **Time limit:** 20 seconds
-
 > **🖼️ Slide: PRIK**
 >
 > **Image:** ![PRIK](web/public/images/prik.jpeg)
 
 As they cycled through Spuistraat, Mary noticed a pinkly lit terrace: hey, look "PRIK", she remarked. Joey was offended: "why are you calling me a prick?" The first cracks in their relationship started to appear. 
 
-They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. "Beer!?" a bear said. "Not beer, have a cosmopolitan." It was the best drink Joey'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
+They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. "Beer!?" a bear said. "Not beer, have a cosmopolitan."
+
+> **❓ Question: Not beer**
+>
+> The bears wouldn't just hand Joey a cosmopolitan. They'd teach him how to make one.
+>
+> On your phone, hold down a bottle to pour. There are four ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass.
+>
+> **Short:** Pour the perfect cosmopolitan. Hold a bottle to pour. No undo!
+>
+> | Ingredient      | Amount |
+> |-----------------|--------|
+> | Lemon vodka     |  40 ml |
+> | Triple sec      |  15 ml |
+> | Lime juice      |  15 ml |
+> | Cranberry juice |  30 ml |
+>
+> **Question type:** Pour  
+> **Scoring:** 1000 for the exact recipe, less the further off. Each ingredient counts for 250.  
+> **Time limit:** 45 seconds
+
+It was the best drink Joey'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
+
+Dear friends, this is the end of act 1. What will happen to Joey and Mary in Amsterdam? Who will they encounter, and what of the Christmas Miracle? We will continue after the first course.
+
+## Act 2 - Drifting apart
 
 > **🖼️ Slide: Reguliersdwarsstraat**
 >
@@ -112,6 +121,38 @@ They decided to sit down. A bunch of bears at a table offered Joey a drink, flat
 After a while, Mary got bothered, and dragged Joey away from the terrace. They cycled on, across Spui and stopped briefly at Koningsplein. Mary saw a street sign: "Regular bar street" it seemed to say (remember that Joey & Mary were not all too good at spelling). She sighed in relief. A regular bar is all she wanted. "Hey look Joey, why don't we get a drink here and watch a football match?"
 
 They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary responded angrily: "I never want you to say that word again! It's forbidden from here on out!", so they went to Taboo.
+
+> **❓ Question: Taboo**
+>
+> Speaking of taboos, let's see about our own taboos. You'll get a question, and you answer it honestly, with yes or no. Nobody will ever see what you said: not on the screen, not on your phone. Then you guess how many people in this room said yes.
+>
+> Have you ever blocked someone in this room on an app?
+>
+> **Short:** Have you ever blocked someone in this room on an app?
+>
+> **Question type:** Taboo (answer yes or no in secret, then guess how many said yes)  
+> **Scoring:** 500 if spot on, then -100 for every one off  
+> **Time limit:** 30 seconds
+
+> **❓ Question: Taboo**
+>
+> Have you kissed more than five people in this room?
+>
+> **Short:** Have you kissed more than five people in this room?
+>
+> **Question type:** Taboo (answer yes or no in secret, then guess how many said yes)  
+> **Scoring:** 500 if spot on, then -100 for every one off  
+> **Time limit:** 30 seconds
+
+> **❓ Question: Taboo**
+>
+> Have you ever faked an orgasm to get home earlier?
+>
+> **Short:** Have you ever faked an orgasm to get home earlier?
+>
+> **Question type:** Taboo (answer yes or no in secret, then guess how many said yes)  
+> **Scoring:** 500 if spot on, then -100 for every one off  
+> **Time limit:** 30 seconds
 
 In Taboo, instead of a football match, an episode of RuPaul's Drag Race was being displayed. A re-run from season 10. "Season 10?" Mary asked. "If that's a re-run, then how many seasons have there been?"
 
@@ -357,20 +398,6 @@ Soon they'd arrive at 2e Schinkelstraat. Penny said: "Heya guys, this is Joey. H
 
 As it happened, everyone was gathered already for a random celebration dinner on December 27th. This had been a tradition, although there was not really anything to celebrate. As Joey entered the room, Penny noticed a stream of water emerging from between his legs. Damn, just in time baby, there's the baby! Joey was laid down on the boardroom table and Penny told him to start pushing.
 
-> **❓ Minigame: Ranking the parents**
->
-> Raising a child is not a trivial task. Soon, Baby Cheeses will be Teenage Cheeses. Who should be Baby Cheeses' go-to chosen parent for which typical teenage conundrum? Let's do RANKING OF THE PARENTS.
->
-> On your phone, for each of the following conundrum, make a top 5 of who of us is best suited to help Teenage Cheeses.
->
-> **Conundrum 1:** Cheeses just got dumped, oww baby, and needs a soothing word.
-> **Conundrum 2:** Cheeses has a very hard time with maths in school. Which parent should help him out with this homework?
-> **Conundrum 3:** Cheeses has finished high school. He's in doubt what to study. Should he stay in Amsterdam, or go abroad?
-> **Conundrum 4:** Cheeses is invited to a halloween party, and needs a killer costume.
->
-> **Scoring:** These count as 4 questions. Scoring is dependent on how aligned you are with the average outcome of all players. Full alignment per conundrum: 1000 points.
-> **Time limit:** 60 seconds
-
 > **🖼️ Slide: Joey & Baby**
 >
 > **Image:** ![Joey & Baby](web/public/images/joey-baby.jpg)
@@ -381,9 +408,45 @@ Meanwhile, dinner was nearing an end. There was a worry that the people who'd be
 >
 > **Image:** ![Cheese platter](web/public/images/cheese-platter.jpg)
 
-And thus it came to pass that the baby was named Cheeses.
+And thus it came to pass that the baby was named Cheeses. Penny Wise especially thought this was a great name, as it reminded her of some well known drag queens.
+
+> **❓ Question: Drag queen or cheese?**
+>
+> What are the drag queens Penny is thinking of, and which ones are real cheeses?
+>
+> **Short:** Swipe left for a drag queen, right for a cheese.
+>
+> | Name             | Queen or cheese |
+> |------------------|-----------------|
+> | Ginger Johnson   | Queen           |
+> | Stinking Bishop  | Cheese          |
+> | Black Bomber     | Cheese          |
+> | Kate Butch       | Queen           |
+> | Drunken Goat     | Cheese          |
+> | Cheddar Gorgeous | Queen           |
+> | Fat Bottom Girl  | Cheese          |
+> | Baga Chipz       | Queen           |
+> | Red Dragon       | Cheese          |
+> | DeDeLicious      | Queen           |
+>
+> **Question type:** Swipe  
+> **Scoring:** 100 per name  
+> **Time limit:** 30 seconds
 
 From this day on, the community finally had something to celebrate on December 27th: the acceptance of Joey and baby Cheeses into their midst.
+
+> **❓ Minigame: Ranking the parents**
+>
+> Raising a child is not a trivial task. Soon, Baby Cheeses will be Teenage Cheeses. Who should be Baby Cheeses' go-to chosen parent for which typical teenage conundrum? Let's do RANKING OF THE PARENTS.
+>
+> On your phone, for each of the following conundrum, make a top 5 of who of us is best suited to help Teenage Cheeses.
+>
+> **Conundrum 1:** Cheeses just got dumped, oww baby, and needs a soothing word.
+> **Conundrum 2:** Cheeses has a very hard time with maths in school. Which parent should help him out with this homework?
+> **Conundrum 3:** Cheeses is invited to a halloween party, and needs a killer costume.
+>
+> **Scoring:** These count as 3 questions. Scoring is dependent on how aligned you are with the average outcome of all players. Full alignment per conundrum: 1000 points.
+> **Time limit:** 60 seconds
 
 > **🖼️ Slide: Mary in Manchester**
 >

@@ -9,7 +9,7 @@ import { RouteStepIcon } from '../../components/RouteStepIcon';
 import { formatPrice } from '../../priceMap';
 import { t } from '../../texts';
 import { RestartQuestion } from './RestartQuestion';
-import { topFiveHeader } from './topFiveHeader';
+import { roundHeader } from './roundHeader';
 
 // Answering is open; the server moves on to the reveal once time is up or everyone has answered.
 // No tallies here: they'd give slower players hints.
@@ -32,8 +32,8 @@ export function HostQuestion({
         </div>
       )}
       <div className="hint">
-        {question.type === 'top_five'
-          ? topFiveHeader(view, question)
+        {question.type === 'top_five' || question.type === 'taboo'
+          ? roundHeader(view, question)
           : t('host.questionHeader', {
               number: view.currentQuestionIndex + 1,
               total: view.totalQuestions,
@@ -47,7 +47,10 @@ export function HostQuestion({
       )}
       {view.questionStartedAt !== null && (
         <div className="answer-status">
-          <Countdown startedAt={view.questionStartedAt} timeLimitSec={question.timeLimitSec} />
+          {/* A clock on screen would give a stop_clock away. */}
+          {question.type !== 'stop_clock' && (
+            <Countdown startedAt={view.questionStartedAt} timeLimitSec={question.timeLimitSec} />
+          )}
           <div className="answer-tally">
             <span className="answer-tally-count">
               {view.answeredCount} / {view.playerCount}
@@ -66,6 +69,12 @@ export function HostQuestion({
         <p className="subtitle">{t(question.look === 'coffin' ? 'host.question.coffin' : 'host.question.multi_select')}</p>
       ) : question.type === 'top_five' ? (
         <p className="subtitle">{t('host.topFive.instruction')}</p>
+      ) : question.type === 'stop_clock' || question.type === 'pour' || question.type === 'taboo' ? (
+        <p className="subtitle">{t(`host.question.${question.type}`)}</p>
+      ) : question.type === 'swipe' ? (
+        <p className="subtitle">
+          {t('host.question.swipe', { left: question.sides[0], right: question.sides[1] })}
+        </p>
       ) : question.type === 'number_guess' ? (
         <p className="subtitle">{t('host.question.number_guess')}</p>
       ) : question.type === 'family_tree' ? (

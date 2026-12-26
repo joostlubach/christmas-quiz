@@ -1,0 +1,33 @@
+.pour-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2vh 1.2vw;
+  max-width: 92vw;
+}
+
+.pour-gallery figure {
+  width: 7.4vw;
+  margin: 0;
+  padding: 0.6vw;
+  background: var(--paper);
+  box-shadow: var(--paper-shadow);
+}
+
+.pour-gallery figure.best {
+  background: var(--gold);
+}
+
+.pour-gallery svg {
+  display: block;
+  height: 9.5vh;
+  margin: 0 auto;
+}
+
+.pour-gallery figcaption {
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

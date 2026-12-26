@@ -10,6 +10,9 @@ import { FamilyTree } from '../../components/FamilyTree';
 import { PriceMap } from '../../components/PriceMap';
 import { PriceList } from '../../components/PriceList';
 import { NumberGuessReveal } from './NumberGuessReveal';
+import { PourReveal } from './PourReveal';
+import { StopClockReveal } from './StopClockReveal';
+import { SwipeReveal } from './SwipeReveal';
 import { RestartQuestion } from './RestartQuestion';
 import { RouteReveal } from './RouteReveal';
 import { t } from '../../texts';
@@ -110,6 +113,25 @@ export function HostReveal({
             counts={view.optionCounts}
             correctIndexes={question.correctIndexes ?? []}
             order={question.revealOrder}
+          />
+          {correctTally}
+        </>
+      ) : question.type === 'stop_clock' ? (
+        <StopClockReveal targetSec={question.targetSec} guesses={view.guesses} />
+      ) : question.type === 'pour' ? (
+        <PourReveal
+          ingredients={question.ingredients}
+          recipe={question.recipe ?? []}
+          glassMl={question.glassMl}
+          guesses={view.guesses}
+        />
+      ) : question.type === 'swipe' ? (
+        <>
+          <SwipeReveal
+            cards={question.cards}
+            sides={question.sides}
+            correctSides={question.correctSides ?? []}
+            counts={view.optionCounts}
           />
           {correctTally}
         </>

@@ -20,6 +20,10 @@ import { multiSelectTotal, scoreMultiSelect } from './multi-select';
 import { scoreNumberGuess } from './number-guess';
 import { babyNames, correctTies, countRightTies } from './family-tree';
 import { scoreRoute } from './route-build';
+import { scoreStopClock } from './stop-clock';
+import { scorePour } from './pour';
+import { countRightSwipes } from './swipe';
+import { NO_GUESS, scoreTaboos, tallyTaboo, withoutConfession } from './taboo';
 import { hostQuestionView } from './host-question';
 import {
   AfterReveal,
@@ -294,6 +298,40 @@ export class GameService {
       // Depends on everyone's answers: see scoreTopFives.
       correct = false;
       pointsAwarded = 0;
+    } else if (question.type === 'stop_clock') {
+      if (typeof answer !== 'number') throw new ForbiddenException('Wrong answer shape for this question');
+      value = answer;
+      const scored = scoreStopClock(value, question);
+      correct = scored.correct;
+      // No time factor: being quick is the opposite of the point.
+      pointsAwarded = Math.round(question.points * scored.share);
+    } else if (question.type === 'pour') {
+      if (!Array.isArray(answer)) {
+        throw new ForbiddenException('Wrong answer shape for this question');
+      }
+      selection = answer.slice(0, question.ingredients.length);
+      const scored = scorePour(selection, question.ingredients);
+      value = Math.round(scored.share * 100);
+      correct = scored.correct;
+      pointsAwarded = scoreForAnswer(Math.round(question.points * scored.share), question.timeLimitSec, elapsedMs);
+    } else if (question.type === 'swipe') {
+      if (!Array.isArray(answer)) {
+        throw new ForbiddenException('Wrong answer shape for this question');
+      }
+      const total = question.cards.length;
+      selection = answer.slice(0, total);
+      value = countRightSwipes(selection, question.cards);
+      correct = value === total;
+      pointsAwarded = scoreForAnswer(Math.round((question.points * value) / total), question.timeLimitSec, elapsedMs);
+    } else if (question.type === 'taboo') {
+      if (!Array.isArray(answer) || (answer[0] !== 0 && answer[0] !== 1)) {
+        throw new ForbiddenException('Wrong answer shape for this question');
+      }
+      value = Math.max(NO_GUESS, answer[1] ?? NO_GUESS);
+      selection = [answer[0], value];
+      // Depends on everyone's answers: see scoreTaboos.
+      correct = false;
+      pointsAwarded = 0;
     } else {
       if (typeof answer !== 'number') throw new ForbiddenException('Wrong answer shape for this question');
       value = answer;
@@ -355,6 +393,7 @@ export class GameService {
     const question = room.questions[room.currentQuestionIndex];
     if (!player || !question) throw new NotFoundException('No such player or question');
     const revealed = room.status === 'reveal' || room.status === 'ended';
+    if (question.type === 'taboo') throw new ForbiddenException("That's between them and Penny");
     return {
       playerId,
       name: player.name,
@@ -375,6 +414,7 @@ export class GameService {
 
   private toHostView(room: Room): HostRoomView {
     scoreTopFives(room);
+    scoreTaboos(room);
     const deck = buildDeck(room.questions);
     const question = room.questions[room.currentQuestionIndex] ?? null;
     const revealed = room.status === 'reveal' || room.status === 'ended';
@@ -423,6 +463,13 @@ export class GameService {
           )
         : question.type === 'top_five'
         ? tallyTopFive(room, question.id)
+        : question.type === 'swipe'
+        ? question.cards.map(
+            (card, i) =>
+              Object.values(room.players).filter((p) => p.answers[question.id]?.selection?.[i] === card.side).length,
+          )
+        : question.type === 'taboo'
+        ? tallyTaboo(room, question.id)
         : [];
     const guesses: HostGuess[] =
       question && revealed
@@ -435,6 +482,7 @@ export class GameService {
               value: p.answers[question.id].value,
               correct: p.answers[question.id].correct,
               pointsAwarded: p.answers[question.id].pointsAwarded,
+              ...(question.type === 'pour' ? { selection: p.answers[question.id].selection } : {}),
             }))
         : [];
 
@@ -463,6 +511,7 @@ export class GameService {
 
   private toPlayerView(room: Room, player: Player): PlayerRoomView {
     scoreTopFives(room);
+    scoreTaboos(room);
     const question = room.questions[room.currentQuestionIndex] ?? null;
     const status = playerStatus(room);
     const revealed = status === 'reveal' || status === 'ended';
@@ -560,7 +609,52 @@ export class GameService {
           timeLimitSec: question.timeLimitSec,
           points: question.points,
         };
-      }
+      } else if (question.type === 'stop_clock') {
+          playerQuestion = {
+            id: question.id,
+            type: 'stop_clock',
+            title: question.title,
+            text: question.playerText ?? question.text,
+            targetSec: question.targetSec,
+            maxEarlySec: question.maxEarlySec,
+            timeLimitSec: question.timeLimitSec,
+            points: question.points,
+          };
+        } else if (question.type === 'pour') {
+          playerQuestion = {
+            id: question.id,
+            type: 'pour',
+            title: question.title,
+            text: question.playerText ?? question.text,
+            glassMl: question.glassMl,
+            ingredients: question.ingredients.map(({ ml: _, ...ingredient }) => ingredient),
+            timeLimitSec: question.timeLimitSec,
+            points: question.points,
+          };
+        } else if (question.type === 'swipe') {
+          playerQuestion = {
+            id: question.id,
+            type: 'swipe',
+            title: question.title,
+            text: question.playerText ?? question.text,
+            sides: question.sides,
+            cards: question.cards.map(({ name }) => name),
+            timeLimitSec: question.timeLimitSec,
+            points: question.points,
+          };
+        } else if (question.type === 'taboo') {
+          playerQuestion = {
+            id: question.id,
+            type: 'taboo',
+            title: question.title,
+            text: question.playerText ?? question.text,
+            maxOff: question.maxOff,
+            round: question.round,
+            rounds: question.rounds,
+            timeLimitSec: question.timeLimitSec,
+            points: question.points,
+          };
+        }
     }
 
     let correctValue: number | null = null;
@@ -574,8 +668,11 @@ export class GameService {
       else if (question.type === 'family_tree') correctValue = correctTies(question.families).length * 2;
       else if (question.type === 'rank_order') correctValue = question.items.length;
       else if (question.type === 'price_map') correctValue = question.hotels.length;
+      else if (question.type === 'swipe') correctValue = question.cards.length;
       else correctValue = 1;
     }
+
+    const lastResult = (question && player.answers[question.id]) ?? null;
 
     return {
       status,
@@ -587,7 +684,7 @@ export class GameService {
       candidates: question?.type === 'top_five' ? topFiveCandidates(room) : [],
       topFive: question?.type === 'top_five' && revealed ? groupTopFive(room, question.id) : [],
       hasAnswered: question ? Boolean(player.answers[question.id]) : false,
-      lastResult: question ? player.answers[question.id] ?? null : null,
+      lastResult: lastResult && question?.type === 'taboo' ? withoutConfession(lastResult) : lastResult,
       avatar: player.avatar,
       correctValue,
       score: player.score,

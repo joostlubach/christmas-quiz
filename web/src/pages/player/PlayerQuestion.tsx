@@ -10,6 +10,10 @@ import { CoffinBoard } from '../../components/CoffinBoard';
 import { NumberGuessBoard } from '../../components/NumberGuessBoard';
 import { RouteBuildBoard } from '../../components/RouteBuildBoard';
 import { TopFiveBoard } from '../../components/TopFiveBoard';
+import { PourBoard } from '../../components/PourBoard';
+import { StopClockBoard } from '../../components/StopClockBoard';
+import { SwipeBoard } from '../../components/SwipeBoard';
+import { TabooBoard } from '../../components/TabooBoard';
 import { t } from '../../texts';
 
 export function PlayerQuestion({
@@ -35,7 +39,10 @@ export function PlayerQuestion({
 
   return (
     <div className="page">
-      <Countdown startedAt={startedAt} timeLimitSec={question.timeLimitSec} floating />
+      {/* A clock on screen would give a stop_clock away. */}
+      {question.type !== 'stop_clock' && (
+        <Countdown startedAt={startedAt} timeLimitSec={question.timeLimitSec} floating />
+      )}
       <h1 className="question-text player"><QuestionText text={question.text} /></h1>
       {question.type === 'multiple_choice' && question.imageUrl && (
         <img className="question-image" src={question.imageUrl} alt="" />
@@ -87,6 +94,41 @@ export function PlayerQuestion({
       {question.type === 'top_five' && (
         <TopFiveBoard
           candidates={view.candidates}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={onAnswer}
+        />
+      )}
+
+      {question.type === 'stop_clock' && (
+        <StopClockBoard startedAt={startedAt} timeLimitSec={question.timeLimitSec} onSubmit={onAnswer} />
+      )}
+
+      {question.type === 'pour' && (
+        <PourBoard
+          ingredients={question.ingredients}
+          glassMl={question.glassMl}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={onAnswer}
+        />
+      )}
+
+      {question.type === 'swipe' && (
+        <SwipeBoard
+          cards={question.cards}
+          sides={question.sides}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={onAnswer}
+        />
+      )}
+
+      {question.type === 'taboo' && (
+        <TabooBoard
+          // A fresh one for each round.
+          key={question.id}
+          playerCount={view.playerCount}
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
           onSubmit={onAnswer}

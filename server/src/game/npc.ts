@@ -6,6 +6,9 @@ import { correctTies, countRightTies, tie } from './family-tree';
 import { scoreNumberGuess } from './number-guess';
 import { scoreRoute } from './route-build';
 import { randomTopFive, topFiveCandidates } from './top-five';
+import { scoreStopClock } from './stop-clock';
+import { scorePour } from './pour';
+import { countRightSwipes } from './swipe';
 import { Player, PlayerAnswer, Question, Room } from './types';
 
 // Plays a random guest who hasn't joined yet. Null when everyone has.
@@ -39,7 +42,7 @@ export function planNpcAnswers(room: Room, question: Question): Record<string, P
         ? burstAtMs + (Math.random() - 0.5) * NPC_BURST_SPREAD_MS
         : (0.1 + Math.random() * 0.85) * limitMs;
     const at = Math.round(Math.max(500, Math.min(limitMs - 500, answeredAtMs)));
-    plan[player.id] = question.type === 'top_five' ? randomTopFiveAnswer(room, at) : randomAnswer(question, at);
+    plan[player.id] = question.type === 'top_five' ? randomTopFiveAnswer(room, at) : question.type === 'taboo' ? randomTabooAnswer(room, at) : randomAnswer(question, at);
   }
   return plan;
 }
@@ -61,6 +64,11 @@ export function answerForNpcs(room: Room, question: Question, elapsedMs = Infini
 function randomTopFiveAnswer(room: Room, answeredAtMs: number): PlayerAnswer {
   const selection = randomTopFive(topFiveCandidates(room).length);
   return { answeredAtMs, value: selection.length, correct: false, pointsAwarded: 0, selection };
+}
+
+function randomTabooAnswer(room: Room, answeredAtMs: number): PlayerAnswer {
+  const guess = Math.floor(Math.random() * (Object.keys(room.players).length + 1));
+  return { answeredAtMs, value: guess, correct: false, pointsAwarded: 0, selection: [Math.random() < 0.4 ? 1 : 0, guess] };
 }
 
 // Roughly plausible, so the reveal screens look sensible too.
@@ -120,6 +128,21 @@ function randomAnswer(question: Question, answeredAtMs: number): PlayerAnswer {
     const count = countRightTies(ties, question.families);
     const total = ties.length * 2;
     return { ...withShare(count / total, count, count === total), selection: ties };
+  }
+  if (question.type === 'stop_clock') {
+    const value = Math.round((question.targetSec + (Math.random() - 0.6) * question.maxEarlySec) * 1000);
+    const { share, correct } = scoreStopClock(value, question);
+    return { answeredAtMs, value, correct, pointsAwarded: Math.round(question.points * share) };
+  }
+  if (question.type === 'pour') {
+    const selection = question.ingredients.map(({ ml }) => Math.round(ml * (0.5 + Math.random())));
+    const { share, correct } = scorePour(selection, question.ingredients);
+    return { ...withShare(share, Math.round(share * 100), correct), selection };
+  }
+  if (question.type === 'swipe') {
+    const selection = question.cards.map(({ side }) => (Math.random() < NPC_RIGHT_CHANCE ? side : 1 - side));
+    const count = countRightSwipes(selection, question.cards);
+    return { ...withShare(count / selection.length, count, count === selection.length), selection };
   }
   const share = Math.random() < NPC_RIGHT_CHANCE ? 0.4 + Math.random() * 0.6 : Math.random() * 0.3;
   // Only multi_select gets here, and its reveal doesn't show the value.

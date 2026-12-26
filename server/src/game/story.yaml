@@ -16,24 +16,31 @@ hotels:
     - image: /images/joey-mary.jpeg
       caption: Joey (17) and Mary (14)
 
-genAi:
+claudeTips:
   before:
     - /images/internet-cafe.jpg # They turn to Claude for alternatives
 
-bikeParking:
+bikeTimer:
   before:
     - /images/bike-parking.jpg # Claude suggests the fietsenstalling
-  after:
-    - /images/bike-parking.jpg # Bike parking (repeated)
 
-bikeRental:
+# Act 1 ends at PRIK.
+cosmopolitan:
   before:
     - /images/coach.jpg # The Flixbus pulls into Sloterdijk
+    - /images/prik.jpeg # PRIK, the bears and the cosmopolitan
+  after:
+    - /images/prik.jpeg # PRIK (repeated)
+
+taboo1:
+  before:
+    - /images/reguliers.jpeg # Reguliersdwarsstraat: Exit and Taboo
+
+taboo3:
+  after:
+    - /images/reguliers.jpeg # Reguliersdwarsstraat (repeated): Drag Race is on
 
 dragRace:
-  before:
-    - /images/prik.jpeg # PRIK, the bears and the cosmopolitan
-    - /images/reguliers.jpeg # Reguliersdwarsstraat: Exit, Taboo and Drag Race
   after:
     - /images/reguliers.jpeg # Reguliersdwarsstraat (repeated)
 
@@ -71,11 +78,16 @@ whosWho:
   after:
     - /images/water-breaking.jpg # Joey's waters break
 
-# After the last conundrum of the minigame.
-conundrum4:
-  after:
+queenOrCheese:
+  before:
     - /images/joey-baby.jpg # Joey & baby Cheeses
     - /images/cheese-platter.jpg # Bas in the doorway: "Cheeses?"
+  after:
+    - /images/cheese-platter.jpg # Cheese platter (repeated)
+
+# After the last conundrum of the minigame.
+conundrum3:
+  after:
     - /images/mary-manchester.jpg # Mary back in Manchester, with fish & chips
     - groupPhoto: waiting # The group photo, with Penny, Cheeses and Fairy Halsema
     - groupPhoto: photo

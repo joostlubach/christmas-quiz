@@ -5,7 +5,7 @@ import { sampleQuestions } from './questions.sample';
 export class QuestionsController {
   @Get()
   list() {
-    // A top five needs a room full of people to pick from.
-    return sampleQuestions.filter((question) => question.type !== 'top_five');
+    // A top five and a taboo need a room full of people.
+    return sampleQuestions.filter((question) => question.type !== 'top_five' && question.type !== 'taboo');
   }
 }

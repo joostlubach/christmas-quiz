@@ -1,6 +1,6 @@
 import { HostRoomView } from '../../types';
 import { t } from '../../texts';
-import { topFiveHeader } from './topFiveHeader';
+import { roundHeader } from './roundHeader';
 
 // Just the question's number and title, while the host reads out the long prompt; phones say "look at the screen".
 export function HostIntro({ view }: { view: HostRoomView }) {
@@ -9,8 +9,8 @@ export function HostIntro({ view }: { view: HostRoomView }) {
     <div className="page">
       <div className="intro-header">
         <div className="hint">
-          {question.type === 'top_five'
-            ? topFiveHeader(view, question)
+          {question.type === 'top_five' || question.type === 'taboo'
+            ? roundHeader(view, question)
             : t('host.intro.header', { number: view.currentQuestionIndex + 1 })}
         </div>
       </div>

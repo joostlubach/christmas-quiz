@@ -52,6 +52,9 @@ export function OwnAnswer({ question, answer }: { question: HostQuestionView; an
         />
       );
     }
+    // The guess; what they confessed isn't shown to anyone.
+    case 'taboo':
+      return answer.value < 0 ? <Nothing /> : <BigNumber value={answer.value} />;
     case 'number_guess':
       return <BigNumber value={answer.value} />;
     case 'route_build':

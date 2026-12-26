@@ -20,6 +20,7 @@ import { HostQuestion } from './host/HostQuestion'
 import { HostReveal } from './host/HostReveal'
 import { HostSetup } from './host/HostSetup'
 import { HostStory } from './host/HostStory'
+import { HostTaboo } from './host/HostTaboo'
 import { HostTopFive } from './host/HostTopFive'
 import { SlideNumber } from './host/SlideNumber'
 
@@ -213,7 +214,10 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
           {view.status === 'reveal' && view.question?.type === 'top_five' && (
             <HostTopFive view={view} onRestart={restartQuestion} />
           )}
-          {view.status === 'reveal' && view.question?.type !== 'top_five' && (
+          {view.status === 'reveal' && view.question?.type === 'taboo' && (
+            <HostTaboo view={view} onRestart={restartQuestion} />
+          )}
+          {view.status === 'reveal' && view.question?.type !== 'top_five' && view.question?.type !== 'taboo' && (
             <HostReveal
               view={view}
               loadAnswer={(playerId) => host.getPlayerAnswer(session!.hostToken, playerId)}

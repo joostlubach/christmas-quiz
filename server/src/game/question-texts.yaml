@@ -19,20 +19,44 @@ hotels:
   host: You'll see the booking.com map on your phone. Your task is to drag the right price per night for a standard double room onto the right hotel.
   player: Drag each price per night to the right hotel.
 
-genAi:
-  title: Claude will know
-  host: Joey and Mary aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. In 2025, 19% of Dutch people of Mary's age or older used some form of generative AI at least once a week. What was this figure in 2026?
-  player: In 2025, 19% of Dutch people aged 14 or older used generative AI at least once a week. What was it in 2026?
+claudeTips:
+  title: Hallucinaitions
+  host: Joey and Mary aren't the only ones who turn to a generative AI chat for the slightest thing that requires an inkling of creative thought. But as we all know, AI is not always to be trusted. Claude came up with some tips for things to do in Amsterdam. Tick the _real_ ones. A wrong one cancels out a right one!
+  player: Which of these AI generated things to do in Amsterdam is real, and which ones are hallucinated? Tick the _real_ ones.
 
-bikeParking:
-  title: There's always place in the stalling
-  host: How many bikes fit in the bike parking?
-  player: How many bikes fit in the bike parking at Centraal Station?
+bikeTimer:
+  title: The first 24 hours are free
+  host: |-
+    Let's see how good you are in estimating time. We don't have 24 hours, so we'll do 24 seconds.
+    Park your bike on your phone, and the clock starts. After a few seconds, your screen goes dark. Get your bike out as close to 24 seconds as you can. But stay even a moment too long, and you get nothing.
+  player: Get your bike out as close to 24 seconds as you can. Too late? No points!
 
-bikeRental:
-  title: Bike rentals
-  host: Which of these bicycle rental places can _not_ be found at Amsterdam Central Station?
-  player: Which of these bike rentals is _not_ at Amsterdam Central Station?
+cosmopolitan:
+  title: Not beer
+  host: |-
+    The bears wouldn't just hand Joey a cosmopolitan. They'd teach him how to make one.
+
+    On your phone, hold down a bottle to pour. There are four ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass.
+  player: Pour the perfect cosmopolitan. Hold a bottle to pour. No undo!
+
+# Everyone answers in secret, then guesses how many said yes.
+taboo1:
+  title: Taboo
+  host: |-
+    Speaking of taboos, let's see about our own taboos. You'll get a question, and you answer it honestly, with yes or no. Nobody will ever see what you said: not on the screen, not on your phone. Then you guess how many people in this room said yes.
+
+    Have you ever blocked someone in this room on an app?
+  player: Have you ever blocked someone in this room on an app?
+
+taboo2:
+  title: Taboo
+  host: Have you kissed more than five people in this room?
+  player: Have you kissed more than five people in this room?
+
+taboo3:
+  title: Taboo
+  host: Have you ever faked an orgasm to get home earlier?
+  player: Have you ever faked an orgasm to get home earlier?
 
 dragRace:
   title: "'T is the seasons"
@@ -75,6 +99,11 @@ whosWho:
     On your phone, drag the correct baby to the correct parents, and connect the umbilical cord to the actual birth parent.
   player: Drag each baby to the right parents, then connect the umbilical cord to the birth parent.
 
+queenOrCheese:
+  title: Drag queen or cheese?
+  host: What are the drag queens Penny is thinking of, and which ones are real cheeses?
+  player: Swipe left for a drag queen, right for a cheese.
+
 # The minigame: one top five per conundrum.
 conundrum1:
   title: Ranking the parents
@@ -92,11 +121,6 @@ conundrum2:
   player: Cheeses has a very hard time with maths in school. Which parent should help him out with this homework?
 
 conundrum3:
-  title: Ranking the parents
-  host: Cheeses has finished high school. He's in doubt what to study. Should he stay in Amsterdam, or go abroad?
-  player: Cheeses has finished high school. He's in doubt what to study. Should he stay in Amsterdam, or go abroad?
-
-conundrum4:
   title: Ranking the parents
   host: Cheeses is invited to a halloween party, and needs a killer costume.
   player: Cheeses is invited to a halloween party, and needs a killer costume.

@@ -64,6 +64,10 @@ host:
     number_guess: "Type your guess on your phone!"
     route_build: "Put the directions in order on your phone!"
     family_tree: "Sort out the families on your phone!"
+    stop_clock: "Park your bike on your phone. No counting out loud!"
+    pour: "Hold a bottle on your phone to pour!"
+    swipe: "Swipe on your phone: {left} or {right}?"
+    taboo: "Answer in secret, then guess how many said yes!"
     coffin: "Drag everyone who died into the coffin on your phone!"
 
   # The minigame, once per conundrum.
@@ -73,6 +77,11 @@ host:
     revealTitle: "Our top 5"
     votes: "❤️ {points}"
     noAnswers: "Nobody picked anyone. Poor Cheeses!"
+
+  # Three secret questions in a row.
+  taboo:
+    header: "Question {number} / {total} · Taboo {round} of {rounds}"
+    saidYes: "{count} out of {total} said yes"
 
   reveal:
     title: "The right answer"
@@ -90,6 +99,8 @@ host:
     spotOnCount: "{count} of {total} spot on, {close} close"
     # Number guess: the guesses closest to the right number.
     closest: "Closest guesses"
+    # Stop the clock: everyone who was too late.
+    overstayed: "Stayed too long, pay up!"
     # Route question: how many built each right route exactly.
     routeCount: "{count} got this one exactly"
     routeTab: "Route {n}"
@@ -202,6 +213,20 @@ boards:
     cords: "Now drag each cord (the pink dot) to the birth parent"
     allDone: "Every baby has a family"
     done: "✂️ Cut the cord"
+  stopClock:
+    start: "🔒 Park my bike"
+    soon: "Keep counting, it goes dark soon..."
+    stop: "Tap to get your bike out"
+    stopped: "You got your bike out!"
+  pour:
+    done: "🍸 Serve it"
+    full: "🍸 It's full. Serve it!"
+  taboo:
+    "yes": "Yes 😈"
+    "no": "No 😇"
+    secret: "🤫 Nobody will see your answer"
+    guess: "How many of the {total} of us said yes?"
+    done: "✅ Send my guess"
   priceMap:
     allPlaced: "Every price is on the map"
     done: "🏨 Book it"

@@ -24,6 +24,13 @@ import { scoreRoute } from '../../routeBuild';
 import { CoffinBoard } from '../../components/CoffinBoard';
 import { NumberGuessBoard } from '../../components/NumberGuessBoard';
 import { RouteBuildBoard } from '../../components/RouteBuildBoard';
+import { PourBoard } from '../../components/PourBoard';
+import { StopClockBoard } from '../../components/StopClockBoard';
+import { SwipeBoard } from '../../components/SwipeBoard';
+import { PourResult } from '../../components/PourResult';
+import { SwipeResult } from '../../components/SwipeResult';
+import { scorePour } from '../../pour';
+import { formatSeconds, scoreStopClock } from '../../stopClock';
 
 type Answer = number | number[] | null;
 
@@ -62,9 +69,16 @@ export function QuestionTry({
       ? correctTies(question.families).length * 2
       : question.type === 'rank_order'
       ? question.items.length
+      : question.type === 'stop_clock'
+      ? question.targetSec * 1000
+      : question.type === 'pour'
+      ? 100
+      : question.type === 'swipe'
+      ? question.cards.length
       : question.hotels.length;
 
   const [rankOrder, setRankOrder] = useState<number[]>([]);
+  const [given, setGiven] = useState<number[]>([]);
   const [ties, setTies] = useState<number[]>([]);
   const [pricePicks, setPricePicks] = useState<number[]>([]);
 
@@ -81,6 +95,17 @@ export function QuestionTry({
       const scored = scoreRoute(answer, question.routes);
       value = scored.exact;
       hitShare = scored.share;
+    } else if (typeof answer === 'number' && question.type === 'stop_clock') {
+      value = answer;
+      hitShare = scoreStopClock(answer, question).share;
+    } else if (Array.isArray(answer) && question.type === 'pour') {
+      setGiven(answer);
+      hitShare = scorePour(answer, question.ingredients.map(({ ml }) => ml)).share;
+      value = Math.round(hitShare * 100);
+    } else if (Array.isArray(answer) && question.type === 'swipe') {
+      setGiven(answer);
+      value = question.cards.filter(({ side }, i) => answer[i] === side).length;
+      hitShare = value / question.cards.length;
     } else if (typeof answer === 'number' && question.type === 'number_guess') {
       value = answer;
       hitShare = scoreNumberGuess(answer, question.correctNumber, question.maxOff);
@@ -116,7 +141,9 @@ export function QuestionTry({
       correct,
       pointsAwarded:
         (correct || partialCredit || hitShare !== null) && points > 0
-          ? scoreForAnswer(points, question.timeLimitSec, elapsedMs)
+          ? question.type === 'stop_clock'
+            ? points
+            : scoreForAnswer(points, question.timeLimitSec, elapsedMs)
           : 0,
     };
     resultRef.current = next;
@@ -169,6 +196,30 @@ export function QuestionTry({
               })}
             />
           </div>
+        ) : (question.type === 'stop_clock' || question.type === 'pour' || question.type === 'swipe') &&
+          result.value !== null ? (
+          <div className="multi-select-board">
+            <h2 className="title">{resultTitle(result)}</h2>
+            <p className="subtitle label">
+              {question.type === 'stop_clock' && `${formatSeconds(result.value)} · `}+{result.pointsAwarded} points
+            </p>
+            {question.type === 'pour' && (
+              <PourResult
+                ingredients={question.ingredients}
+                poured={given}
+                recipe={question.ingredients.map(({ ml }) => ml)}
+                glassMl={question.glassMl}
+              />
+            )}
+            {question.type === 'swipe' && (
+              <SwipeResult
+                cards={question.cards.map(({ name }) => name)}
+                sides={question.sides}
+                swipes={given}
+                correctSides={question.cards.map(({ side }) => side)}
+              />
+            )}
+          </div>
         ) : question.type === 'family_tree' && result.value !== null ? (
           <div className="family-board">
             <h2 className="title">{resultTitle(result)}</h2>
@@ -217,7 +268,7 @@ export function QuestionTry({
         ) : (
           <ResultBanner result={result} correctValue={correctValue} partialCredit={partialCredit} />
         )
-      ) : (
+      ) : question.type === 'stop_clock' ? null : (
         <Countdown
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
@@ -246,6 +297,30 @@ export function QuestionTry({
       {!result && question.type === 'multi_select' && question.look === 'coffin' && (
         <CoffinBoard
           options={question.options}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={finish}
+        />
+      )}
+
+      {!result && question.type === 'stop_clock' && (
+        <StopClockBoard startedAt={startedAt} timeLimitSec={question.timeLimitSec} onSubmit={finish} />
+      )}
+
+      {!result && question.type === 'pour' && (
+        <PourBoard
+          ingredients={question.ingredients}
+          glassMl={question.glassMl}
+          startedAt={startedAt}
+          timeLimitSec={question.timeLimitSec}
+          onSubmit={finish}
+        />
+      )}
+
+      {!result && question.type === 'swipe' && (
+        <SwipeBoard
+          cards={question.cards.map(({ name }) => name)}
+          sides={question.sides}
           startedAt={startedAt}
           timeLimitSec={question.timeLimitSec}
           onSubmit={finish}

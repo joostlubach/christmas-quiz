@@ -35,6 +35,8 @@ A wrong answer (share 0) scores 0 however fast it was.
 1. **Photo floors**: no time factor. The photos are shown one by one and set the pace, so players get the plain partial-credit points.
 2. **Open answers**: scored only at the reveal, once the correct answer is known. The time factor still applies, based on when the player submitted.
 3. **The player who supplies the answer** to an open question never gets points for it. If they didn't answer, they lose the question's `noAnswerPenalty`, with no time factor.
+4. **Stop the clock** (the bike parking): no time factor. Only how close to 24 seconds counts.
+5. **Taboo**: scored at the reveal, once it's known how many said yes. The time factor still applies.
 
 ## When time runs out
 

@@ -7,6 +7,9 @@ import { PriceMap } from './PriceMap';
 import { PriceList } from './PriceList';
 import { markTie, NO_TIE } from '../familyTree';
 import { formatPrice } from '../priceMap';
+import { formatSeconds } from '../stopClock';
+import { PourResult } from './PourResult';
+import { SwipeResult } from './SwipeResult';
 import { RouteList } from './RouteList';
 import { scoreRoute } from '../routeBuild';
 
@@ -112,7 +115,28 @@ export function AnswerBody({
         />
       );
     }
-    // Has its own screens.
+    case 'stop_clock':
+      return <BigNumber value={formatSeconds(answer.value)} />;
+    case 'pour':
+      return (
+        <PourResult
+          ingredients={question.ingredients}
+          poured={answer.selection ?? []}
+          recipe={question.recipe}
+          glassMl={question.glassMl}
+        />
+      );
+    case 'swipe':
+      return (
+        <SwipeResult
+          cards={question.cards}
+          sides={question.sides}
+          swipes={answer.selection ?? []}
+          correctSides={question.correctSides ?? []}
+        />
+      );
+    // Have their own screens.
+    case 'taboo':
     case 'top_five':
       return null;
     case 'route_build': {

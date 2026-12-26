@@ -115,7 +115,44 @@ export interface FamilyTreeInput {
   points: number;
 }
 
+export interface StopClockInput {
+  type: 'stop_clock';
+  title: string;
+  text: string;
+  playerText?: string;
+  targetSec: number;
+  maxEarlySec: number;
+  timeLimitSec: number;
+  points: number;
+}
+
+export interface PourInput {
+  type: 'pour';
+  title: string;
+  text: string;
+  playerText?: string;
+  glassMl: number;
+  ingredients: { name: string; color: string; ml: number }[];
+  timeLimitSec: number;
+  points: number;
+}
+
+export interface SwipeInput {
+  type: 'swipe';
+  title: string;
+  text: string;
+  playerText?: string;
+  // Left, right.
+  sides: [string, string];
+  cards: { name: string; side: 0 | 1 }[];
+  timeLimitSec: number;
+  points: number;
+}
+
 export type QuestionInput =
+  | StopClockInput
+  | PourInput
+  | SwipeInput
   | FamilyTreeInput
   | MultipleChoiceInput
   | MultiSelectInput
@@ -198,6 +235,42 @@ export type HostQuestionView = (
       // Per hotel, once revealed.
       correctPrices?: number[];
     }
+  | {
+      id: string;
+      type: 'stop_clock';
+      title: string;
+      text: string;
+      targetSec: number;
+      maxEarlySec: number;
+      timeLimitSec: number;
+      points: number;
+    }
+  | {
+      id: string;
+      type: 'pour';
+      title: string;
+      text: string;
+      glassMl: number;
+      ingredients: { name: string; color: string }[];
+      timeLimitSec: number;
+      points: number;
+      // In ml per ingredient, once revealed.
+      recipe?: number[];
+    }
+  | {
+      id: string;
+      type: 'swipe';
+      title: string;
+      text: string;
+      // Left, right.
+      sides: [string, string];
+      cards: string[];
+      timeLimitSec: number;
+      points: number;
+      // Per card, once revealed.
+      correctSides?: number[];
+    }
+  | TabooView
   | TopFiveView
   | {
       id: string;
@@ -225,6 +298,8 @@ export interface HostGuess {
   value: number;
   correct: boolean;
   pointsAwarded: number;
+  // Only for a pour, to show everyone's glass.
+  selection?: number[];
 }
 
 export type ReactionKind = 'hohoho' | 'nonono' | 'jingle' | 'cracker' | 'bells' | 'rocket' | 'organ' | 'snowball' | 'merry';
@@ -365,6 +440,38 @@ export type PlayerQuestionView =
       timeLimitSec: number;
       points: number;
     }
+  | {
+      id: string;
+      type: 'stop_clock';
+      title: string;
+      text: string;
+      targetSec: number;
+      maxEarlySec: number;
+      timeLimitSec: number;
+      points: number;
+    }
+  | {
+      id: string;
+      type: 'pour';
+      title: string;
+      text: string;
+      glassMl: number;
+      ingredients: { name: string; color: string }[];
+      timeLimitSec: number;
+      points: number;
+    }
+  | {
+      id: string;
+      type: 'swipe';
+      title: string;
+      text: string;
+      // Left, right.
+      sides: [string, string];
+      cards: string[];
+      timeLimitSec: number;
+      points: number;
+    }
+  | TabooView
   | TopFiveView
   | {
       id: string;
@@ -423,6 +530,19 @@ export interface TopFiveView {
   title: string;
   text: string;
   // Which one it is, out of how many in a row.
+  round: number;
+  rounds: number;
+  timeLimitSec: number;
+  points: number;
+}
+
+// Everyone secretly says yes or no, then guesses how many said yes.
+export interface TabooView {
+  id: string;
+  type: 'taboo';
+  title: string;
+  text: string;
+  maxOff: number;
   round: number;
   rounds: number;
   timeLimitSec: number;
