@@ -1458,6 +1458,18 @@ textarea.json-editor {
   object-fit: cover;
 }
 
+.hammock-photo .hammock-pregnant {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hammock-photo .hammock-pregnant.growing {
+  opacity: 1;
+  /* From the first "Simsalabim" in fairy-dream.mp3 until the last. */
+  transition: opacity 9s ease-in-out 3.6s;
+}
+
 .story-caption {
   font-family: var(--font-serif);
   font-size: clamp(1.4rem, 3vw, 2.2rem);
