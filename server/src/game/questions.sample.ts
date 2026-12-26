@@ -214,7 +214,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     ...texts('queenOrCheese'),
     ...story('queenOrCheese'),
     category: 'act3',
-    sides: ['Queen', 'Cheese'],
+    sides: ['Drag queen', 'Cheese'],
     cards: [
       { name: 'Ginger Johnson', side: 0 },
       { name: 'Stinking Bishop', side: 1 },

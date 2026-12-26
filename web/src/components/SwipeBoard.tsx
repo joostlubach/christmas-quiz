@@ -1,6 +1,7 @@
 import { PointerEvent, useRef, useState } from 'react';
 import { BoardTray } from './BoardTray';
 import { useCountdown } from './Countdown';
+import { SwipeStamp } from './SwipeStamp';
 import './SwipeBoard.css';
 
 // One card at a time, swiped (or sent with a button) left or right. Sent after
@@ -69,6 +70,7 @@ export function SwipeBoard({
           onPointerCancel={release}
         >
           {card}
+          <SwipeStamp dx={dx} threshold={SWIPE_PX} sides={sides} />
         </div>
       )}
       <BoardTray
