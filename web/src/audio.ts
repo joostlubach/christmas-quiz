@@ -1,14 +1,28 @@
 // Put an mp3 in web/public/audio/ and fill in its path; `null` plays nothing.
-const SOUND_FILES: Record<'background' | 'quizMusic' | 'storyMusic' | 'ending' | 'credits' | 'angels', string | null> = {
+const SOUND_FILES: Record<SoundKey, string | null> = {
   background: '/audio/driving-home.mp3', // lobby, loops
   quizMusic: '/audio/deck-the-halls-instrumental.mp3', // quietly during the questions, loops
   storyMusic: '/audio/silent-night.mp3', // quietly during the act titles and story photos, loops
   ending: '/audio/jingle-bells-instrumental.mp3', // final results and waiting for the group photo, loops
   credits: '/audio/all-i-want.mp3', // from the group photo on, loops
   angels: '/audio/angel-choir.mp3', // when Fairy Halsema appears
+  fairySpeech1: '/audio/fairy-speech-1.mp3', // what she says, up to "...moeten dragen."
+  fairySpeech2: '/audio/fairy-speech-2.mp3', // "We doen dit keer wat anders."
+  fairySpeech3: '/audio/fairy-speech-3.mp3', // "Simsalabim!"
+  fairyDream: '/audio/fairy-dream.mp3', // parts 2 and 3 again, as Joey hears it in the hammock
 };
 
-export type SoundKey = keyof typeof SOUND_FILES;
+export type SoundKey =
+  | 'background'
+  | 'quizMusic'
+  | 'storyMusic'
+  | 'ending'
+  | 'credits'
+  | 'angels'
+  | 'fairySpeech1'
+  | 'fairySpeech2'
+  | 'fairySpeech3'
+  | 'fairyDream';
 
 const elements = new Map<SoundKey, HTMLAudioElement>();
 let muted = localStorage.getItem('xmas_muted') === 'true';
@@ -32,13 +46,14 @@ function getElement(key: SoundKey): HTMLAudioElement {
 }
 
 export const audio = {
-  play(key: SoundKey, volume = 1) {
+  play(key: SoundKey, volume = 1, fadeInMs = 0) {
     if (muted) return;
     const el = getElement(key);
     cancelFade(key);
     el.loop = false;
-    el.volume = volume;
+    el.volume = fadeInMs ? 0 : volume;
     el.currentTime = 0;
+    if (fadeInMs) fade(key, volume, undefined, fadeInMs);
     el.play().catch(() => {
       // Autoplay can be blocked, or the file may be missing — fail silently.
     });
@@ -58,17 +73,17 @@ export const audio = {
 
   // Fades in looping music, or keeps it going if it already is. With a
   // `startVolume`, it comes in at that and slowly settles to `volume`.
-  loop(key: SoundKey, volume: number, startVolume = volume) {
+  loop(key: SoundKey, volume: number, startVolume = volume, fadeInMs = FADE_MS) {
     loops.add(key);
     const el = getElement(key);
     el.loop = true;
     if (el.paused) el.volume = 0;
     if (!muted) el.play().catch(() => {});
-    fade(key, startVolume, () => fade(key, volume, undefined, SETTLE_MS));
+    fade(key, startVolume, () => fade(key, volume, undefined, SETTLE_MS), fadeInMs);
   },
 
   // Fades music out; together with loop() or play() that makes a crossfade.
-  stop(key: SoundKey) {
+  stop(key: SoundKey, fadeOutMs = FADE_MS) {
     loops.delete(key);
     const el = elements.get(key);
     if (!el) return;
@@ -76,7 +91,7 @@ export const audio = {
       el.pause();
       // Music that comes back later should start over, not resume.
       el.currentTime = 0;
-    });
+    }, fadeOutMs);
   },
 
   // Calls back when the music plays past that point. Returns a cancel function.
@@ -89,6 +104,13 @@ export const audio = {
       last = now;
     }, REACH_CHECK_MS);
     return () => window.clearInterval(timer);
+  },
+
+  // Calls back once, when the sound has played to its end. Returns a cancel function.
+  onEnd(key: SoundKey, callback: () => void) {
+    const el = getElement(key);
+    el.addEventListener('ended', callback, { once: true });
+    return () => el.removeEventListener('ended', callback);
   },
 
   isMuted() {

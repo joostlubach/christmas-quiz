@@ -1,5 +1,6 @@
 import { HostRoomView } from '../../types';
 import { FAIRY_PHOTO, FairyPhoto } from './FairyPhoto';
+import { HAMMOCK_PHOTO, HammockPhoto } from './HammockPhoto';
 import { HostGroupPhoto } from './HostGroupPhoto';
 import { HostGroupPhotoWaiting } from './HostGroupPhotoWaiting';
 
@@ -18,6 +19,8 @@ export function HostStory({ view, creditsCued }: { view: HostRoomView; creditsCu
         <>
           {slide.imageUrl === FAIRY_PHOTO ? (
             <FairyPhoto key={view.deckIndex} />
+          ) : slide.imageUrl === HAMMOCK_PHOTO ? (
+            <HammockPhoto key={view.deckIndex} />
           ) : (
             <img key={view.deckIndex} className="story-photo" src={slide.imageUrl} alt="" />
           )}

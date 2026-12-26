@@ -1443,6 +1443,21 @@ textarea.json-editor {
   animation: fairy-zoom 30s ease-in-out 4s forwards;
 }
 
+.hammock-photo {
+  position: relative;
+  flex: none;
+  height: calc(100vh - 170px);
+  aspect-ratio: 1240 / 952;
+  overflow: hidden;
+}
+
+.hammock-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .story-caption {
   font-family: var(--font-serif);
   font-size: clamp(1.4rem, 3vw, 2.2rem);

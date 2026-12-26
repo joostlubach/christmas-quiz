@@ -35,6 +35,9 @@ const LOBBY_MUSIC_VOLUME = 0.6;
 const QUIZ_MUSIC_VOLUME = 0.15;
 // The question music comes in louder, then slowly settles to that.
 const QUIZ_MUSIC_START_VOLUME = 0.45;
+// An act ends in silence; the next one's title brings the music back.
+const ACT_FADE_OUT_MS = 6_000;
+const ACT_FADE_IN_MS = 3_000;
 // The screens that belong to the current question's category (for its backdrop).
 const IN_CATEGORY: string[] = ['category', 'story', 'intro', 'question', 'reveal'];
 
@@ -60,7 +63,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
   }, []);
 
   useEffect(() => {
-    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'ending', 'credits', 'angels');
+    audio.preloadMusic('background', 'quizMusic', 'storyMusic', 'ending', 'credits', 'angels', 'fairySpeech1', 'fairySpeech2', 'fairySpeech3', 'fairyDream');
     preloadReactionSounds();
   }, []);
 
@@ -88,15 +91,17 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
 
   useEffect(() => {
     if (!view) return;
-    const mode = gameMode(view.status, view.slide?.groupPhoto);
+    const mode = gameMode(view.status, view.slide?.groupPhoto, view.deck[view.deckIndex]?.kind);
     if (mode === lastMode.current) return;
+    const fadeInMs = lastMode.current === 'act-end' ? ACT_FADE_IN_MS : undefined;
+    const fadeOutMs = mode === 'act-end' ? ACT_FADE_OUT_MS : undefined;
     lastMode.current = mode;
     if (mode === 'lobby') audio.loop('background', LOBBY_MUSIC_VOLUME);
     else audio.stop('background');
-    if (mode === 'story') audio.loop('storyMusic', QUIZ_MUSIC_VOLUME);
-    else audio.stop('storyMusic');
+    if (mode === 'story') audio.loop('storyMusic', QUIZ_MUSIC_VOLUME, undefined, fadeInMs);
+    else audio.stop('storyMusic', fadeOutMs);
     if (mode === 'questions') audio.loop('quizMusic', QUIZ_MUSIC_VOLUME, QUIZ_MUSIC_START_VOLUME);
-    else audio.stop('quizMusic');
+    else audio.stop('quizMusic', fadeOutMs);
     if (mode === 'ending') audio.loop('ending', 1);
     else audio.stop('ending');
     if (mode === 'credits') audio.loop('credits', 1);
