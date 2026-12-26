@@ -33,6 +33,7 @@ interface Session {
 const STORAGE_KEY = 'xmas_host';
 const RESTART_KEY = 'xmas_host_restart';
 const LOBBY_MUSIC_VOLUME = 0.6;
+const ENDING_MUSIC_VOLUME = 0.6;
 // Kept well under the lobby music so it stays in the background.
 const QUIZ_MUSIC_VOLUME = 0.15;
 // The question music comes in louder, then slowly settles to that.
@@ -107,7 +108,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     else audio.stop('storyMusic', fadeOutMs);
     if (mode === 'questions') audio.loop('quizMusic', QUIZ_MUSIC_VOLUME, QUIZ_MUSIC_START_VOLUME);
     else audio.stop('quizMusic', fadeOutMs);
-    if (mode === 'ending') audio.loop('ending', 1);
+    if (mode === 'ending') audio.loop('ending', ENDING_MUSIC_VOLUME);
     else audio.stop('ending');
     if (mode === 'credits') audio.playOnce('credits', 1);
     else audio.stop('credits');
