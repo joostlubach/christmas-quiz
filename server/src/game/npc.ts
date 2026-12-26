@@ -123,9 +123,8 @@ function randomAnswer(question: Question, answeredAtMs: number): PlayerAnswer {
     const right = correctPlacement(question.families);
     const mothers = [...right.mothers];
     if (Math.random() > NPC_RIGHT_CHANCE) mothers.reverse();
-    const babies = right.babies.map((family) =>
-      Math.random() < NPC_RIGHT_CHANCE ? family : Math.floor(Math.random() * question.families.length),
-    );
+    const babies = [...right.babies];
+    if (Math.random() > NPC_RIGHT_CHANCE) babies.reverse();
     const cords = babies.map((family, b) => {
       if (mothers[right.cords[b]] === family && Math.random() < NPC_RIGHT_CHANCE) return right.cords[b];
       return Math.random() < 0.5 ? mothers.indexOf(family) : mothers.lastIndexOf(family);

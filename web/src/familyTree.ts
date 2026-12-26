@@ -43,8 +43,13 @@ export function markPlacement(given: Placement, right: Placement): PlacementMark
   return { babies: compare('babies'), cords: compare('cords'), mothers: compare('mothers') };
 }
 
+// One baby per family: whoever was there goes where this one came from.
 export function placeBaby(placement: Placement, baby: number, family: number): Placement {
-  return cutCords({ ...placement, babies: placement.babies.map((old, b) => (b === baby ? family : old)) });
+  const from = placement.babies[baby];
+  return cutCords({
+    ...placement,
+    babies: placement.babies.map((old, b) => (b === baby ? family : family !== NOWHERE && old === family ? from : old)),
+  });
 }
 
 // `swapWith`, if any, goes where she came from.
