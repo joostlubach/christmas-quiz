@@ -321,11 +321,17 @@ As he emerged from the small cabin, he found his friend Penny had arrived. He fe
 
 "Penny indeed seems Wise", Joey thought. 
 
+> **🖼️ Slide: Vondelpark**
+>
+> **Image:** ![Vondelpark](web/public/images/vondelpark.jpg)
+
+He tried to follow Penny as she pedalled in queer pace through Vondelpark.
+
 > **🖼️ Slide: Community**
 >
 > **Image:** ![Community](web/public/images/community.jpg)
 
-He tried to follow Penny as she pedalled in queer pace through Vondelpark. Soon they'd arrive at 2e Schinkelstraat. Penny said: "Heya guys, this is Joey. He's preggie and I feel this kid's gonna be an important one. Can we keep him, please please please?"
+Soon they'd arrive at 2e Schinkelstraat. Penny said: "Heya guys, this is Joey. He's preggie and I feel this kid's gonna be an important one. Can we keep him, please please please?"
 
 > **❓ Question: Who's whose**
 >
@@ -415,7 +421,7 @@ Blooper photos:
 - `web/public/images/blooper-bluescreen.jpg`: The computer in the internet cafe shows a blue screen of death
 - `web/public/images/blooper-bird.jpg`: A bird lands on fairy Halsema's face as she leans out the window
 - `web/public/images/blooper-frankincense.jpg`: Penny's frankincense box catches fire
-- `web/public/images/blooper-hose.jpg`: A hose was visible for Joey's water breaking
+- `web/public/images/blooper-bikes.jpg`: Penny and Joey have fallen off their bikes in Vondelpark, laughing
 - `web/public/images/blooper-cheese.jpg`: Bas accidentally says "who wants some cheese" instead of "cheeses", a text balloon from the side says "No Bas!! It's 'Cheeses?'"
 
 Thanks to Klup for hosting

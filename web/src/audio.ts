@@ -4,7 +4,7 @@ const SOUND_FILES: Record<SoundKey, string | null> = {
   quizMusic: '/audio/deck-the-halls-instrumental.mp3', // quietly during the questions, loops
   storyMusic: '/audio/silent-night.mp3', // quietly during the act titles and story photos, loops
   ending: '/audio/jingle-bells-instrumental.mp3', // final results and waiting for the group photo, loops
-  credits: '/audio/all-i-want.mp3', // from the group photo on, loops
+  credits: '/audio/all-i-want.mp3', // from the group photo on, once
   angels: '/audio/angel-choir.mp3', // when Fairy Halsema appears
   fairySpeech: '/audio/fairy-speech.mp3', // what she says, from the tail end of the angels
   fairySpell: '/audio/fairy-spell.mp3', // "Simsalabim!", on Space
@@ -25,12 +25,12 @@ export type SoundKey =
 const elements = new Map<SoundKey, HTMLAudioElement>();
 let muted = localStorage.getItem('xmas_muted') === 'true';
 // Music that should be playing right now, so unmuting can pick it back up.
-const loops = new Set<SoundKey>();
+const playing = new Set<SoundKey>();
 
 // Browsers block music on a freshly loaded page until the first click or key press.
 for (const type of ['pointerup', 'keydown']) {
   window.addEventListener(type, () => {
-    if (!muted) loops.forEach((key) => getElement(key).paused && getElement(key).play().catch(() => {}));
+    if (!muted) playing.forEach((key) => getElement(key).paused && getElement(key).play().catch(() => {}));
   });
 }
 
@@ -39,6 +39,8 @@ function getElement(key: SoundKey): HTMLAudioElement {
   if (!el) {
     el = new Audio(SOUND_FILES[key] ?? undefined);
     elements.set(key, el);
+    // So that unmuting or a key press doesn't start it again.
+    el.addEventListener('ended', () => playing.delete(key));
   }
   return el;
 }
@@ -72,17 +74,19 @@ export const audio = {
   // Fades in looping music, or keeps it going if it already is. With a
   // `startVolume`, it comes in at that and slowly settles to `volume`.
   loop(key: SoundKey, volume: number, startVolume = volume, fadeInMs = FADE_MS) {
-    loops.add(key);
-    const el = getElement(key);
-    el.loop = true;
-    if (el.paused) el.volume = 0;
-    if (!muted) el.play().catch(() => {});
+    startMusic(key, true);
     fade(key, startVolume, () => fade(key, volume, undefined, SETTLE_MS), fadeInMs);
+  },
+
+  // Like loop(), but silent once the music is over.
+  playOnce(key: SoundKey, volume: number) {
+    startMusic(key, false);
+    fade(key, volume);
   },
 
   // Fades music out; together with loop() or play() that makes a crossfade.
   stop(key: SoundKey, fadeOutMs = FADE_MS) {
-    loops.delete(key);
+    playing.delete(key);
     const el = elements.get(key);
     if (!el) return;
     fade(key, 0, () => {
@@ -121,7 +125,7 @@ export const audio = {
     if (value) {
       elements.forEach((el) => el.pause());
     } else {
-      loops.forEach((key) => getElement(key).play().catch(() => {}));
+      playing.forEach((key) => getElement(key).play().catch(() => {}));
     }
   },
 
@@ -130,6 +134,14 @@ export const audio = {
     return muted;
   },
 };
+
+function startMusic(key: SoundKey, loop: boolean) {
+  playing.add(key);
+  const el = getElement(key);
+  el.loop = loop;
+  if (el.paused) el.volume = 0;
+  if (!muted) el.play().catch(() => {});
+}
 
 const REACH_CHECK_MS = 40;
 const FADE_MS = 500;

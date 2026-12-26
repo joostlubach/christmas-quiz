@@ -2,6 +2,7 @@
 #   cast:   role and name, side by side
 #   lines:  one line each
 #   logo:   a picture above the lines
+#   players: true for everyone who joined, with their avatars
 title: "Joey & Mary"
 subtitle: "A Queer Christmas Miracle"
 sections:
@@ -9,9 +10,11 @@ sections:
     cast:
       - { role: Joey, name: Maxwell Oliver }
       - { role: Mary, name: Daisy Bridgers }
-      - { role: "Penelope the Wise (aka Penny Wise)", name: Marjan Toilet }
+      - { role: "Penelope the Wise (aka Penny Wise)", name: Martijn van Oosten }
       - { role: Fairy Halsema, name: Femke Halsema }
       - { role: Cheeses guy, name: Bas Nijenhuis }
+  - heading: Players
+    players: true
   # Sources: web/public/audio/SOURCES.md
   - heading: Music
     lines:
@@ -59,5 +62,5 @@ bloopers:
   - /images/blooper-bluescreen.jpg
   - /images/blooper-bird.jpg
   - /images/blooper-frankincense.jpg
-  - /images/blooper-hose.jpg
+  - /images/blooper-bikes.jpg
   - /images/blooper-cheese.jpg

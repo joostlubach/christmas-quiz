@@ -66,6 +66,7 @@ whosWho:
   before:
     - /images/hammock.jpg # The hammock, "Simsalabim!", the baby
     - /images/penny-church.jpg # Penny at the bar in Church
+    - /images/vondelpark.jpg # Penny races through Vondelpark, Joey barely follows
     - /images/community.jpg # The community takes Joey in
   after:
     - /images/water-breaking.jpg # Joey's waters break

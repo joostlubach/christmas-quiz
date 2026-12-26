@@ -104,7 +104,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     else audio.stop('quizMusic', fadeOutMs);
     if (mode === 'ending') audio.loop('ending', 1);
     else audio.stop('ending');
-    if (mode === 'credits') audio.loop('credits', 1);
+    if (mode === 'credits') audio.playOnce('credits', 1);
     else audio.stop('credits');
   }, [view]);
 
@@ -159,9 +159,10 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const creditsCued = useCreditsCue(view, (index) => {
+  const goTo = (index: number) => {
     if (session) host.goTo(session.hostToken, index).catch(() => {});
-  });
+  };
+  const creditsCued = useCreditsCue(view, goTo);
 
   const restartQuestion = () => {
     if (session && window.confirm(t('host.question.confirmRestart'))) host.restartQuestion(session.hostToken);
@@ -204,7 +205,7 @@ function HostRoom({ onRestart }: { onRestart: () => void }) {
           {view.category?.backdrop === 'music' && IN_CATEGORY.includes(view.status) && <MusicNotes />}
           {view.status === 'lobby' && <HostLobby view={view} hostToken={session.hostToken} onStart={start} />}
           {view.status === 'category' && <HostCategory view={view} />}
-          {view.status === 'story' && <HostStory view={view} creditsCued={creditsCued} />}
+          {view.status === 'story' && <HostStory view={view} creditsCued={creditsCued} onCreditsDone={() => goTo(view.deckIndex + 1)} />}
           {view.status === 'intro' && <HostIntro view={view} />}
           {view.status === 'question' && (
             <HostQuestion view={view} onRestart={restartQuestion} />

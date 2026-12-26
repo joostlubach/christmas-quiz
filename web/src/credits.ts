@@ -11,6 +11,7 @@ interface Credits {
     cast?: { role: string; name: string }[];
     lines?: string[];
     logo?: string;
+    players?: boolean;
   }[];
   bloopers: string[];
 }

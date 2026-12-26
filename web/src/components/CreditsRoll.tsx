@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { CREDITS } from '../credits';
+import { RoomPlayer } from '../types';
+import { CreditsPlayers } from './CreditsPlayers';
 import './CreditsRoll.css';
 
 // The credits from credits.yaml, scrolling by once.
-export function CreditsRoll({ onDone }: { onDone: () => void }) {
+export function CreditsRoll({ players, onDone }: { players: RoomPlayer[]; onDone: () => void }) {
   const roll = useRef<HTMLDivElement>(null);
   const [seconds, setSeconds] = useState<number>();
 
@@ -34,6 +36,7 @@ export function CreditsRoll({ onDone }: { onDone: () => void }) {
                 <span>{name}</span>
               </div>
             ))}
+            {section.players && <CreditsPlayers players={players} />}
             {section.logo && <img className="credits-logo" src={section.logo} alt="" />}
             {section.lines?.map((line) => <p key={line}>{line}</p>)}
           </section>
