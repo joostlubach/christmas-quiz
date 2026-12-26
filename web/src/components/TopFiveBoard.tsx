@@ -4,10 +4,11 @@ import { Candidate } from '../types';
 import { t } from '../texts';
 import { BoardTray } from './BoardTray';
 import { useCountdown } from './Countdown';
+import { TopFiveTray } from './TopFiveTray';
 import './TopFiveBoard.css';
 
-// Player taps people into a top five, best one first; tapping again takes them
-// out. Whoever's picked is sent when time runs out.
+// Player taps people into the top five in the tray, best one first; tapping again
+// takes them out. Whoever's picked is sent when time runs out.
 export function TopFiveBoard({
   candidates,
   startedAt,
@@ -47,30 +48,31 @@ export function TopFiveBoard({
       <p className="hint">{t('boards.topFive.hint')}</p>
       <div className="top-five-grid">
         {byName.map((i) => {
-          const place = picks.indexOf(i);
+          const picked = picks.includes(i);
           return (
             <button
               key={candidates[i].avatar}
-              className={`avatar-option ${place >= 0 ? 'selected' : ''}`}
-              disabled={submitted || (place < 0 && picks.length >= size)}
+              className={`avatar-option ${picked ? 'selected' : ''}`}
+              disabled={submitted || (!picked && picks.length >= size)}
               onClick={() => toggle(i)}
             >
               <img src={avatarSrc(candidates[i].avatar)} alt="" className="avatar-img" />
               <span>{candidates[i].name}</span>
-              {place >= 0 && <b className="rank-number">{place + 1}</b>}
             </button>
           );
         })}
       </div>
-      {!submitted && (
-        <BoardTray
-          actions={
+      <BoardTray
+        actions={
+          !submitted && (
             <button className="btn btn-primary" disabled={picks.length < size} onClick={submit}>
               {t('boards.topFive.done')}
             </button>
-          }
-        />
-      )}
+          )
+        }
+      >
+        <TopFiveTray candidates={candidates} picks={picks} size={size} locked={submitted} onChange={setPicks} />
+      </BoardTray>
     </div>
   );
 }

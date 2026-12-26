@@ -15,7 +15,6 @@
 }
 
 .top-five-grid .avatar-option {
-  position: relative;
   padding: 6px 4px;
   font-size: 0.8rem;
 }
@@ -26,10 +25,4 @@
 
 .top-five-grid .avatar-option:disabled:not(.selected) {
   opacity: 0.45;
-}
-
-.top-five-grid .rank-number {
-  position: absolute;
-  top: -4px;
-  right: -4px;
 }

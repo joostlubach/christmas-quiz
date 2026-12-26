@@ -1,0 +1,47 @@
+.top-five-tray {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 420px;
+}
+
+.top-five-tray li {
+  height: 72px;
+}
+
+.top-five-spot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--xmas-dark);
+  border-radius: 3px;
+  color: var(--xmas-dark);
+  font-size: 1.3rem;
+  font-weight: 700;
+  opacity: 0.4;
+}
+
+.top-five-tray button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 4px 2px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+}
+
+.top-five-tray button .avatar-img {
+  width: 42px;
+  height: 42px;
+  /* Or the browser drags the image itself. */
+  pointer-events: none;
+}
+
+.top-five-tray button span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

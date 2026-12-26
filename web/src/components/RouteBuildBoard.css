@@ -59,25 +59,13 @@
 }
 
 .route-tray-list {
-  position: relative;
-  display: grid;
   grid-template-columns: repeat(auto-fill, 44px);
   justify-content: center;
-  gap: 6px;
-  width: 100%;
   max-width: 520px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .route-tray-list li {
   height: 44px;
-}
-
-.route-tray-list li.dragging {
-  position: relative;
-  z-index: 1;
 }
 
 .route-tray-list button {
@@ -85,16 +73,4 @@
   width: 44px;
   height: 44px;
   padding: 6px;
-  border: 2px solid var(--xmas-dark);
-  border-radius: 3px;
-  background: white;
-  color: var(--xmas-dark);
-  touch-action: none;
-  cursor: grab;
-}
-
-.route-tray-list li.dragging button {
-  border-color: var(--xmas-red);
-  box-shadow: 0 8px 18px rgba(20, 10, 0, 0.4);
-  cursor: grabbing;
 }

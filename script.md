@@ -209,9 +209,9 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 >
 > - First right
 > - First left
+> - Cross the bridge
 > - It's on your right
 > - It's on your left
-> - Cross the bridge
 >
 > **Correct answers:**
 >

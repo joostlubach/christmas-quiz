@@ -194,6 +194,7 @@ boards:
     hint: "Tap the steps in order, as often as you need. Drag to reorder, tap to remove."
     empty: "Your route is still empty"
     unfinished: "End with \"It's on your left\" or \"It's on your right\" to lock in"
+    tooManyArrivals: "You can only arrive once: keep one \"It's on your left\" or \"It's on your right\""
     undo: "↩️ Undo"
     clear: "🗑️ Clear"
     done: "🚲 Lock in the route"
@@ -205,7 +206,7 @@ boards:
     allPlaced: "Every price is on the map"
     done: "🏨 Book it"
   topFive:
-    hint: "Tap your top 5, best one first. Wrong? Tap again."
+    hint: "Tap your top 5, best one first. Drag to reorder, tap to remove."
     done: "✅ Lock in my top 5"
   rankOrder:
     top: "Drag them into order. 1 = {label}"

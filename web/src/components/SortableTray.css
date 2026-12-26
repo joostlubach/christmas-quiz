@@ -1,0 +1,29 @@
+.sortable-tray {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sortable-tray li.dragging {
+  position: relative;
+  z-index: 1;
+}
+
+.sortable-tray button {
+  border: 2px solid var(--xmas-dark);
+  border-radius: 3px;
+  background: white;
+  color: var(--xmas-dark);
+  touch-action: none;
+  cursor: grab;
+}
+
+.sortable-tray li.dragging button {
+  border-color: var(--xmas-red);
+  box-shadow: 0 8px 18px rgba(20, 10, 0, 0.4);
+  cursor: grabbing;
+}

@@ -35,8 +35,9 @@ export function RouteBuildBoard({
   };
   useCountdown(startedAt, timeLimitSec, submit);
 
-  const lastStep = route.at(-1);
-  const arrived = lastStep !== undefined && ARRIVAL.test(steps[lastStep.step]);
+  const isArrival = ({ step }: TrayStep) => ARRIVAL.test(steps[step]);
+  const arrivals = route.filter(isArrival).length;
+  const finished = arrivals === 1 && isArrival(route[route.length - 1]);
 
   const add = (step: number) => {
     if (submitted || route.length >= MAX_STEPS) return;
@@ -65,7 +66,7 @@ export function RouteBuildBoard({
               <button className="btn" disabled={route.length === 0} onClick={() => setRoute([])}>
                 {t('boards.routeBuild.clear')}
               </button>
-              <button className="btn btn-primary" disabled={!arrived} onClick={submit}>
+              <button className="btn btn-primary" disabled={!finished} onClick={submit}>
                 {t('boards.routeBuild.done')}
               </button>
             </>
@@ -77,8 +78,10 @@ export function RouteBuildBoard({
         ) : (
           <RouteTray steps={steps} route={route} locked={submitted} onChange={setRoute} />
         )}
-        {!submitted && route.length > 0 && !arrived && (
-          <p className="route-tray-unfinished">{t('boards.routeBuild.unfinished')}</p>
+        {!submitted && route.length > 0 && !finished && (
+          <p className="route-tray-unfinished">
+            {t(arrivals > 1 ? 'boards.routeBuild.tooManyArrivals' : 'boards.routeBuild.unfinished')}
+          </p>
         )}
       </BoardTray>
     </div>
