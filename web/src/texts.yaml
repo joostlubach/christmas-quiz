@@ -221,6 +221,7 @@ boards:
   pour:
     done: "Serve it"
     full: "It's full. Serve it!"
+    peel: "Orange peel"
   taboo:
     "yes": "Yes"
     "no": "No"

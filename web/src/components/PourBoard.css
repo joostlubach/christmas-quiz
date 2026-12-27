@@ -7,7 +7,17 @@
 }
 
 .pour-glass {
+  position: relative;
   width: min(62vw, 22vh);
+  transition: transform 0.15s;
+}
+
+.pour-glass.hover {
+  transform: scale(1.06);
+}
+
+.pour-glass > svg {
+  display: block;
 }
 
 .pour-bottles {
@@ -42,4 +52,46 @@
 
 .pour-bottle:disabled {
   opacity: 0.5;
+}
+
+.pour-garnish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed var(--ink);
+  border-radius: 3px;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pour-garnish svg {
+  width: 38px;
+}
+
+/* Over the right side of the rim. */
+.pour-peel {
+  position: absolute;
+  top: -5%;
+  right: -4%;
+  width: 34%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pour-garnish.dragging,
+.pour-peel.dragging {
+  opacity: 0.3;
+}
+
+.pour-peel-ghost {
+  position: fixed;
+  z-index: 1000;
+  width: 64px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }

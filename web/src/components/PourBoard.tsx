@@ -3,9 +3,12 @@ import { t } from '../texts';
 import { BoardTray } from './BoardTray';
 import { CocktailGlass } from './CocktailGlass';
 import { useCountdown } from './Countdown';
+import { OrangePeel } from './OrangePeel';
+import { useDragOnto } from '../hooks/useDragOnto';
 import './PourBoard.css';
 
 // Player holds down a bottle to pour from it, until the glass is full.
+// The orange peel is only for fun: it isn't sent or scored.
 export function PourBoard({
   ingredients,
   glassMl,
@@ -23,6 +26,8 @@ export function PourBoard({
   const [poured, setPoured] = useState(() => ingredients.map(() => 0));
   const [pouring, setPouring] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [garnished, setGarnished] = useState(false);
+  const { drag, start } = useDragOnto('[data-glass]', (over) => !submittedRef.current && setGarnished(over));
   const pouredRef = useRef(poured);
   const submittedRef = useRef(false);
 
@@ -63,12 +68,17 @@ export function PourBoard({
 
   return (
     <div className="pour-board tray-board">
-      <CocktailGlass
-        className="pour-glass"
-        poured={poured}
-        colors={ingredients.map(({ color }) => color)}
-        glassMl={glassMl}
-      />
+      <div className={`pour-glass ${drag?.over ? 'hover' : ''}`} data-glass>
+        <CocktailGlass poured={poured} colors={ingredients.map(({ color }) => color)} glassMl={glassMl} />
+        {garnished && (
+          <div
+            className={`pour-peel ${drag ? 'dragging' : ''}`}
+            onPointerDown={submitted ? undefined : start}
+          >
+            <OrangePeel />
+          </div>
+        )}
+      </div>
       <div className="pour-bottles">
         {ingredients.map(({ name, color }, i) => (
           <button
@@ -82,7 +92,18 @@ export function PourBoard({
             {name}
           </button>
         ))}
+        {!garnished && !submitted && (
+          <div className={`pour-garnish ${drag ? 'dragging' : ''}`} onPointerDown={start}>
+            <OrangePeel />
+            {t('boards.pour.peel')}
+          </div>
+        )}
       </div>
+      {drag && !submitted && (
+        <div className="pour-peel-ghost" style={{ left: drag.x, top: drag.y }}>
+          <OrangePeel />
+        </div>
+      )}
       <BoardTray
         actions={
           !submitted && (
