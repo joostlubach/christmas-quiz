@@ -79,7 +79,7 @@ export function PhotoPage() {
         </>
       )}
 
-      <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onPick(e, groupPhotoApi.upload)} />
+      <input ref={input} type="file" accept="image/*" hidden onChange={(e) => onPick(e, groupPhotoApi.upload)} />
       <input ref={finishedInput} type="file" accept="image/*" hidden onChange={(e) => onPick(e, groupPhotoApi.uploadResult)} />
     </div>
   );

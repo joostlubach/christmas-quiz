@@ -135,13 +135,13 @@ groupPhoto:
     readySubtitle: "Ready for the big reveal?"
   phone:
     title: "📸 Group photo"
-    take: "📷 Take the group photo"
-    retake: "📷 Take photo again"
+    take: "📷 Take or choose the group photo"
+    retake: "📷 Take or choose another photo"
     accept: "✅ Put it on the screen"
     acceptOriginal: "🤷 Use the photo as it is"
     retry: "✨ Try again"
     # For a version made in Gemini's own site.
-    useFinished: "🖼️ Upload a finished photo"
+    useFinished: "🖼️ Upload an already edited photo (adds nobody)"
     generating: "Creating group photo..."
     review: "What do you think? It's not on the big screen yet."
     ready: "On the big screen now!"
