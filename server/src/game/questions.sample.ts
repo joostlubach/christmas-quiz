@@ -23,7 +23,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
       { name: 'Hotel Okura', price: 277, x: 0.554, y: 0.741 },
       { name: 'citizenM South', price: 98, x: 0.261, y: 0.913 },
     ],
-    timeLimitSec: 68,
+    timeLimitSec: 75,
     points: 1200,
   },
   {
@@ -152,7 +152,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     perHit: true,
     allCorrectBonus: 200,
     look: 'coffin',
-    timeLimitSec: 68,
+    timeLimitSec: 75,
     points: 1000,
   },
   {

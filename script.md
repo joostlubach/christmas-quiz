@@ -29,7 +29,7 @@ To prepare for their Stag & Doe Party, Joey (17) and Mary (14) decided to head o
 > | citizenM South  |         €98 |
 >
 > **Scoring:** 200 points for a correct match  
-> **Time limit:** 68 seconds
+> **Time limit:** 75 seconds
 
 > **🖼️ Slide: Internet cafe**
 >
@@ -236,7 +236,7 @@ She had a faint golden glow, and smelled of myrrh and frankincense. "Hey there h
 > - Herman van Veen
 >
 > **Scoring:** 100 for each correct answer, 200 bonus for all correct to get 1000  
-> **Time limit:** 68 seconds
+> **Time limit:** 75 seconds
 
 Joey explained the situation. "I know what can cheer you up.", Penny said. "Let's go to Church, ever heard of it?".
 
