@@ -16,6 +16,7 @@ sections:
       - { role: Mary, name: Daisy Bridgers }
       - { role: "Penelope the Wise (aka Penny Wise)", name: Martijn van Oosten }
       - { role: Fairy Halsema, name: Femke Halsema }
+      - { role: Voice of Fairy Halsema, name: Arjen Lubach }
       - { role: Cheeses guy, name: Bas Nijenhuis }
   - heading: Players
     players: true
