@@ -29,7 +29,7 @@ To prepare for their Stag & Doe Party, Joey (17) and Mary (14) decided to head o
 > | citizenM South  |         €98 |
 >
 > **Scoring:** 200 points for a correct match  
-> **Time limit:** 45 seconds
+> **Time limit:** 68 seconds
 
 > **🖼️ Slide: Internet cafe**
 >
@@ -91,19 +91,20 @@ They decided to sit down. A bunch of bears at a table offered Joey a drink, flat
 
 > **❓ Question: Cosmopolitan**
 >
-> On your phone, hold down a bottle to pour. There are four ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass.
+> On your phone, hold down a bottle to pour. There are five ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass.
 >
 > **Short:** Pour the perfect cosmopolitan. Hold a bottle to pour. No undo!
 >
-> | Ingredient      | Amount |
-> |-----------------|--------|
-> | Lemon vodka     |  40 ml |
-> | Triple sec      |  15 ml |
-> | Lime juice      |  15 ml |
-> | Cranberry juice |  30 ml |
+> | Ingredient            | Amount |
+> |-----------------------|--------|
+> | Lime juice            |  15 ml |
+> | Lime cordial          |  10 ml |
+> | Ketel 1 Citroen vodka |  50 ml |
+> | Triple sec            |  20 ml |
+> | Cranberry juice       |  30 ml |
 >
 > **Question type:** Pour  
-> **Scoring:** 1000 for the exact recipe, less the further off. Each ingredient counts for 250.  
+> **Scoring:** 1000 for the exact recipe, less the further off. Each ingredient counts for 200.  
 > **Time limit:** 45 seconds
 
 It was the best drink Joey'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
@@ -166,7 +167,7 @@ In Taboo, instead of a football match, an episode of RuPaul's Drag Race was bein
 > **Question type:** Estimation  
 > **Correct answer:** 92  
 > **Scoring:** 1000 if spot on, then -100 for every one off, so 900 for 91 or 93, 800 for 90 or 94, etc. More than 10 off? 0 Points  
-> **Time limit:** 30 seconds
+> **Time limit:** 45 seconds
 
 To Mary's disgust, Joey was hooked. As Mary tried to convince him to leave, Joey resisted: "But they're gonna lipsync for their lives, I wanna see who gets eliminated!" Mary couldn't take it anymore. "I'm breaking up with you!" she yelled, as she stormed out of the bar.
 
@@ -235,7 +236,7 @@ She had a faint golden glow, and smelled of myrrh and frankincense. "Hey there h
 > - Herman van Veen
 >
 > **Scoring:** 100 for each correct answer, 200 bonus for all correct to get 1000  
-> **Time limit:** 45 seconds
+> **Time limit:** 68 seconds
 
 Joey explained the situation. "I know what can cheer you up.", Penny said. "Let's go to Church, ever heard of it?".
 
@@ -294,8 +295,17 @@ Of course I've heard of church, Joey thought. He was not a particularly religiou
 > 7. First right
 > 8. It's on your left
 >
+> Route 4:
+>
+> 1. First left
+> 2. First right
+> 3. Cross the bridge
+> 4. Cross the bridge
+> 5. First right
+> 6. It's on your left
+>
 > **Scoring:** 1000 for a correct route, partial points for partially correct. Use a Hamming or Levenshtein distance to calculate -> missed one step? 250 demerits. Etc. Compare to all routes, take most points.  
-> **Time limit:** 60 seconds
+> **Time limit:** 90 seconds
 
 > **🖼️ Slide: Herengracht**
 >
@@ -438,7 +448,7 @@ And thus it came to pass that the baby was named Cheeses. Penny Wise especially 
 >
 > **Question type:** Swipe  
 > **Scoring:** 100 per name  
-> **Time limit:** 30 seconds
+> **Time limit:** 45 seconds
 
 > **🖼️ Slide: Joey & Baby**
 >

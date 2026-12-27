@@ -23,7 +23,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
       { name: 'Hotel Okura', price: 277, x: 0.554, y: 0.741 },
       { name: 'citizenM South', price: 98, x: 0.261, y: 0.913 },
     ],
-    timeLimitSec: 45,
+    timeLimitSec: 68,
     points: 1200,
   },
   {
@@ -58,16 +58,16 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     points: 1000,
   },
   {
-    // The IBA's official recipe.
     type: 'pour',
     ...texts('cosmopolitan'),
     ...story('cosmopolitan'),
     category: 'act1',
-    glassMl: 100,
+    glassMl: 125,
     ingredients: [
-      { name: 'Lemon vodka', color: '#e9edc9', ml: 40 },
-      { name: 'Triple sec', color: '#f2a541', ml: 15 },
       { name: 'Lime juice', color: '#8cc152', ml: 15 },
+      { name: 'Lime cordial', color: '#2f8f5b', ml: 10 },
+      { name: 'Ketel 1 Citroen vodka', color: '#e9edc9', ml: 50 },
+      { name: 'Triple sec', color: '#f2a541', ml: 20 },
       { name: 'Cranberry juice', color: '#d81e4a', ml: 30 },
     ],
     timeLimitSec: 45,
@@ -93,7 +93,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     category: 'act2',
     correctNumber: 92,
     maxOff: 10,
-    timeLimitSec: 30,
+    timeLimitSec: 45,
     points: 1000,
   },
   {
@@ -152,7 +152,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
     perHit: true,
     allCorrectBonus: 200,
     look: 'coffin',
-    timeLimitSec: 45,
+    timeLimitSec: 68,
     points: 1000,
   },
   {
@@ -166,8 +166,9 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
       [0, 1, 2, 0, 2, 1, 2, 1, 2, 1, 0, 3],
       [0, 1, 2, 1, 0, 2, 0, 4],
       [1, 0, 2, 0, 1, 2, 0, 4],
+      [1, 0, 2, 2, 0, 4],
     ],
-    timeLimitSec: 60,
+    timeLimitSec: 90,
     points: 1000,
   },
   {
@@ -227,7 +228,7 @@ export const sampleQuestions: DistributiveOmit<Question, 'id'>[] = [
       { name: 'Fat Bottom Girl', side: 1 },
       { name: 'Red Dragon', side: 1 },
     ],
-    timeLimitSec: 30,
+    timeLimitSec: 45,
     points: 1000,
   },
   // The minigame, scored by how close to the group's top five: 200 per person in the

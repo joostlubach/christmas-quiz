@@ -1,0 +1,40 @@
+.route-start-map {
+  display: block;
+  width: min(100%, 27vh * 960 / 660);
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.route-start-map circle {
+  fill: white;
+  stroke: var(--xmas-red);
+  stroke-width: 6;
+}
+
+.route-start-map text {
+  font-size: 36px;
+  text-anchor: middle;
+}
+
+.route-question {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.route-question .route-start-map {
+  width: min(50vw, 40vh * 960 / 660);
+}
+
+.route-question .route-legend {
+  display: grid;
+  grid-template-columns: repeat(3, 130px);
+}
+
+/* Small phones: keep the step buttons in view. */
+@media (max-height: 650px) {
+  .route-board .route-start-map {
+    width: min(100%, 18vh * 960 / 660);
+  }
+}

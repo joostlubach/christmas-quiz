@@ -11,8 +11,8 @@
 }
 
 .route-steps {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   width: 100%;
   max-width: 520px;
@@ -20,18 +20,19 @@
 
 .route-step-button {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: 6px 14px;
+  gap: 4px;
+  padding: 6px 2px;
   border: 2px solid var(--xmas-dark);
   border-radius: 3px;
   background: var(--paper);
   box-shadow: 1px 2px 6px rgba(20, 10, 0, 0.4);
   color: var(--xmas-dark);
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
 }
 
