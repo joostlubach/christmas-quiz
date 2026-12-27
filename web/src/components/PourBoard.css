@@ -57,10 +57,9 @@
 .pour-garnish {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 2px dashed var(--ink);
-  border-radius: 3px;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
   color: var(--ink);
   font-weight: 700;
   cursor: grab;
@@ -70,7 +69,17 @@
 }
 
 .pour-garnish svg {
-  width: 38px;
+  flex: none;
+  width: 64px;
+}
+
+.pour-garnish.disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pour-garnish.dragging svg {
+  opacity: 0.3;
 }
 
 /* Over the right side of the rim. */
@@ -79,13 +88,6 @@
   top: -5%;
   right: -4%;
   width: 34%;
-  cursor: grab;
-  touch-action: none;
-}
-
-.pour-garnish.dragging,
-.pour-peel.dragging {
-  opacity: 0.3;
 }
 
 .pour-peel-ghost {
@@ -94,4 +96,15 @@
   width: 64px;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+
+/* Short phones: keep every bottle above the tray. */
+@media (max-height: 700px) {
+  .pour-bottles {
+    gap: 8px;
+  }
+
+  .pour-bottle {
+    padding-block: 9px;
+  }
 }

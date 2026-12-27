@@ -219,9 +219,7 @@ boards:
     stop: "Tap to get your bike out"
     stopped: "You got your bike out!"
   pour:
-    done: "Serve it"
-    full: "It's full. Serve it!"
-    peel: "Orange peel"
+    peel: "Drag the orange peel onto your glass to lock in your answer"
   taboo:
     "yes": "Yes"
     "no": "No"

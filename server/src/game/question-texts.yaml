@@ -33,8 +33,8 @@ bikeTimer:
 
 cosmopolitan:
   title: Cosmopolitan
-  host: "On your phone, hold down a bottle to pour. There are five ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass."
-  player: Pour the perfect cosmopolitan. Hold a bottle to pour. No undo!
+  host: "On your phone, hold down a bottle to pour. There are five ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass. The closer you approximate PRIK's actual Cosmopolitan recipe, the more points you get."
+  player: Pour the PRIK cosmopolitan. Hold a bottle to pour. No undo!
 
 # Everyone answers in secret, then guesses how many said yes.
 taboo1:

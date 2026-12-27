@@ -91,3 +91,8 @@
   font-weight: 700;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
 }
+
+/* The string of lights hangs over whatever scrolls, but under the timer. */
+.player-mode body::before {
+  z-index: 100;
+}

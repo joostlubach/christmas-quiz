@@ -7,9 +7,9 @@
 > **Image:** ![Joey & Mary](web/public/images/joey-mary.jpeg)  
 > **Caption:** Joey (17) and Mary (14)
 
-And it came to pass in those days that Mary (14) had gotten knocked up by her cousin Joey (17) in a drunken stupor in some bar or another. And the mother of Joey (17), who was also the aunt of Mary (14) spoke unto them and said that they had to get married.
+And it came to pass in those days that Mary (14) had gotten knocked up by Joey (17) in a drunken stupor in some bar or another. And the mothers of Joey (17) and Mary (14) spoke unto them and said that they had to get married, otherwise they would face shame in their community.
 
-And as was customary in the city of Manchester, from where Joey (17) and Mary (14) hailed, especially among the chavs, which they were, they would have a Stag & Doe party in Amsterdam. What did the people of Amsterdam think of that? Nobody knew. And nobody cared either.
+And as was customary in the city of Manchester, from where Joey (17) and Mary (14) hailed, especially among the chav community, they would have a Stag & Doe party in Amsterdam. What did the people of Amsterdam think of that? Nobody knew. And nobody cared either.
 
 To prepare for their Stag & Doe Party, Joey (17) and Mary (14) decided to head over to Amsterdam the weekend of December 26-27 to check out the place. They went over to their local internet cafe and headed to booking.com to look for a hotel in Amsterdam. Alas, there were hardly any hotels left! Only six.
 
@@ -87,13 +87,13 @@ Arrived at Central Station, they quickly realized their mistake; this was no pla
 
 As they cycled through Spuistraat, Mary noticed a pinkly lit terrace: hey, look "PRIK", she remarked. Joey was offended: "why are you calling me a prick?" The first cracks in their relationship started to appear. 
 
-They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. "Beer!?" a bear said. "Not beer, have a cosmopolitan." Joey said he'd never heard of it. "Then, I'll teach you how to make one," the bear said as he dragged Joey inside.
+They decided to sit down. A bunch of bears at a table offered Joey a drink, flat out ignoring Mary. Joey asked for a beer. "Beer!?" a bear said. "Not beer, have a cosmopolitan." Joey said he'd never heard of it. "Then, I'll teach you how to make one, the PRIK way," the bear said as he dragged Joey inside.
 
 > **❓ Question: Cosmopolitan**
 >
-> On your phone, hold down a bottle to pour. There are five ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass.
+> On your phone, hold down a bottle to pour. There are five ingredients, and the glass holds exactly one cosmopolitan. Pour carefully: what's in the glass, stays in the glass. The closer you approximate PRIK's actual Cosmopolitan recipe, the more points you get.
 >
-> **Short:** Pour the perfect cosmopolitan. Hold a bottle to pour. No undo!
+> **Short:** Pour the PRIK cosmopolitan. Hold a bottle to pour. No undo! 
 >
 > | Ingredient            | Amount |
 > |-----------------------|--------|
@@ -102,6 +102,8 @@ They decided to sit down. A bunch of bears at a table offered Joey a drink, flat
 > | Ketel 1 Citroen vodka |  50 ml |
 > | Triple sec            |  20 ml |
 > | Cranberry juice       |  30 ml |
+>
+> Users also need to drag an orange peel onto the glass.
 >
 > **Question type:** Pour  
 > **Scoring:** 1000 for the exact recipe, less the further off. Each ingredient counts for 200.  
@@ -377,7 +379,7 @@ As he emerged from the small cabin, he found his friend Penny at the bar.
 
 "Damn honey, I left you alone for 10 minutes, and someone made you pregnant already? What are you gonna do?", Penny said.
 
-"I'm not sure," Joey answered. He couldn't help but feel worried. "Mary is my cousin, you see? Her aunt & uncle are my parents. So I can't really go home anymore."
+"I'm not sure," Joey answered. He couldn't help but feel worried. "My mom and dad would never accept this. I mean, they have a statuette of Margaret Thatcher AND J.K. Rowlings in their living room."
 
 Penny stared incredulously at Joey through stern, narrowed eyes. "Well that's just plain wrong. You need a new family. Have you ever tried a chosen family? I know some great people who'd take you and the little one in! I'll bring you to them!"
 
