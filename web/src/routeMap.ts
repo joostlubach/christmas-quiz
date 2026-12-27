@@ -4,8 +4,8 @@ export const ROUTE_MAP: RouteMap = {
   width: 1200,
   height: 1053,
   places: [
-    { name: 'Taboo', icon: '🚲', x: 813.3, y: 357.2 },
-    { name: 'Church', icon: '⛪', x: 351.4, y: 532.7 },
+    { name: 'Taboo', x: 813.3, y: 357.2 },
+    { name: 'Church', x: 351.4, y: 532.7 },
   ],
   routes: [
     {
@@ -59,7 +59,7 @@ export interface RouteMap {
   image: string;
   width: number;
   height: number;
-  places: { name: string; icon: string; x: number; y: number }[];
+  places: { name: string; x: number; y: number }[];
   routes: RouteGeometry[];
 }
 

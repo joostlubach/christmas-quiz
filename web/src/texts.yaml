@@ -203,6 +203,7 @@ boards:
     done: "Send"
   routeBuild:
     hint: "Tap the steps in order, as often as you need. Drag to reorder, tap to remove."
+    map: "Here's a little map to help"
     empty: "Your route is still empty"
     unfinished: "End with \"It's on your left\" or \"It's on your right\" to lock in"
     tooManyArrivals: "You can only arrive once: keep one \"It's on your left\" or \"It's on your right\""

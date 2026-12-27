@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { BoardTray } from './BoardTray';
 import { useCountdown } from './Countdown';
 import { t } from '../texts';
-import { RouteStartMap } from './RouteStartMap';
+import { RouteQuestionMap } from './RouteQuestionMap';
 import { RouteStepIcon } from './RouteStepIcon';
 import { RouteTray, type TrayStep } from './RouteTray';
 import './RouteBuildBoard.css';
@@ -48,7 +48,6 @@ export function RouteBuildBoard({
   return (
     <div className="route-board tray-board">
       <p className="hint">{t('boards.routeBuild.hint')}</p>
-      <RouteStartMap />
       <div className="route-steps">
         {steps.map((step, i) => (
           <button key={i} className="route-step-button" disabled={submitted} onClick={() => add(i)}>
@@ -57,6 +56,8 @@ export function RouteBuildBoard({
           </button>
         ))}
       </div>
+      <p className="hint">{t('boards.routeBuild.map')}</p>
+      <RouteQuestionMap />
 
       <BoardTray
         actions={

@@ -1,0 +1,24 @@
+.route-question-map {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.route-question {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.route-question .route-question-map {
+  width: min(50vw, 40vh * 960 / 660);
+  max-width: none;
+}
+
+.route-question .route-legend {
+  display: grid;
+  grid-template-columns: repeat(3, 130px);
+}

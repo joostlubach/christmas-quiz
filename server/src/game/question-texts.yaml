@@ -77,10 +77,7 @@ whoDied:
 
 directions:
   title: The way to Church
-  host: |-
-    "I'll just finish up here. You go ahead. To get to Church is very simple, just..."
-
-    Which instructions will Penny give to Joey to get to Club Church? Put the instructions in the right order to get to Church from Taboo. Keep in mind that Joey is cycling. And even though he's a tourist, he's gonna abide by the rules. That means - no going the wrong way.
+  host: Which instructions will Penny give to Joey to get to Club Church? Put the instructions in the right order to get to Church from Taboo. Keep in mind that Joey is cycling. And even though he's a tourist, he's gonna abide by the rules. That means - no going the wrong way. You get a little map to help out!
   player: Give Joey the directions from Taboo to Church, in order. On a bike, follow rules.
 
 church:

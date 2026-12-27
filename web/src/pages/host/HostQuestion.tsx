@@ -5,7 +5,7 @@ import { QuestionText } from '../../components/QuestionText';
 import { FamilyTree } from '../../components/FamilyTree';
 import { toPlacement } from '../../familyTree';
 import { PriceMap } from '../../components/PriceMap';
-import { RouteStartMap } from '../../components/RouteStartMap';
+import { RouteQuestionMap } from '../../components/RouteQuestionMap';
 import { RouteStepIcon } from '../../components/RouteStepIcon';
 import { formatPrice } from '../../priceMap';
 import { t } from '../../texts';
@@ -103,7 +103,7 @@ export function HostQuestion({
         <>
           <p className="subtitle">{t('host.question.route_build')}</p>
           <div className="route-question">
-            <RouteStartMap />
+            <RouteQuestionMap />
             <div className="route-legend">
               {question.steps.map((step) => (
                 <figure key={step}>

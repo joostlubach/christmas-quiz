@@ -173,7 +173,7 @@ In Taboo, instead of a football match, an episode of RuPaul's Drag Race was bein
 
 To Mary's disgust, Joey was hooked. As Mary tried to convince him to leave, Joey resisted: "But they're gonna lipsync for their lives, I wanna see who gets eliminated!" Mary couldn't take it anymore. "I'm breaking up with you!" she yelled, as she stormed out of the bar.
 
-Next to Joey, a drag queen suddenly emerged.
+As Mary stormed out, a drag queen came in. A bit out of breath, she announced: "I'm here, I'm here!"
 
 > **🖼️ Slide: Penny Wise**
 >
@@ -244,11 +244,11 @@ Joey explained the situation. "I know what can cheer you up.", Penny said. "Let'
 
 Of course I've heard of church, Joey thought. He was not a particularly religious person, but a lot of his friends in Manchester had found the way through Christ. So he decided why not.
 
+"I'll just finish up here. You go ahead. To get to Church is very simple, I'll explain it to you."
+
 > **❓ Question: The way to Church**
 >
-> "I'll just finish up here. You go ahead. To get to Church is very simple, just..."
->
-> Which instructions will Penny give to Joey to get to Club Church? Put the instructions in the right order to get to Church from Taboo. Keep in mind that Joey is cycling. And even though he's a tourist, he's gonna abide by the rules. That means - no going the wrong way.
+> Which instructions will Penny give to Joey to get to Club Church? Put the instructions in the right order to get to Church from Taboo. Keep in mind that Joey is cycling. And even though he's a tourist, he's gonna abide by the rules. That means - no going the wrong way. You get a little map to help out!
 >
 > **Short:** Give Joey the directions from Taboo to Church, in order. On a bike, follow rules.
 >
