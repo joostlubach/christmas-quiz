@@ -26,8 +26,8 @@ export function CreditsRoll({ players, onDone }: { players: RoomPlayer[]; onDone
               </div>
             ))}
             {section.players && <CreditsPlayers players={players} />}
-            {section.logo && <img className="credits-logo" src={section.logo} alt="" />}
             {section.lines?.map((line) => <p key={line}>{line}</p>)}
+            {section.logo && <img className="credits-logo" src={section.logo} alt="" />}
           </section>
         ))}
       </div>

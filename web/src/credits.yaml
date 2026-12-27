@@ -1,11 +1,15 @@
 # The credits that roll after the group photo, in this order. A section has:
 #   cast:   role and name, side by side
 #   lines:  one line each
-#   logo:   a picture above the lines
+#   logo:   a picture below the lines
 #   players: true for everyone who joined, with their avatars
 title: "Joey & Mary"
 subtitle: "A Queer Christmas Miracle"
 sections:
+  - heading: Story & Concept
+    lines:
+      - Casper Enkelaar
+      - Joost Lubach
   - heading: Cast, in order of appearance
     cast:
       - { role: Joey, name: Maxwell Oliver }
@@ -52,9 +56,13 @@ sections:
     lines:
       - Booking.com
   - heading: Special thanks to
-    logo: /images/klup-logo.png # from klup.space
     lines:
+      - Riemer van der Vliet
+      - Jasper Bitter
+      - Bas Nijenhuis
+      - Luu Stelling
       - Klup
+    logo: /images/klup-logo.png # from klup.space
 # Pinned left and right of the credits, next to the group photo. There's room for seven.
 bloopers:
   - /images/blooper-sauce.jpg
