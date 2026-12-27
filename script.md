@@ -106,7 +106,7 @@ They decided to sit down. A bunch of bears at a table offered Joey a drink, flat
 > Users also need to drag an orange peel onto the glass.
 >
 > **Question type:** Pour  
-> **Scoring:** 1000 for the exact recipe, less the further off. Each ingredient counts for 200. Order of ingredients doesn't matter.
+> **Scoring:** 1000 for the exact recipe, less the further off. Each ingredient counts for 200. Order of ingredients doesn't matter.  
 > **Time limit:** 45 seconds
 
 It was the best drink Joey'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
@@ -379,7 +379,7 @@ As he emerged from the small cabin, he found his friend Penny at the bar.
 
 "Damn honey, I left you alone for 10 minutes, and someone made you pregnant already? What are you gonna do?", Penny said.
 
-"I'm not sure," Joey answered. He couldn't help but feel worried. "My mom and dad would never accept this. I mean, they have a statuette of Margaret Thatcher AND J.K. Rowlings in their living room."
+"I'm not sure," Joey answered. He couldn't help but feel worried. "My mom and dad would never accept this. I mean, they have a statuette of Margaret Thatcher AND J.K. Rowling in their living room."
 
 Penny stared incredulously at Joey through stern, narrowed eyes. "Well that's just plain wrong. You need a new family. Have you ever tried a chosen family? I know some great people who'd take you and the little one in! I'll bring you to them!"
 
