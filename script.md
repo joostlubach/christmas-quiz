@@ -121,7 +121,7 @@ Dear friends, this is the end of act 1. What will happen to Joey and Mary in Ams
 >
 > **Image:** ![Reguliers](web/public/images/reguliers.jpeg)
 
-After a while, Mary got bothered, and dragged Joey away from the terrace. They cycled on, across Spui and stopped briefly at Koningsplein. Mary saw a street sign: "Regular bar street" it seemed to say (remember that Joey & Mary were not all too good at spelling). She sighed in relief. A regular bar is all she wanted. "Hey look Joey, why don't we get a drink here and watch a football match?"
+After Joey finished his Cosmopolitan, Mary got bothered, and dragged Joey away from the terrace. They cycled on, across Spui and stopped briefly at Koningsplein. Mary saw a street sign: "Regular bar street" it seemed to say (remember that Joey & Mary were not all too good at spelling). She sighed in relief. A regular bar is all she wanted. "Hey look Joey, why don't we get a drink here and watch a football match?"
 
 They entered "Exit". Joey asked Mary if she could order him a cosmopolitan. Mary responded angrily: "I never want you to say that word again! It's forbidden from here on out!", so they went to Taboo.
 
@@ -173,7 +173,7 @@ In Taboo, instead of a football match, an episode of RuPaul's Drag Race was bein
 
 To Mary's disgust, Joey was hooked. As Mary tried to convince him to leave, Joey resisted: "But they're gonna lipsync for their lives, I wanna see who gets eliminated!" Mary couldn't take it anymore. "I'm breaking up with you!" she yelled, as she stormed out of the bar.
 
-As Mary stormed out, a drag queen came in. A bit out of breath, she announced: "I'm here, I'm here!"
+Just as Mary stormed out, a drag queen came in. A bit out of breath, she announced: "I'm here, I'm here!"
 
 > **🖼️ Slide: Penny Wise**
 >
