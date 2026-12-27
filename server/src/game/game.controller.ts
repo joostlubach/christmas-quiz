@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Get, Inject, Post, Query } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Headers, Inject, Post, Query } from '@nestjs/common';
 import { AVATAR_KEYS } from './avatars';
 import { EXTRA_PLAYERS, ExtraPlayersStore } from './extra-players.store';
 import { HostRoutes } from './host-routes';
@@ -20,8 +20,8 @@ export class GameController extends HostRoutes(GAME) {
   }
 
   @Post('claim')
-  claimHost(@Body() dto: ClaimHostDto) {
-    return this.game.claimHost(dto.password);
+  claimHost(@Body() dto: ClaimHostDto, @Headers('origin') origin?: string) {
+    return this.game.claimHost(dto.password, origin);
   }
 
   @Post('join')

@@ -8,6 +8,8 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   // Local secrets, such as GEMINI_API_KEY. Vercel sets them itself.
   if (existsSync('../.env')) process.loadEnvFile?.('../.env');
+  // Only this entry point sets it, never serverless.ts: see host-password.ts.
+  process.env.LOCAL_SERVER = '1';
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.useBodyParser('raw', { type: 'image/*', limit: '15mb' });
   app.enableCors();

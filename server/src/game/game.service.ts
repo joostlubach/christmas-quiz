@@ -45,8 +45,8 @@ export class GameService {
   constructor(private readonly store: RoomStore) {}
 
   // With a room already there, this browser mirrors it. Only replaceRoom wipes it.
-  async claimHost(password: string): Promise<{ hostToken: string }> {
-    if (!isHostPassword(password)) throw new ForbiddenException('Wrong password');
+  async claimHost(password: string, origin?: string): Promise<{ hostToken: string }> {
+    if (!isHostPassword(password, origin)) throw new ForbiddenException('Wrong password');
     const room = await this.store.get();
     if (room) return { hostToken: room.hostToken };
     return this.createRoom();

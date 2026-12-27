@@ -106,7 +106,7 @@ They decided to sit down. A bunch of bears at a table offered Joey a drink, flat
 > Users also need to drag an orange peel onto the glass.
 >
 > **Question type:** Pour  
-> **Scoring:** 1000 for the exact recipe, less the further off. Each ingredient counts for 200.  
+> **Scoring:** 1000 for the exact recipe, less the further off. Each ingredient counts for 200. Order of ingredients doesn't matter.
 > **Time limit:** 45 seconds
 
 It was the best drink Joey'd ever had. From that moment on, he thought: I will never have beer anymore. Whether or not he wanted a bear, that, he wasn't so sure of anymore.
